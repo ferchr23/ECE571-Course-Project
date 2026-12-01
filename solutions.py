@@ -8,7 +8,7 @@ from time import perf_counter
 import matplotlib.pyplot as plt
 from torch import nn
 from models import train_and_predict_nb, train_and_predict_knn, train_and_predict_rf, train_and_predict_mlpc, train_and_predict_linreg, train_and_predict_mlpr, train_linreg, train_mlpr, predict_model, train_and_predict_sequence_reg, RecurrentRegressionModel, TransformerRegressorModel, AutoEncoder, train_autoencoder, VariationalAutoEncoder, self_training_knn, self_training_mlp, self_training_nb, self_training_rf, co_train, label_spreading_train_predict, mlpc_with_early_stop, tl_recalibrate, tl_pred_as_feat, MLPClassifierNet, fit_tlclassifier, predict_classifier, fine_tune
-from sklearn.metrics import balanced_accuracy_score, confusion_matrix, root_mean_squared_error, mean_absolute_error, ConfusionMatrixDisplay
+from sklearn.metrics import balanced_accuracy_score, confusion_matrix, root_mean_squared_error, mean_absolute_error, ConfusionMatrixDisplay, classification_report, f1_score
 from sklearn.metrics.pairwise import rbf_kernel
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
@@ -48,9 +48,45 @@ def _save_confusion_matrix(y, y_hat, classes, out_dir, problem, city, model, see
 
     return path
 
-def _save_json(data, out_dir, problem, city, seed):
+def _save_prediction_plot(y, y_hat, out_dir, problem, city, model, seed, n_rows=100):
+    """Plot prediction-vs-truth figure for regression, returning its path.
+    Left panel: the first n_rows test samples in time order.
+    Right panel: every test sample as predicted vs true, y = x is ideal."""
     os.makedirs(out_dir, exist_ok=True)
-    json_path = f"{problem}_{city}_seed{seed}_results.json".replace(" ", "-")
+    file_name = f"{problem}_{city}_{model}_prediction_seed({seed}).png".replace(" ", "-")
+    path = os.path.join(out_dir, file_name)
+    y, y_hat = np.asarray(y, dtype=float), np.asarray(y_hat, dtype=float)
+    rmse = root_mean_squared_error(y, y_hat)
+
+    fig, (ax_t, ax_s) = plt.subplots(1, 2, figsize=(12, 4.5), gridspec_kw={"width_ratios": [2, 1]})
+
+    n = min(n_rows, len(y))
+    ax_t.plot(np.arange(n), y[:n], label="True", color="black", linewidth=1.5)
+    ax_t.plot(np.arange(n), y_hat[:n], label="Predicted", color="tab:orange", linewidth=1.2, linestyle="--")
+    ax_t.set_xlabel("Test sample (time order, 30-min steps within the 10:00-14:30 window)")
+    ax_t.set_ylabel("Output Power (kW)")
+    ax_t.set_title(f"First {n} test samples")
+    ax_t.legend()
+
+    lo, hi = min(y.min(), y_hat.min()), max(y.max(), y_hat.max())
+    ax_s.scatter(y, y_hat, s=4, alpha=0.3, color="tab:blue")
+    ax_s.plot([lo, hi], [lo, hi], color="black", linewidth=1, label="y = x")
+    ax_s.set_xlabel("True Output Power (kW)")
+    ax_s.set_ylabel("Predicted Output Power (kW)")
+    ax_s.set_title(f"All test samples (RMSE {rmse:.2f} kW)")
+    ax_s.legend()
+
+    fig.suptitle(f"Problem {problem}: {model} - {city} (seed {seed})")
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return path
+
+def _save_json(data, out_dir, problem, seed, city=None):
+    # city is optional: functions that save one file per city pass it so the file names stay unique
+    os.makedirs(out_dir, exist_ok=True)
+    name = f"{problem}_{city}" if city is not None else problem
+    json_path = f"{name}_seed{seed}_results.json".replace(" ", "-")
     path = os.path.join(out_dir, json_path)
 
     json_str = json.dumps(data, indent=4, default=lambda o: o.tolist())
@@ -162,10 +198,11 @@ def _problem2_3_preprocess(df):
 def problem1_1(preprocessed_data:dict, seed:int):
     # Sky condition classification - Clear-Sky Index (k) = GHI / Clearsky GHI
     # Same-city classification: chronological 75/25 split in each city
+    save_dir = f"results/Problem1_1"
+    city_results = []
     for city in preprocessed_data.keys():
         # load preprocessed data for city, split into train/test sets, removing unapplicable features
         df = preprocessed_data[city].copy()
-        save_dir = f"results/Problem1_1/{city}"
 
         X_tr, Y_tr, X_te, Y_te = _problem1_1_preprocess(df)
 
@@ -178,7 +215,8 @@ def problem1_1(preprocessed_data:dict, seed:int):
         nb_results = {
             "model": "Naive Bayes",
             "balanced accuracy": balanced_accuracy_score(Y_te, nb_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "1.1", city, "NaiveBayes", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "1.1", city, "NaiveBayes", seed),
+            "class report": classification_report(Y_te, nb_predictions, output_dict=True)            
         }
 
         print("\n\nProcessing City: ", city)
@@ -189,7 +227,8 @@ def problem1_1(preprocessed_data:dict, seed:int):
         knn_results = {
             "model": "KNN",
             "balanced accuracy": balanced_accuracy_score(Y_te, knn_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "1.1", city, "KNN", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "1.1", city, "KNN", seed),
+            "class report": classification_report(Y_te, knn_predictions, output_dict=True)            
         }
 
         # Random Forest
@@ -198,7 +237,8 @@ def problem1_1(preprocessed_data:dict, seed:int):
         rf_results = {
             "model": "Random Forest",
             "balanced accuracy": balanced_accuracy_score(Y_te, rf_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "1.1", city, "RandomForest", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "1.1", city, "RandomForest", seed),
+            "class report": classification_report(Y_te, rf_predictions, output_dict=True)            
         }
 
         # MLP Classifier
@@ -207,24 +247,32 @@ def problem1_1(preprocessed_data:dict, seed:int):
         mlp_results = {
             "model": "Multi Layer Perceptron",
             "balanced accuracy": balanced_accuracy_score(Y_te, mlpc_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "1.1", city, "MLPClassifier", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "1.1", city, "MLPClassifier", seed),
+            "class report": classification_report(Y_te, mlpc_predictions, output_dict=True)
         }
 
-        data = {
-            "problem": "1",
-            "part": "Sky-condition Classifier",
+        city_data = {
             "city": city,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "1.1", city, seed)
+        city_results.append(city_data)
+
+    data = {
+        "problem": "1",
+        "part": "Sky-condition Classifier",
+        "results": city_results
+    }
+    _save_json(data, save_dir, "1.1", seed)
 
 def problem1_2(preprocessed_data:dict, seed:int):
     # Generation regime classification - Labeling Output Power as low / medium / high
     # Same-city classification: chronological 75/25 split in each city
+    save_dir = f"results/Problem1_2"
+    city_results = []
     for city in preprocessed_data.keys():
         # load preprocessed data for city, split into train/test sets, removing unapplicable features
         df = preprocessed_data[city]
-        save_dir = f"results/Problem1_2/{city}"
+        
 
         X_tr, Y_tr, X_te, Y_te = _problem1_2_preprocess(df)
 
@@ -236,7 +284,8 @@ def problem1_2(preprocessed_data:dict, seed:int):
         nb_results = {
             "model": "Naive Bayes",
             "balanced accuracy": balanced_accuracy_score(Y_te, nb_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "1.2", city, "NaiveBayes", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "1.2", city, "NaiveBayes", seed),
+            "class report": classification_report(Y_te, nb_predictions, output_dict=True)            
         }
 
         print("\n\nProcessing City: ", city)
@@ -247,7 +296,8 @@ def problem1_2(preprocessed_data:dict, seed:int):
         knn_results = {
             "model": "KNN",
             "balanced accuracy": balanced_accuracy_score(Y_te, knn_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "1.2", city, "KNN", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "1.2", city, "KNN", seed),
+            "class report": classification_report(Y_te, knn_predictions, output_dict=True)            
         }
 
         # Random Forest
@@ -256,7 +306,8 @@ def problem1_2(preprocessed_data:dict, seed:int):
         rf_results = {
             "model": "Random Forest",
             "balanced accuracy": balanced_accuracy_score(Y_te, rf_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "1.2", city, "RandomForest", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "1.2", city, "RandomForest", seed),
+            "class report": classification_report(Y_te, rf_predictions, output_dict=True)            
         }
 
         # MLP Classifier
@@ -265,16 +316,22 @@ def problem1_2(preprocessed_data:dict, seed:int):
         mlp_results = {
             "model": "Multi Layer Perceptron",
             "balanced accuracy": balanced_accuracy_score(Y_te, mlpc_predictions),
-            "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "1.2", city, "MLPClassifier", seed)            
+            "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "1.2", city, "MLPClassifier", seed),
+            "class report": classification_report(Y_te, mlpc_predictions, output_dict=True)            
         }
 
-        data = {
-            "problem": "1.2",
-            "part": "Output Power Classifier",
+        city_data = {
             "city": city,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "1.2", city, seed)
+        city_results.append(city_data)
+        
+    data = {
+        "problem": "1.2",
+        "part": "Output Power Classifier",
+        "results": city_results
+    }
+    _save_json(data, save_dir, "1.2", seed)
 
 # ------------- Problem 2: Supervised Regression ---------------
 # Predict Output Power from all 21 input features
@@ -292,10 +349,12 @@ def problem1_2(preprocessed_data:dict, seed:int):
 # Sequence variant: Use Vanilla RNN and compare to LSTM and GRU variants, use transformer for deep learning.
 
 def problem2_same_city(preprocessed_data:dict, seed:int):
+    save_dir = f"results/Problem2_1"
+    city_results = []
     for city in preprocessed_data.keys():
         # load preprocessed data for city, split into train/test sets, removing unapplicable features
         df = preprocessed_data[city]
-        save_dir = f"results/Problem2_1/{city}"
+        
 
         X_tr, Y_tr, X_te, Y_te, y_scaler = _problem2_1_preprocess(df)
 
@@ -311,7 +370,8 @@ def problem2_same_city(preprocessed_data:dict, seed:int):
             "model": "Linear Regression",
             "rmse": root_mean_squared_error(Y_te, linreg_predictions),
             "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
-            "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
+            "mean absolute error": mean_absolute_error(Y_te, linreg_predictions),
+            "prediction plot": _save_prediction_plot(Y_te, linreg_predictions, save_dir, "2.1", city, "LinearRegression", seed)
         }
 
         # MLP Regressor
@@ -322,84 +382,96 @@ def problem2_same_city(preprocessed_data:dict, seed:int):
             "model": "Multi Layer Perceptron Regressor",
             "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
             "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
-            "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
+            "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions),
+            "prediction plot": _save_prediction_plot(Y_te, mlpr_predictions, save_dir, "2.1", city, "MLPRegressor", seed)
         }
-
-        data = {
-            "problem": "2.1",
-            "part": "Same-city Regression",
+        city_data = {
             "city": city,
             "results": [linreg_results, mlp_results]
         }
-        _save_json(data, save_dir, "2.1", city, seed)
+        city_results.append(city_data)
+
+    data = {
+        "problem": "2.1",
+        "part": "Same-city Regression",
+        "results": city_results
+    }
+    _save_json(data, save_dir, "2.1", seed)
         
 def problem2_cross_city(preprocessed_data:dict, seed:int):
     """Train on complete Davis (6yr) dataset, test on Huron, Santa Barbara, and La Jolla."""
-    sixyr_datasets = ['davis6','huron6','sntbarb6','lajolla6']
-    for train_city in sixyr_datasets:
-        train_df = preprocessed_data[train_city]
+    sixyr_datasets = ['huron6','sntbarb6','lajolla6']
+    save_dir = f"results/Problem2_2"
+    city_results = []
+    
+    train_df = preprocessed_data['davis6']
 
-        X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)
+    X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)
 
-        # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
-        linreg_model = train_linreg(X_tr, Y_tr)
-        mlpr_model = train_mlpr(X_tr, Y_tr, seed=seed)
+    # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
+    linreg_model = train_linreg(X_tr, Y_tr)
+    mlpr_model = train_mlpr(X_tr, Y_tr, seed=seed)
 
-        test_cities = sixyr_datasets.copy()
-        test_cities.remove(train_city)
-        for city in test_cities:
-            test_df = preprocessed_data[city]
-            save_dir = f"results/Problem2_2/{train_city}"
-            Y_te = test_df['Output Power'].to_numpy()
-            test_features = test_df.drop(columns=['Year', 'Output Power'])
-            # Find mean of observed test values for Normalized RMSE
-            mean_test_label = np.mean(Y_te)
+    for city in sixyr_datasets:
+        test_df = preprocessed_data[city]
+        Y_te = test_df['Output Power'].to_numpy()
+        test_features = test_df.drop(columns=['Year', 'Output Power'])
+        # Find mean of observed test values for Normalized RMSE
+        mean_test_label = np.mean(Y_te)
 
-            X_te = x_scaler.transform(test_features)
+        X_te = x_scaler.transform(test_features)
 
-            # Linear Regression
-            scaled_linreg_predictions = predict_model(linreg_model, X_te)
-            linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
+        # Linear Regression
+        scaled_linreg_predictions = predict_model(linreg_model, X_te)
+        linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
 
-            # Undo normalization using test city max power - this is the part that requires Oracle knowledge
-            linreg_predictions = linreg_predictions * np.max(Y_te)
-            print(f"\n\nProcessing {train_city} to {city}")
+        # Undo normalization using test city max power - this is the part that requires Oracle knowledge
+        linreg_predictions = linreg_predictions * np.max(Y_te)
+        print(f"\n\nProcessing davis6 to {city}")
 
-            linreg_results = {
-                "model": "Linear Regression",
-                "rmse": root_mean_squared_error(Y_te, linreg_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
-            }
+        linreg_results = {
+            "model": "Linear Regression",
+            "rmse": root_mean_squared_error(Y_te, linreg_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, linreg_predictions),
+            "prediction plot": _save_prediction_plot(Y_te, linreg_predictions, save_dir, "2.2", f"davis6-to-{city}", "LinearRegression", seed)
+        }
 
-            # MLP Regressor
-            scaled_mlpr_predictions = predict_model(mlpr_model, X_te)
-            mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
-            # Undo normalization using test city max power - this part kinda requires Oracle knowledge
-            mlpr_predictions = mlpr_predictions * np.max(Y_te)
+        # MLP Regressor
+        scaled_mlpr_predictions = predict_model(mlpr_model, X_te)
+        mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
+        # Undo normalization using test city max power - this part kinda requires Oracle knowledge
+        mlpr_predictions = mlpr_predictions * np.max(Y_te)
 
-            mlp_results = {
-                "model": "Multi Layer Perceptron Regressor",
-                "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
-            }
+        mlp_results = {
+            "model": "Multi Layer Perceptron Regressor",
+            "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions),
+            "prediction plot": _save_prediction_plot(Y_te, mlpr_predictions, save_dir, "2.2", f"davis6-to-{city}", "MLPRegressor", seed)
+        }
 
-            data = {
-                "problem": "2.2",
-                "part": "Cross-city Regression",
-                "training city": train_city,
-                "target city": city,
-                "results": [linreg_results, mlp_results]
-            }
-            _save_json(data, save_dir, "2.2", f"{train_city}-{city}", seed)
+        city_data = {
+            "training city": "davis6",
+            "target city": city,
+            "results": [linreg_results, mlp_results]
+        }
+        city_results.append(city_data)
+
+    data = {
+        "problem": "2.2",
+        "part": "Cross-city Regression",
+        "results": city_results
+    }
+    _save_json(data, save_dir, "2.2", seed)
 
 def problem2_sequence_variant(preprocessed_data:dict, seed:int):
     # Use Vanilla RNN and compare to LSTM and GRU variants, use transformer for deep learning
     # "build sliding windows of the last K=12 steps to predict the next step(s)"
+    save_dir = f"results/Problem2_3"
+    city_results = []
     for city in preprocessed_data.keys():
         df = preprocessed_data[city]
-        save_dir = f"results/Problem2_3/{city}"
 
         X_tr, Y_tr, X_te, Y_te, y_scaler = _problem2_3_preprocess(df)
 
@@ -446,17 +518,24 @@ def problem2_sequence_variant(preprocessed_data:dict, seed:int):
                 "model": name,
                 "rmse": rmse,
                 "normalized rmse": rmse / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, prediction)
+                "mean absolute error": mean_absolute_error(Y_te, prediction),
+                "prediction plot": _save_prediction_plot(Y_te, prediction, save_dir, "2.3", city, name, seed)
             }
             model_results.append(results)
 
-        data = {
-            "problem": "2.3",
-            "part": "Sequence Variant Regression",
+        # Outside the model loop, so each city is added once (it was previously added once per model)
+        city_data = {
             "city": city,
             "results": model_results
         }
-        _save_json(data, save_dir, "2.3", city, seed)
+        city_results.append(city_data)
+
+    data = {
+        "problem": "2.3",
+        "part": "Sequence Variant Regression",
+        "results": city_results
+    }
+    _save_json(data, save_dir, "2.3", seed)
 
 # -------------- Problem 3: Dimension Reduction ----------------
 # Reduce feature vector to d = 2, 5, and 10 components, then use as inputs to Problem 1 and Problem 2 models
@@ -475,11 +554,11 @@ def problem2_sequence_variant(preprocessed_data:dict, seed:int):
 
 def problem3_1_PCA(preprocessed_data:dict, d, seed:int):
     # For Problem 1_1
+    save_dir = f"results/Problem3_1/PCA/d{d}/Sky-Condition"
+    city_results = []
     for city in preprocessed_data.keys():
         # load preprocessed data for city, split into train/test sets, removing unapplicable features
         df = preprocessed_data[city].copy()
-
-        save_dir = f"results/Problem3_1/PCA/d{d}/Sky-Condition/{city}"
 
         X_tr, Y_tr, X_te, Y_te = _problem1_1_preprocess(df)
 
@@ -528,24 +607,29 @@ def problem3_1_PCA(preprocessed_data:dict, d, seed:int):
             "balanced accuracy": balanced_accuracy_score(Y_te, mlpc_predictions),
             "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "3.1.1", city, "MLPClassifier", seed)            
         }
-
-        data = {
-            "problem": "3.1.1",
-            "part": "Dimension Reduciton PCA",
+        city_data = {
             "city": city,
-            "d": d,
             "Reconstruction MSE": reconstruction_mse,
             "Explained Variance Ratio": dimension_reduction.explained_variance_ratio_,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.1", city, seed)
+        city_results.append(city_data)
+    data = {
+        "problem": "3.1.1",
+        "part": "Dimension Reduciton PCA",
+        "d": d,
+        "results": city_results
+    }
+    _save_json(data, save_dir, "3.1.1", seed)
 
-
+    
     # For Problem 1_2
+    save_dir = f"results/Problem3_1/PCA/d{d}/Output-Power"
+    city_results = []
     for city in preprocessed_data.keys():
         # load preprocessed data for city, split into train/test sets, removing unapplicable features
         df = preprocessed_data[city]
-        save_dir = f"results/Problem3_1/PCA/d{d}/Output-Power/{city}"
+        
 
         X_tr, Y_tr, X_te, Y_te = _problem1_2_preprocess(df)
 
@@ -599,16 +683,21 @@ def problem3_1_PCA(preprocessed_data:dict, d, seed:int):
             "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "3.1.2", city, "MLPClassifier", seed)            
         }
 
-        data = {
-            "problem": "3.1.2",
-            "part": "Dimension Reduciton PCA",
+        city_data = {
             "city": city,
-            "d": d,
             "Reconstruction MSE": reconstruction_mse,
             "Explained Variance Ratio": dimension_reduction.explained_variance_ratio_,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.2", city, seed)
+        city_results.append(city_data)
+
+    data = {
+        "problem": "3.1.2",
+        "part": "Dimension Reduciton PCA",
+        "d": d,
+        "results": city_results
+    }
+    _save_json(data, save_dir, "3.1.2", seed)
 
 # Now use Kernel PCA, Yay!
 def problem3_1_KPCA(preprocessed_data:dict, d, seed:int):
@@ -692,7 +781,7 @@ def problem3_1_KPCA(preprocessed_data:dict, d, seed:int):
             "Explained Variance Ratio": exp_var,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.1", city, seed)
+        _save_json(data, save_dir, "3.1.1", seed, city=city)
 
 
     # For Problem 1_2
@@ -774,7 +863,7 @@ def problem3_1_KPCA(preprocessed_data:dict, d, seed:int):
             "Explained Variance Ratio": exp_var,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.2", city, seed)
+        _save_json(data, save_dir, "3.1.2", seed, city=city)
 
 def problem3_1_AutoEn(preprocessed_data:dict, d, seed:int):
     # For Problem 1_1
@@ -842,7 +931,7 @@ def problem3_1_AutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.1", city, seed)
+        _save_json(data, save_dir, "3.1.1", seed, city=city)
 
 
     # For Problem 1_2
@@ -925,7 +1014,7 @@ def problem3_1_AutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.2", city, seed)
+        _save_json(data, save_dir, "3.1.2", seed, city=city)
 
 def problem3_1_VarAutoEn(preprocessed_data:dict, d, seed:int):
     # For Problem 1_1
@@ -994,7 +1083,7 @@ def problem3_1_VarAutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.1", city, seed)
+        _save_json(data, save_dir, "3.1.1", seed, city=city)
 
 
     # For Problem 1_2
@@ -1062,7 +1151,7 @@ def problem3_1_VarAutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": [nb_results, knn_results, rf_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.1.2", city, seed)
+        _save_json(data, save_dir, "3.1.2", seed, city=city)
 
 def problem3_2_PCA(preprocessed_data:dict, d, seed:int):
     # For Problem 2_1
@@ -1118,82 +1207,79 @@ def problem3_2_PCA(preprocessed_data:dict, d, seed:int):
             "Explained Variance Ratio": dimension_reduction.explained_variance_ratio_,
             "results": [linreg_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.2.1", city, seed)
+        _save_json(data, save_dir, "3.2.1", seed, city=city)
 
 
     # For Problem 2_2
-    sixyr_datasets = ['davis6','huron6','sntbarb6','lajolla6']
-    for train_city in sixyr_datasets:
-        train_df = preprocessed_data[train_city]
+    sixyr_datasets = ['huron6','sntbarb6','lajolla6']
+    train_df = preprocessed_data['davis6']
 
-        X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
+    X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
 
-        # --------------------- PCA Here ----------------
-        dimension_reduction = PCA(n_components=d)
-        Z_tr = dimension_reduction.fit_transform(X_tr)
-        # --------------------- PCA End ------------------
+    # --------------------- PCA Here ----------------
+    dimension_reduction = PCA(n_components=d)
+    Z_tr = dimension_reduction.fit_transform(X_tr)
+    # --------------------- PCA End ------------------
 
-        # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
-        linreg_model = train_linreg(Z_tr, Y_tr)
-        mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
+    # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
+    linreg_model = train_linreg(Z_tr, Y_tr)
+    mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
 
-        test_cities = sixyr_datasets.copy()
-        test_cities.remove(train_city)
-        for city in test_cities:
-            test_df = preprocessed_data[city]
-            save_dir = f"results/Problem3_2/PCA/d{d}/Cross-City/{train_city}"
-            Y_te = test_df['Output Power'].to_numpy()
-            test_features = test_df.drop(columns=['Year', 'Output Power'])
-            # Find mean of observed test values for Normalized RMSE
-            mean_test_label = np.mean(Y_te)
+    for city in sixyr_datasets:
+        test_df = preprocessed_data[city]
+        save_dir = f"results/Problem3_2/PCA/d{d}/Cross-City"
+        Y_te = test_df['Output Power'].to_numpy()
+        test_features = test_df.drop(columns=['Year', 'Output Power'])
+        # Find mean of observed test values for Normalized RMSE
+        mean_test_label = np.mean(Y_te)
 
-            X_te = x_scaler.transform(test_features)
+        X_te = x_scaler.transform(test_features)
 
-            # ---------------- PCA of Test Features -------------
-            Z_te = dimension_reduction.transform(X_te)
-            X_hat = dimension_reduction.inverse_transform(Z_te)
-            reconstruction_mse = np.mean((X_te.to_numpy() - X_hat) **2)
-            print("Reconstruction Error from PCA: ", reconstruction_mse)
-            print("Explained Variance Ratio PCA: ", dimension_reduction.explained_variance_ratio_)
+        # ---------------- PCA of Test Features -------------
+        Z_te = dimension_reduction.transform(X_te)
+        X_hat = dimension_reduction.inverse_transform(Z_te)
+        reconstruction_mse = np.mean((X_te.to_numpy() - X_hat) **2)
+        print("Reconstruction Error from PCA: ", reconstruction_mse)
+        print("Explained Variance Ratio PCA: ", dimension_reduction.explained_variance_ratio_)
 
-            # Linear Regression
-            scaled_linreg_predictions = predict_model(linreg_model, Z_te)
-            linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
+        # Linear Regression
+        scaled_linreg_predictions = predict_model(linreg_model, Z_te)
+        linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
 
-            # Undo normalization using test city max power - this is the part that requires Oracle knowledge
-            linreg_predictions = linreg_predictions * np.max(Y_te)
-            print(f"\n\nProcessing {train_city} to {city}")
+        # Undo normalization using test city max power - this is the part that requires Oracle knowledge
+        linreg_predictions = linreg_predictions * np.max(Y_te)
+        print(f"\n\nProcessing davis6 to {city}")
 
-            linreg_results = {
-                "model": "Linear Regression",
-                "rmse": root_mean_squared_error(Y_te, linreg_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
-            }
+        linreg_results = {
+            "model": "Linear Regression",
+            "rmse": root_mean_squared_error(Y_te, linreg_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
+        }
 
-            # MLP Regressor
-            scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
-            mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
-            # Undo normalization using test city max power - this part kinda requires Oracle knowledge
-            mlpr_predictions = mlpr_predictions * np.max(Y_te)
+        # MLP Regressor
+        scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
+        mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
+        # Undo normalization using test city max power - this part kinda requires Oracle knowledge
+        mlpr_predictions = mlpr_predictions * np.max(Y_te)
 
-            mlp_results = {
-                "model": "Multi Layer Perceptron Regressor",
-                "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
-            }
+        mlp_results = {
+            "model": "Multi Layer Perceptron Regressor",
+            "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
+        }
 
-            data = {
-                "problem": "3.2.2",
-                "part": "Cross-city Regression w/ PCA",
-                "training city": train_city,
-                "target city": city,
-                "Reconstruction MSE": reconstruction_mse,
-                "Explained Variance Ratio": dimension_reduction.explained_variance_ratio_,
-                "results": [linreg_results, mlp_results]
-            }
-            _save_json(data, save_dir, "3.2.2", f"{train_city}-{city}", seed)
+        data = {
+            "problem": "3.2.2",
+            "part": "Cross-city Regression w/ PCA",
+            "training city": "davis6",
+            "target city": city,
+            "Reconstruction MSE": reconstruction_mse,
+            "Explained Variance Ratio": dimension_reduction.explained_variance_ratio_,
+            "results": [linreg_results, mlp_results]
+        }
+        _save_json(data, save_dir, "3.2.2", seed, city=f"davis6-{city}")
     
     # For Problem 2_3
     for city in preprocessed_data.keys():
@@ -1264,7 +1350,7 @@ def problem3_2_PCA(preprocessed_data:dict, d, seed:int):
             "Explained Variance Ratio": dimension_reduction.explained_variance_ratio_,
             "results": model_results
         }
-        _save_json(data, save_dir, "3.2.3", city, seed)
+        _save_json(data, save_dir, "3.2.3", seed, city=city)
 
 def problem3_2_KPCA(preprocessed_data:dict, d, seed:int):
     # For Problem 2_1
@@ -1337,99 +1423,96 @@ def problem3_2_KPCA(preprocessed_data:dict, d, seed:int):
             "Explained Variance Ratio": exp_var,
             "results": [linreg_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.2.1", city, seed)
+        _save_json(data, save_dir, "3.2.1", seed, city=city)
 
 
     # For Problem 2_2
-    sixyr_datasets = ['davis6','huron6','sntbarb6','lajolla6']
-    for train_city in sixyr_datasets:
-        train_df = preprocessed_data[train_city]
+    sixyr_datasets = ['huron6','sntbarb6','lajolla6']
+    train_df = preprocessed_data['davis6']
 
-        X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
+    X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
 
-        # -------------- KPCA Here -------------------
-        # Use rbf kernel, usually the best default option, simulates projecting up to an infinite dimension space
-        # gamma is taken as default, 1/f for f number of features
-        dimension_reduction = KernelPCA(n_components=d, kernel="rbf", gamma=None, fit_inverse_transform=True, eigen_solver="randomized", random_state=seed)
-        
-        # KPCA creates a n x n kernel matrix when fitting, so with the larger data sets that will take up multiple GB of memory
-        # I ran out of memory. So we use a random sample of the training data, at maximum 3000 samples
-        rng = np.random.default_rng(seed=seed)
-        fit_idx = rng.choice(len(X_tr), size=min(3000, len(X_tr)), replace=False)
-        dimension_reduction.fit(X_tr.iloc[fit_idx])
+    # -------------- KPCA Here -------------------
+    # Use rbf kernel, usually the best default option, simulates projecting up to an infinite dimension space
+    # gamma is taken as default, 1/f for f number of features
+    dimension_reduction = KernelPCA(n_components=d, kernel="rbf", gamma=None, fit_inverse_transform=True, eigen_solver="randomized", random_state=seed)
+    
+    # KPCA creates a n x n kernel matrix when fitting, so with the larger data sets that will take up multiple GB of memory
+    # I ran out of memory. So we use a random sample of the training data, at maximum 3000 samples
+    rng = np.random.default_rng(seed=seed)
+    fit_idx = rng.choice(len(X_tr), size=min(3000, len(X_tr)), replace=False)
+    dimension_reduction.fit(X_tr.iloc[fit_idx])
 
-        # Now transform all training samples and test samples!
-        Z_tr = dimension_reduction.transform(X_tr) 
-        # --------------------- KPCA End ------------------
+    # Now transform all training samples and test samples!
+    Z_tr = dimension_reduction.transform(X_tr) 
+    # --------------------- KPCA End ------------------
 
-        # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
-        linreg_model = train_linreg(Z_tr, Y_tr)
-        mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
+    # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
+    linreg_model = train_linreg(Z_tr, Y_tr)
+    mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
 
-        test_cities = sixyr_datasets.copy()
-        test_cities.remove(train_city)
-        for city in test_cities:
-            test_df = preprocessed_data[city]
-            save_dir = f"results/Problem3_2/KPCA/d{d}/Cross-City/{train_city}"
-            Y_te = test_df['Output Power'].to_numpy()
-            test_features = test_df.drop(columns=['Year', 'Output Power'])
-            # Find mean of observed test values for Normalized RMSE
-            mean_test_label = np.mean(Y_te)
+    for city in sixyr_datasets:
+        test_df = preprocessed_data[city]
+        save_dir = f"results/Problem3_2/KPCA/d{d}/Cross-City"
+        Y_te = test_df['Output Power'].to_numpy()
+        test_features = test_df.drop(columns=['Year', 'Output Power'])
+        # Find mean of observed test values for Normalized RMSE
+        mean_test_label = np.mean(Y_te)
 
-            X_te = x_scaler.transform(test_features)
+        X_te = x_scaler.transform(test_features)
 
-            # ---------------- KPCA of Test Features -------------
-            Z_te = dimension_reduction.transform(X_te)
-            X_hat = dimension_reduction.inverse_transform(Z_te)
-            reconstruction_mse = np.mean((X_te.to_numpy() - X_hat) **2)
-            print("Reconstruction Error from KPCA: ", reconstruction_mse)
+        # ---------------- KPCA of Test Features -------------
+        Z_te = dimension_reduction.transform(X_te)
+        X_hat = dimension_reduction.inverse_transform(Z_te)
+        reconstruction_mse = np.mean((X_te.to_numpy() - X_hat) **2)
+        print("Reconstruction Error from KPCA: ", reconstruction_mse)
 
-            # Explained variance stand in for KPCA 
-            K = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
-            n = len(fit_idx)
-            total_kernel_variance = n - K.sum() / n          # trace of the centered kernel matrix
-            exp_var = dimension_reduction.eigenvalues_ / total_kernel_variance
-            cum_exp_var = np.cumsum(exp_var)                  # the cumulative curve; stays below 1
-            print("Explained Variance in Kernel's Feature Space: ", exp_var)
+        # Explained variance stand in for KPCA 
+        K = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
+        n = len(fit_idx)
+        total_kernel_variance = n - K.sum() / n          # trace of the centered kernel matrix
+        exp_var = dimension_reduction.eigenvalues_ / total_kernel_variance
+        cum_exp_var = np.cumsum(exp_var)                  # the cumulative curve; stays below 1
+        print("Explained Variance in Kernel's Feature Space: ", exp_var)
 
-            # Linear Regression
-            scaled_linreg_predictions = predict_model(linreg_model, Z_te)
-            linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
+        # Linear Regression
+        scaled_linreg_predictions = predict_model(linreg_model, Z_te)
+        linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
 
-            # Undo normalization using test city max power - this is the part that requires Oracle knowledge
-            linreg_predictions = linreg_predictions * np.max(Y_te)
-            print(f"\n\nProcessing {train_city} to {city}")
+        # Undo normalization using test city max power - this is the part that requires Oracle knowledge
+        linreg_predictions = linreg_predictions * np.max(Y_te)
+        print(f"\n\nProcessing davis6 to {city}")
 
-            linreg_results = {
-                "model": "Linear Regression",
-                "rmse": root_mean_squared_error(Y_te, linreg_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
-            }
+        linreg_results = {
+            "model": "Linear Regression",
+            "rmse": root_mean_squared_error(Y_te, linreg_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
+        }
 
-            # MLP Regressor
-            scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
-            mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
-            # Undo normalization using test city max power - this part kinda requires Oracle knowledge
-            mlpr_predictions = mlpr_predictions * np.max(Y_te)
+        # MLP Regressor
+        scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
+        mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
+        # Undo normalization using test city max power - this part kinda requires Oracle knowledge
+        mlpr_predictions = mlpr_predictions * np.max(Y_te)
 
-            mlp_results = {
-                "model": "Multi Layer Perceptron Regressor",
-                "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
-            }
+        mlp_results = {
+            "model": "Multi Layer Perceptron Regressor",
+            "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
+        }
 
-            data = {
-                "problem": "3.2.2",
-                "part": "Cross-city Regression w/ KPCA",
-                "training city": train_city,
-                "target city": city,
-                "Reconstruction MSE": reconstruction_mse,
-                "Explained Variance Ratio": exp_var,
-                "results": [linreg_results, mlp_results]
-            }
-            _save_json(data, save_dir, "3.2.2", f"{train_city}-{city}", seed)
+        data = {
+            "problem": "3.2.2",
+            "part": "Cross-city Regression w/ KPCA",
+            "training city": "davis6",
+            "target city": city,
+            "Reconstruction MSE": reconstruction_mse,
+            "Explained Variance Ratio": exp_var,
+            "results": [linreg_results, mlp_results]
+        }
+        _save_json(data, save_dir, "3.2.2", seed, city=f"davis6-{city}")
     
     # For Problem 2_3
     for city in preprocessed_data.keys():
@@ -1517,7 +1600,7 @@ def problem3_2_KPCA(preprocessed_data:dict, d, seed:int):
             "Explained Variance Ratio": exp_var,
             "results": model_results
         }
-        _save_json(data, save_dir, "3.2.3", city, seed)
+        _save_json(data, save_dir, "3.2.3", seed, city=city)
 
 def problem3_2_AutoEn(preprocessed_data:dict, d, seed:int):
     # For Problem 2_1
@@ -1576,88 +1659,85 @@ def problem3_2_AutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": [linreg_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.2.1", city, seed)
+        _save_json(data, save_dir, "3.2.1", seed, city=city)
 
 
     # For Problem 2_2
-    sixyr_datasets = ['davis6','huron6','sntbarb6','lajolla6']
-    for train_city in sixyr_datasets:
-        train_df = preprocessed_data[train_city]
+    sixyr_datasets = ['huron6','sntbarb6','lajolla6']
+    train_df = preprocessed_data['davis6']
 
-        X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
+    X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
 
-        # -------------- Autoencoder Here -------------------
-        # Create and train autoencoder for chosen dimension transformation
-        torch.manual_seed(seed)
-        auto_encoder = train_autoencoder(AutoEncoder(X_tr.shape[1], d), X_tr, seed=seed)
+    # -------------- Autoencoder Here -------------------
+    # Create and train autoencoder for chosen dimension transformation
+    torch.manual_seed(seed)
+    auto_encoder = train_autoencoder(AutoEncoder(X_tr.shape[1], d), X_tr, seed=seed)
+    with torch.no_grad():
+        t_tr = torch.as_tensor(X_tr.to_numpy(), dtype=torch.float32)
+        # Reduce dimension of training features
+        Z_tr = auto_encoder.encode(t_tr).numpy()
+        
+    # --------------------- Autoencoder End ------------------
+
+    # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
+    linreg_model = train_linreg(Z_tr, Y_tr)
+    mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
+
+    for city in sixyr_datasets:
+        test_df = preprocessed_data[city]
+        save_dir = f"results/Problem3_2/AE/d{d}/Cross-City"
+        Y_te = test_df['Output Power'].to_numpy()
+        test_features = test_df.drop(columns=['Year', 'Output Power'])
+        # Find mean of observed test values for Normalized RMSE
+        mean_test_label = np.mean(Y_te)
+
+        X_te = x_scaler.transform(test_features)
+
+        # ---------------- AE of Test Features -------------
         with torch.no_grad():
-            t_tr = torch.as_tensor(X_tr.to_numpy(), dtype=torch.float32)
-            # Reduce dimension of training features
-            Z_tr = auto_encoder.encode(t_tr).numpy()
-            
-        # --------------------- Autoencoder End ------------------
+            t_te = torch.as_tensor(X_te.to_numpy(), dtype=torch.float32)
+            # Reduce dimension of test features
+            Z_te = auto_encoder.encode(t_te).numpy()
+            reconstruction_mse = nn.functional.mse_loss(auto_encoder(t_te), t_te).item()
+        print("Reconstruction Error from AutoEncoder: ", reconstruction_mse)
 
-        # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
-        linreg_model = train_linreg(Z_tr, Y_tr)
-        mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
+        # Linear Regression
+        scaled_linreg_predictions = predict_model(linreg_model, Z_te)
+        linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
 
-        test_cities = sixyr_datasets.copy()
-        test_cities.remove(train_city)
-        for city in test_cities:
-            test_df = preprocessed_data[city]
-            save_dir = f"results/Problem3_2/AE/d{d}/Cross-City/{train_city}"
-            Y_te = test_df['Output Power'].to_numpy()
-            test_features = test_df.drop(columns=['Year', 'Output Power'])
-            # Find mean of observed test values for Normalized RMSE
-            mean_test_label = np.mean(Y_te)
+        # Undo normalization using test city max power - this is the part that requires Oracle knowledge
+        linreg_predictions = linreg_predictions * np.max(Y_te)
+        print(f"\n\nProcessing davis6 to {city}")
 
-            X_te = x_scaler.transform(test_features)
+        linreg_results = {
+            "model": "Linear Regression",
+            "rmse": root_mean_squared_error(Y_te, linreg_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
+        }
 
-            # ---------------- AE of Test Features -------------
-            with torch.no_grad():
-                t_te = torch.as_tensor(X_te.to_numpy(), dtype=torch.float32)
-                # Reduce dimension of test features
-                Z_te = auto_encoder.encode(t_te).numpy()
-                reconstruction_mse = nn.functional.mse_loss(auto_encoder(t_te), t_te).item()
-            print("Reconstruction Error from AutoEncoder: ", reconstruction_mse)
+        # MLP Regressor
+        scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
+        mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
+        # Undo normalization using test city max power - this part kinda requires Oracle knowledge
+        mlpr_predictions = mlpr_predictions * np.max(Y_te)
 
-            # Linear Regression
-            scaled_linreg_predictions = predict_model(linreg_model, Z_te)
-            linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
+        mlp_results = {
+            "model": "Multi Layer Perceptron Regressor",
+            "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
+        }
 
-            # Undo normalization using test city max power - this is the part that requires Oracle knowledge
-            linreg_predictions = linreg_predictions * np.max(Y_te)
-            print(f"\n\nProcessing {train_city} to {city}")
-
-            linreg_results = {
-                "model": "Linear Regression",
-                "rmse": root_mean_squared_error(Y_te, linreg_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
-            }
-
-            # MLP Regressor
-            scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
-            mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
-            # Undo normalization using test city max power - this part kinda requires Oracle knowledge
-            mlpr_predictions = mlpr_predictions * np.max(Y_te)
-
-            mlp_results = {
-                "model": "Multi Layer Perceptron Regressor",
-                "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
-            }
-
-            data = {
-                "problem": "3.2.2",
-                "part": "Cross-city Regression w/ AE",
-                "training city": train_city,
-                "target city": city,
-                "Reconstruction MSE": reconstruction_mse,
-                "results": [linreg_results, mlp_results]
-            }
-            _save_json(data, save_dir, "3.2.2", f"{train_city}-{city}", seed)
+        data = {
+            "problem": "3.2.2",
+            "part": "Cross-city Regression w/ AE",
+            "training city": 'davis6',
+            "target city": city,
+            "Reconstruction MSE": reconstruction_mse,
+            "results": [linreg_results, mlp_results]
+        }
+        _save_json(data, save_dir, "3.2.2", seed, city=f"davis6-{city}")
     
     # For Problem 2_3
     for city in preprocessed_data.keys():
@@ -1731,7 +1811,7 @@ def problem3_2_AutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": model_results
         }
-        _save_json(data, save_dir, "3.2.3", city, seed)
+        _save_json(data, save_dir, "3.2.3", seed, city=city)
 
 def problem3_2_VarAutoEn(preprocessed_data:dict, d, seed:int):
     # For Problem 2_1
@@ -1791,89 +1871,86 @@ def problem3_2_VarAutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": [linreg_results, mlp_results]
         }
-        _save_json(data, save_dir, "3.2.1", city, seed)
+        _save_json(data, save_dir, "3.2.1", seed, city=city)
 
 
     # For Problem 2_2
-    sixyr_datasets = ['davis6','huron6','sntbarb6','lajolla6']
-    for train_city in sixyr_datasets:
-        train_df = preprocessed_data[train_city]
+    sixyr_datasets = ['huron6','sntbarb6','lajolla6']
+    train_df = preprocessed_data['davis6']
 
-        X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
+    X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(train_df)        
 
-        # -------------- Variational Autoencoder Here -------------------
-        # Create and train VAE for chosen dimension transformation
-        # Using default value of beta
-        torch.manual_seed(seed)
-        vae = train_autoencoder(VariationalAutoEncoder(X_tr.shape[1], d), X_tr, seed=seed)
+    # -------------- Variational Autoencoder Here -------------------
+    # Create and train VAE for chosen dimension transformation
+    # Using default value of beta
+    torch.manual_seed(seed)
+    vae = train_autoencoder(VariationalAutoEncoder(X_tr.shape[1], d), X_tr, seed=seed)
+    with torch.no_grad():
+        t_tr = torch.as_tensor(X_tr.to_numpy(), dtype=torch.float32)
+        # Reduce dimension of training features
+        Z_tr = vae.encode(t_tr).numpy()
+        
+    # --------------------- VAE End ------------------
+
+    # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
+    linreg_model = train_linreg(Z_tr, Y_tr)
+    mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
+
+    for city in sixyr_datasets:
+        test_df = preprocessed_data[city]
+        save_dir = f"results/Problem3_2/VAE/d{d}/Cross-City"
+        Y_te = test_df['Output Power'].to_numpy()
+        test_features = test_df.drop(columns=['Year', 'Output Power'])
+        # Find mean of observed test values for Normalized RMSE
+        mean_test_label = np.mean(Y_te)
+
+        X_te = x_scaler.transform(test_features)
+
+        # ---------------- VAE of Test Features -------------
         with torch.no_grad():
-            t_tr = torch.as_tensor(X_tr.to_numpy(), dtype=torch.float32)
-            # Reduce dimension of training features
-            Z_tr = vae.encode(t_tr).numpy()
-            
-        # --------------------- VAE End ------------------
+            t_te = torch.as_tensor(X_te.to_numpy(), dtype=torch.float32)
+            # Reduce dimension of test features
+            Z_te = vae.encode(t_te).numpy()
+            reconstruction_mse = nn.functional.mse_loss(vae.decode(vae.encode(t_te)), t_te).item()
+        print("Reconstruction Error from VAE: ", reconstruction_mse)
 
-        # Different setup here compared to other problems. Model is trained once on a single city and then tested three times. Split this up for efficiency
-        linreg_model = train_linreg(Z_tr, Y_tr)
-        mlpr_model = train_mlpr(Z_tr, Y_tr, seed=seed)
+        # Linear Regression
+        scaled_linreg_predictions = predict_model(linreg_model, Z_te)
+        linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
 
-        test_cities = sixyr_datasets.copy()
-        test_cities.remove(train_city)
-        for city in test_cities:
-            test_df = preprocessed_data[city]
-            save_dir = f"results/Problem3_2/VAE/d{d}/Cross-City/{train_city}"
-            Y_te = test_df['Output Power'].to_numpy()
-            test_features = test_df.drop(columns=['Year', 'Output Power'])
-            # Find mean of observed test values for Normalized RMSE
-            mean_test_label = np.mean(Y_te)
+        # Undo normalization using test city max power - this is the part that requires Oracle knowledge
+        linreg_predictions = linreg_predictions * np.max(Y_te)
+        print(f"\n\nProcessing davis6 to {city}")
 
-            X_te = x_scaler.transform(test_features)
+        linreg_results = {
+            "model": "Linear Regression",
+            "rmse": root_mean_squared_error(Y_te, linreg_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
+        }
 
-            # ---------------- VAE of Test Features -------------
-            with torch.no_grad():
-                t_te = torch.as_tensor(X_te.to_numpy(), dtype=torch.float32)
-                # Reduce dimension of test features
-                Z_te = vae.encode(t_te).numpy()
-                reconstruction_mse = nn.functional.mse_loss(vae.decode(vae.encode(t_te)), t_te).item()
-            print("Reconstruction Error from VAE: ", reconstruction_mse)
+        # MLP Regressor
+        scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
+        mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
+        # Undo normalization using test city max power - this part kinda requires Oracle knowledge
+        mlpr_predictions = mlpr_predictions * np.max(Y_te)
 
-            # Linear Regression
-            scaled_linreg_predictions = predict_model(linreg_model, Z_te)
-            linreg_predictions = y_scaler.inverse_transform(scaled_linreg_predictions.reshape(-1, 1)).ravel()
+        mlp_results = {
+            "model": "Multi Layer Perceptron Regressor",
+            "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
+            "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
+            "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
+        }
 
-            # Undo normalization using test city max power - this is the part that requires Oracle knowledge
-            linreg_predictions = linreg_predictions * np.max(Y_te)
-            print(f"\n\nProcessing {train_city} to {city}")
-
-            linreg_results = {
-                "model": "Linear Regression",
-                "rmse": root_mean_squared_error(Y_te, linreg_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, linreg_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, linreg_predictions)
-            }
-
-            # MLP Regressor
-            scaled_mlpr_predictions = predict_model(mlpr_model, Z_te)
-            mlpr_predictions = y_scaler.inverse_transform(scaled_mlpr_predictions.reshape(-1, 1)).ravel()
-            # Undo normalization using test city max power - this part kinda requires Oracle knowledge
-            mlpr_predictions = mlpr_predictions * np.max(Y_te)
-
-            mlp_results = {
-                "model": "Multi Layer Perceptron Regressor",
-                "rmse": root_mean_squared_error(Y_te, mlpr_predictions),
-                "normalized rmse": root_mean_squared_error(Y_te, mlpr_predictions) / mean_test_label,
-                "mean absolute error": mean_absolute_error(Y_te, mlpr_predictions)
-            }
-
-            data = {
-                "problem": "3.2.2",
-                "part": "Cross-city Regression w/ VAE",
-                "training city": train_city,
-                "target city": city,
-                "Reconstruction MSE": reconstruction_mse,
-                "results": [linreg_results, mlp_results]
-            }
-            _save_json(data, save_dir, "3.2.2", f"{train_city}-{city}", seed)
+        data = {
+            "problem": "3.2.2",
+            "part": "Cross-city Regression w/ VAE",
+            "training city": 'davis6',
+            "target city": city,
+            "Reconstruction MSE": reconstruction_mse,
+            "results": [linreg_results, mlp_results]
+        }
+        _save_json(data, save_dir, "3.2.2", seed, city=f"davis6-{city}")
     
     # For Problem 2_3
     for city in preprocessed_data.keys():
@@ -1948,7 +2025,149 @@ def problem3_2_VarAutoEn(preprocessed_data:dict, d, seed:int):
             "Reconstruction MSE": reconstruction_mse,
             "results": model_results
         }
-        _save_json(data, save_dir, "3.2.3", city, seed)
+        _save_json(data, save_dir, "3.2.3", seed, city=city)
+
+# ---------- Problem 3 extras: choosing d, and 2-D visualization ----------
+REDUCTION_METHODS = ["PCA", "KPCA", "AE", "VAE"]
+
+def _reduce_features(method, X_tr, X_te, d, seed):
+    """Fit one dimension-reduction method on the TRAINING features only, then
+    return (Z_tr, Z_te, held-out reconstruction MSE on the test features).
+    Uses the same settings as the problem3_* functions, so the numbers match them."""
+    if method == "PCA":
+        reducer = PCA(n_components=d, random_state=seed)
+        Z_tr = reducer.fit_transform(X_tr)
+        Z_te = reducer.transform(X_te)
+        X_hat = reducer.inverse_transform(Z_te)
+    elif method == "KPCA":
+        # Same 3000-row fitting subsample as problem3_1_KPCA, to keep the kernel matrix in memory
+        reducer = KernelPCA(n_components=d, kernel="rbf", fit_inverse_transform=True, eigen_solver="randomized", random_state=seed)
+        rng = np.random.default_rng(seed=seed)
+        fit_idx = rng.choice(len(X_tr), size=min(3000, len(X_tr)), replace=False)
+        reducer.fit(X_tr.iloc[fit_idx])
+        Z_tr = reducer.transform(X_tr)
+        Z_te = reducer.transform(X_te)
+        X_hat = reducer.inverse_transform(Z_te)
+    elif method in ("AE", "VAE"):
+        torch.manual_seed(seed)
+        net = AutoEncoder(X_tr.shape[1], d) if method == "AE" else VariationalAutoEncoder(X_tr.shape[1], d)
+        net = train_autoencoder(net, X_tr, seed=seed)
+        with torch.no_grad():
+            t_tr = torch.as_tensor(X_tr.to_numpy(), dtype=torch.float32)
+            t_te = torch.as_tensor(X_te.to_numpy(), dtype=torch.float32)
+            Z_tr = net.encode(t_tr).numpy()
+            Z_te = net.encode(t_te).numpy()
+            # For the VAE, decode the mean code (no sampling), as in problem3_1_VarAutoEn
+            X_hat = net.decode(net.encode(t_te)).numpy()
+    else:
+        raise ValueError(f"Unknown reduction method: {method}")
+    reconstruction_mse = float(np.mean((X_te.to_numpy() - X_hat) ** 2))
+    return Z_tr, Z_te, reconstruction_mse
+
+def _find_knee(ds, errors):
+    """Pick the knee of a decreasing curve: the d whose point lies farthest below the straight
+    line joining the first and last points (the 'Kneedle' idea). Both axes are rescaled to 0-1 first."""
+    x = (np.asarray(ds, dtype=float) - ds[0]) / (ds[-1] - ds[0])
+    e = np.asarray(errors, dtype=float)
+    y = (e - e.min()) / (e.max() - e.min() + 1e-12)
+    # The line joins (0, y[0]) and (1, y[-1]); distance below it is (line - y)
+    line = y[0] + (y[-1] - y[0]) * x
+    return int(ds[int(np.argmax(line - y))])
+
+def problem3_reconstruction_curve(preprocessed_data:dict, seed:int, cities=("amhst", "davis6"), ds=(1, 2, 3, 5, 8, 12, 15)):
+    """Held-out reconstruction MSE vs d for PCA, KPCA, AE and VAE, used to choose d at the knee.
+    Runs for both feature sets used in Problem 3.1: the sky-condition features (GHI and Clearsky GHI
+    removed) and the output-power features (Output Power removed). AE/VAE retrain once per d, so
+    only a few cities are run by default."""
+    feature_sets = {
+        "Sky-Condition": _problem1_1_preprocess,
+        "Output-Power": _problem1_2_preprocess,
+    }
+    for task, preprocess in feature_sets.items():
+        save_dir = f"results/Problem3_Curves/{task}"
+        os.makedirs(save_dir, exist_ok=True)
+        task_results = []
+        for city in cities:
+            X_tr, _, X_te, _ = preprocess(preprocessed_data[city].copy())
+            valid_ds = [d for d in ds if d < X_tr.shape[1]]
+            curves, knees = {}, {}
+            for method in REDUCTION_METHODS:
+                curves[method] = [_reduce_features(method, X_tr, X_te, d, seed)[2] for d in valid_ds]
+                knees[method] = _find_knee(valid_ds, curves[method])
+                print(f"{task} {city} {method}: knee at d={knees[method]}")
+
+            fig, ax = plt.subplots(figsize=(7, 4.5))
+            for method in REDUCTION_METHODS:
+                line, = ax.plot(valid_ds, curves[method], marker="o", label=f"{method} (knee d={knees[method]})")
+                ax.scatter([knees[method]], [curves[method][valid_ds.index(knees[method])]], s=120,
+                           facecolors="none", edgecolors=line.get_color(), linewidths=2)
+            ax.set_xlabel("Number of components d")
+            ax.set_ylabel("Held-out reconstruction MSE (standardized features)")
+            ax.set_title(f"Problem 3: reconstruction error vs d - {task}, {city} (seed {seed})")
+            ax.set_xticks(valid_ds)
+            ax.legend()
+            fig.tight_layout()
+            plot_path = os.path.join(save_dir, f"3_recon-vs-d_{task}_{city}_seed({seed}).png")
+            fig.savefig(plot_path, dpi=150)
+            plt.close(fig)
+
+            task_results.append({
+                "city": city,
+                "d values": valid_ds,
+                "reconstruction mse": curves,
+                "knee d": knees,
+                "plot": plot_path,
+            })
+        _save_json({"problem": "3", "part": f"Reconstruction error vs d ({task})", "results": task_results}, save_dir, "3_recon-vs-d", seed, city=task)
+
+def problem3_tsne(preprocessed_data:dict, d:int, seed:int, cities=("amhst", "davis6"), n_points=3000, n_neighbors=10):
+    """2-D t-SNE maps of the TEST features: raw, and after each d-dimensional reduction.
+    Colored by sky condition (Problem 1.1 labels) and by output-power tercile (Problem 1.2 labels).
+    Trustworthiness (0-1, higher is better) measures how well each 2-D map keeps the
+    nearest neighbors of the original raw feature space."""
+    from sklearn.manifold import TSNE, trustworthiness
+    tasks = {
+        "Sky-Condition": (_problem1_1_preprocess, SKY_CLASSES),
+        "Output-Power": (_problem1_2_preprocess, list(POWER_CLASSES)),
+    }
+    colors = ["tab:orange", "tab:green", "tab:blue"]
+    for task, (preprocess, classes) in tasks.items():
+        save_dir = f"results/Problem3_TSNE/d{d}/{task}"
+        os.makedirs(save_dir, exist_ok=True)
+        task_results = []
+        for city in cities:
+            X_tr, _, X_te, Y_te = preprocess(preprocessed_data[city].copy())
+            Y_te = np.asarray(Y_te).astype(str)
+            # t-SNE is O(n^2), so use the same random subsample of test rows for every panel
+            rng = np.random.default_rng(seed=seed)
+            sub = np.sort(rng.choice(len(X_te), size=min(n_points, len(X_te)), replace=False))
+            X_sub = X_te.to_numpy()[sub]
+
+            representations = {"Raw features": X_sub}
+            for method in REDUCTION_METHODS:
+                _, Z_te, _ = _reduce_features(method, X_tr, X_te, d, seed)
+                representations[f"{method} (d={d})"] = Z_te[sub]
+
+            fig, axes = plt.subplots(1, len(representations), figsize=(4.2 * len(representations), 4.4))
+            trust = {}
+            for ax, (name, Z) in zip(axes, representations.items()):
+                emb = TSNE(n_components=2, perplexity=30, init="pca", random_state=seed).fit_transform(Z)
+                trust[name] = float(trustworthiness(X_sub, emb, n_neighbors=n_neighbors))
+                for cls, color in zip(classes, colors):
+                    mask = Y_te[sub] == cls
+                    ax.scatter(emb[mask, 0], emb[mask, 1], s=3, alpha=0.5, color=color, label=cls)
+                ax.set_title(f"{name}\ntrustworthiness {trust[name]:.3f}")
+                ax.set_xticks([]); ax.set_yticks([])
+            axes[0].legend(markerscale=4, loc="best")
+            fig.suptitle(f"Problem 3: t-SNE of test features colored by {task} - {city} (seed {seed}, {len(sub)} points)")
+            fig.tight_layout()
+            plot_path = os.path.join(save_dir, f"3_tsne_{task}_{city}_d{d}_seed({seed}).png")
+            fig.savefig(plot_path, dpi=150)
+            plt.close(fig)
+            print(f"t-SNE {task} {city}: " + ", ".join(f"{k}={v:.3f}" for k, v in trust.items()))
+
+            task_results.append({"city": city, "points": int(len(sub)), "trustworthiness": trust, "plot": plot_path})
+        _save_json({"problem": "3", "part": f"t-SNE ({task})", "d": d, "n_neighbors": n_neighbors, "results": task_results}, save_dir, "3_tsne", seed, city=task)
 
 # ----------- Problem 4: Semi-supervised Learning --------------
 # Pick base task (choosing problem 1)
@@ -2001,6 +2220,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             nb_results = {
                 "model": "Naive Bayes",
                 "balanced accuracy": balanced_accuracy_score(Y_te, nb_predictions),
+                "macro f1": f1_score(Y_te, nb_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "4.1", city, "NaiveBayes", seed)            
             }
 
@@ -2015,6 +2235,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             knn_results = {
                 "model": "KNN",
                 "balanced accuracy": balanced_accuracy_score(Y_te, knn_predictions),
+                "macro f1": f1_score(Y_te, knn_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "4.1", city, "KNN", seed)            
             }
 
@@ -2028,6 +2249,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             rf_results = {
                 "model": "Random Forest",
                 "balanced accuracy": balanced_accuracy_score(Y_te, rf_predictions),
+                "macro f1": f1_score(Y_te, rf_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "4.1", city, "RandomForest", seed)            
             }
 
@@ -2041,6 +2263,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             mlp_results = {
                 "model": "Multi Layer Perceptron",
                 "balanced accuracy": balanced_accuracy_score(Y_te, mlpc_predictions),
+                "macro f1": f1_score(Y_te, mlpc_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "4.1", city, "MLPClassifier", seed)            
             }
 
@@ -2054,6 +2277,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             self_nb_results = {
                 "model": "SelfTrained Naive Bayes",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_nb_pred),
+                "macro f1": f1_score(Y_te, semi_nb_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_nb_pred, classes, save_dir, "4.1", city, "ST-NaiveBayes", seed)
             }
 
@@ -2065,6 +2289,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             self_knn_results = {
                 "model": "SelfTrained KNN",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_knn_pred),
+                "macro f1": f1_score(Y_te, semi_knn_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_knn_pred, classes, save_dir, "4.1", city, "ST-KNN", seed)            
             }
 
@@ -2076,6 +2301,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             self_rf_results = {
                 "model": "SelfTrained Random Forest",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_rf_pred),
+                "macro f1": f1_score(Y_te, semi_rf_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_rf_pred, classes, save_dir, "4.1", city, "ST-RandomForest", seed)            
             }
 
@@ -2087,6 +2313,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             self_mlp_results = {
                 "model": "SelfTrained Multi Layer Perceptron",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_mlp_pred),
+                "macro f1": f1_score(Y_te, semi_mlp_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_mlp_pred, classes, save_dir, "4.1", city, "ST-MLPClassifier", seed)            
             }
 
@@ -2101,6 +2328,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             super_label_spread_results = {
                 "model": "Label Spreading",
                 "balanced accuracy": balanced_accuracy_score(Y_te, super_label_spread_pred),
+                "macro f1": f1_score(Y_te, super_label_spread_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, super_label_spread_pred, classes, save_dir, "4.1", city, "Label Spreading", seed)
             }
 
@@ -2111,6 +2339,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
             label_spread_results = {
                 "model": "Label Spreading",
                 "balanced accuracy": balanced_accuracy_score(Y_te, label_spread_pred),
+                "macro f1": f1_score(Y_te, label_spread_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, label_spread_pred, classes, save_dir, "4.1", city, "Semi Label Spreading", seed)
             }
 
@@ -2140,6 +2369,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
                 stacked_result = {
                     "model": f"Label Stacking w/ {name}",
                     "balanced accuracy": balanced_accuracy_score(Y_te, pred),
+                    "macro f1": f1_score(Y_te, pred, average="macro"),
                     "confusion matrix": _save_confusion_matrix(Y_te, pred, classes, save_dir, "4.1", city, f"LS-{name}", seed)
                 }
                 ls_stacked_results.append(stacked_result)
@@ -2172,6 +2402,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
                 co_resutls = {
                     "model": f"Co-Training w/ {name}",
                     "balanced accuracy": balanced_accuracy_score(Y_te, predictions),
+                    "macro f1": f1_score(Y_te, predictions, average="macro"),
                     "confusion matrix": _save_confusion_matrix(Y_te, predictions, classes, save_dir, "4.1", city, f"Co-{name}", seed)
                 }
                 co_training_results.append(co_resutls)
@@ -2192,7 +2423,7 @@ def problem4_1(preprocessed_data:dict, seed:int):
                 "label spreading stacked": ls_stacked_results,
                 "co training results": co_training_results
             }
-            _save_json(data, save_dir, "4.1", city, seed)
+            _save_json(data, save_dir, "4.1", seed, city=city)
 
 def problem4_2(preprocessed_data:dict, seed:int):
     # Generation regime classification - Labeling Output Power as low / medium / high
@@ -2226,6 +2457,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             nb_results = {
                 "model": "Naive Bayes",
                 "balanced accuracy": balanced_accuracy_score(Y_te, nb_predictions),
+                "macro f1": f1_score(Y_te, nb_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "4.2", city, "NaiveBayes", seed)            
             }
 
@@ -2238,6 +2470,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             knn_results = {
                 "model": "KNN",
                 "balanced accuracy": balanced_accuracy_score(Y_te, knn_predictions),
+                "macro f1": f1_score(Y_te, knn_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "4.2", city, "KNN", seed)            
             }
 
@@ -2248,6 +2481,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             rf_results = {
                 "model": "Random Forest",
                 "balanced accuracy": balanced_accuracy_score(Y_te, rf_predictions),
+                "macro f1": f1_score(Y_te, rf_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "4.2", city, "RandomForest", seed)            
             }
 
@@ -2258,6 +2492,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             mlp_results = {
                 "model": "Multi Layer Perceptron",
                 "balanced accuracy": balanced_accuracy_score(Y_te, mlpc_predictions),
+                "macro f1": f1_score(Y_te, mlpc_predictions, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "4.2", city, "MLPClassifier", seed)            
             }
 
@@ -2267,6 +2502,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             self_nb_results = {
                 "model": "SelfTrained Naive Bayes",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_nb_pred),
+                "macro f1": f1_score(Y_te, semi_nb_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_nb_pred, classes, save_dir, "4.2", city, "ST-NaiveBayes", seed)
             }
 
@@ -2275,6 +2511,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             self_knn_results = {
                 "model": "SelfTrained KNN",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_knn_pred),
+                "macro f1": f1_score(Y_te, semi_knn_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_knn_pred, classes, save_dir, "4.2", city, "ST-KNN", seed)            
             }
 
@@ -2283,6 +2520,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             self_rf_results = {
                 "model": "SelfTrained Random Forest",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_rf_pred),
+                "macro f1": f1_score(Y_te, semi_rf_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_rf_pred, classes, save_dir, "4.2", city, "ST-RandomForest", seed)            
             }
 
@@ -2291,6 +2529,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             self_mlp_results = {
                 "model": "SelfTrained Multi Layer Perceptron",
                 "balanced accuracy": balanced_accuracy_score(Y_te, semi_mlp_pred),
+                "macro f1": f1_score(Y_te, semi_mlp_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, semi_mlp_pred, classes, save_dir, "4.2", city, "ST-MLPClassifier", seed)            
             }
 
@@ -2301,6 +2540,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             super_label_spread_results = {
                 "model": "Label Spreading",
                 "balanced accuracy": balanced_accuracy_score(Y_te, super_label_spread_pred),
+                "macro f1": f1_score(Y_te, super_label_spread_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, super_label_spread_pred, classes, save_dir, "4.2", city, "Label Spreading", seed)
             }
 
@@ -2311,6 +2551,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
             label_spread_results = {
                 "model": "Label Spreading",
                 "balanced accuracy": balanced_accuracy_score(Y_te, label_spread_pred),
+                "macro f1": f1_score(Y_te, label_spread_pred, average="macro"),
                 "confusion matrix": _save_confusion_matrix(Y_te, label_spread_pred, classes, save_dir, "4.2", city, "Semi Label Spreading", seed)
             }
 
@@ -2337,6 +2578,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
                 stacked_result = {
                     "model": f"Label Stacking w/ {name}",
                     "balanced accuracy": balanced_accuracy_score(Y_te, pred),
+                    "macro f1": f1_score(Y_te, pred, average="macro"),
                     "confusion matrix": _save_confusion_matrix(Y_te, pred, classes, save_dir, "4.2", city, f"LS-{name}", seed)
                 }
                 ls_stacked_results.append(stacked_result)
@@ -2368,6 +2610,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
                 co_resutls = {
                     "model": f"Co-Training w/ {name}",
                     "balanced accuracy": balanced_accuracy_score(Y_te, predictions),
+                    "macro f1": f1_score(Y_te, predictions, average="macro"),
                     "confusion matrix": _save_confusion_matrix(Y_te, predictions, classes, save_dir, "4.2", city, f"Co-{name}", seed)
                 }
                 co_training_results.append(co_resutls)
@@ -2384,7 +2627,7 @@ def problem4_2(preprocessed_data:dict, seed:int):
                 "label spreading stacked": ls_stacked_results,
                 "co training results": co_training_results
             }
-            _save_json(data, save_dir, "4.2", city, seed)
+            _save_json(data, save_dir, "4.2", seed, city=city)
 
 # --------------- Problem 5: Transfer Learning -----------------
 # Source = Davis6, Target = Amhst3
@@ -2490,7 +2733,8 @@ def problem5_1(preprocessed_data:dict, seed:int):
         # Randomly pick small number of training points
         rng = np.random.default_rng(seed=seed)
         # For small k values, the metrics have a large standard deviation, so we will perform the test 5 times and then report mean +/- std
-        fewshot_metrics = []
+        fewshot_rfmetrics = []
+        fewshot_mlpmetrics = []
         or_metrics = []
         pf_metrics = []
         ft_metrics = []
@@ -2500,9 +2744,16 @@ def problem5_1(preprocessed_data:dict, seed:int):
             x_k = Xt_tr.iloc[idx]
 
             # Other baseline, Few-Shot, training only on k samples
-            fewshot_pred = train_and_predict_rf(x_k, yt_tr_en[idx], Xt_te, seed=seed)
-            fewshot_pred = le.inverse_transform(fewshot_pred)
-            fewshot_metrics.append(balanced_accuracy_score(Yt_te, fewshot_pred))
+            fewshot_predrf = train_and_predict_rf(x_k, yt_tr_en[idx], Xt_te, seed=seed)
+            fewshot_predrf = le.inverse_transform(fewshot_predrf)
+            fewshot_rfmetrics.append(balanced_accuracy_score(Yt_te, fewshot_predrf))
+
+            # Also try fewshot with MLPClassifier that we use for finetuning
+            fewshot_mlpmodel = MLPClassifierNet(x_k.shape[1], len(classes))
+            fewshot_mlpmodel = fit_tlclassifier(fewshot_mlpmodel, x_k.to_numpy(), yt_tr_en[idx], seed=seed, epochs=20, lr=1e-3, batch_size=128)
+            fewshot_mlppred = predict_classifier(fewshot_mlpmodel, Xt_te.to_numpy())
+            fewshot_mlppred = le.inverse_transform(fewshot_mlppred)
+            fewshot_mlpmetrics.append(balanced_accuracy_score(Yt_te, fewshot_mlppred))
 
             # Method 1 - output recalibration, a logistic regression on the source model log-probabilites
             or_pred = tl_recalibrate(P_src_tr[idx], yt_tr_en[idx], P_src_te)
@@ -2529,22 +2780,35 @@ def problem5_1(preprocessed_data:dict, seed:int):
             fthead_pred = le.inverse_transform(fthead_pred)
             ft_head_metrics.append(balanced_accuracy_score(Yt_te, fthead_pred))
 
+        # Use the larger of the two few-shot measurements to calculate gain
         results = {
             "k": k,
-            "mean few-shot": np.mean(fewshot_metrics),
-            "std few-shot": np.std(fewshot_metrics),
-            "mean recalibrate": np.mean(or_metrics),
-            "std recalibrate": np.std(or_metrics),
-            "recalibrate gain": np.mean(or_metrics) - np.mean(fewshot_metrics),
-            "mean pred as feat": np.mean(pf_metrics),
-            "std pred as feat": np.std(pf_metrics),
-            "pred as feat gain": np.mean(pf_metrics) - np.mean(fewshot_metrics),
-            "mean fine-tune": np.mean(ft_metrics),
-            "std fine-tune": np.std(ft_metrics),
-            "fine-tune gain": np.mean(ft_metrics) - np.mean(fewshot_metrics),
-            "mean head-ft": np.mean(ft_head_metrics),
-            "std head-ft": np.std(ft_head_metrics),
-            "head-ft gain": np.mean(ft_head_metrics) - np.mean(fewshot_metrics),
+            "Few-shot Results": {
+                "mean balanced accuracy RF": np.mean(fewshot_rfmetrics),
+                "std balanced accuracy RF": np.std(fewshot_rfmetrics),
+                "mean balanced accuracy MLP": np.mean(fewshot_rfmetrics),
+                "std balanced accuracy MLP": np.std(fewshot_rfmetrics),
+            },
+            "Output Recalibrate Results": {
+                "mean balanced accuracy": np.mean(or_metrics),
+                "std balanced accuracy": np.std(or_metrics),
+                "balanced accuracy gain": np.mean(or_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
+            "Prediction as Feature Results": {
+                "mean balanced accuracy": np.mean(pf_metrics),
+                "std balanced accuracy": np.std(pf_metrics),
+                "balanced accuracy gain": np.mean(pf_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
+            "Full Fine-Tuning Results": {
+                "mean balanced accuracy": np.mean(ft_metrics),
+                "std balanced accuracy": np.std(ft_metrics),
+                "balanced accuracy gain": np.mean(ft_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
+            "Head-only Fine-Tuning Results": {
+                "mean balanced accuracy": np.mean(ft_head_metrics),
+                "std balanced accuracy": np.std(ft_head_metrics),
+                "balanced accuracy gain": np.mean(ft_head_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
         }
         tf_results.append(results)
 
@@ -2556,7 +2820,7 @@ def problem5_1(preprocessed_data:dict, seed:int):
         "Pytorch MLP zero shot": torch_zs_result,
         "transfer learning results": tf_results,
     }
-    _save_json(data, save_dir, "5.1", "Amhst", seed)
+    _save_json(data, save_dir, "5.1", seed, city="Amhst")
 
 # For problem 1.2
 def problem5_2(preprocessed_data:dict, seed:int):
@@ -2612,7 +2876,7 @@ def problem5_2(preprocessed_data:dict, seed:int):
     zs_results = []
     for name, pred in zs_models.items():
         baseline_result = {
-            "model": f"ZeroShot Baseline",
+            "model": f"ZeroShot {name}",
             "balanced accuracy": balanced_accuracy_score(Yt_te, pred),
             "confusion matrix": _save_confusion_matrix(Yt_te, pred, classes, save_dir, "5.2", "Amhst", f"ZeroShot-{name}", seed)
         }
@@ -2653,7 +2917,8 @@ def problem5_2(preprocessed_data:dict, seed:int):
         # Randomly pick small number of training points
         rng = np.random.default_rng(seed=seed)
         # For small k values, the metrics have a large standard deviation, so we will perform the test 5 times and then report mean +/- std
-        fewshot_metrics = []
+        fewshot_rfmetrics = []
+        fewshot_mlpmetrics = []
         or_metrics = []
         pf_metrics = []
         ft_metrics = []
@@ -2663,9 +2928,16 @@ def problem5_2(preprocessed_data:dict, seed:int):
             x_k = Xt_tr.iloc[idx]
 
             # Other baseline, Few-Shot, training only on k samples
-            fewshot_pred = train_and_predict_rf(x_k, yt_tr_en[idx], Xt_te, seed=seed)
-            fewshot_pred = le.inverse_transform(fewshot_pred)
-            fewshot_metrics.append(balanced_accuracy_score(Yt_te, fewshot_pred))
+            fewshot_predrf = train_and_predict_rf(x_k, yt_tr_en[idx], Xt_te, seed=seed)
+            fewshot_predrf = le.inverse_transform(fewshot_predrf)
+            fewshot_rfmetrics.append(balanced_accuracy_score(Yt_te, fewshot_predrf))
+
+            # Also try fewshot with MLPClassifier that we use for finetuning
+            fewshot_mlpmodel = MLPClassifierNet(x_k.shape[1], len(classes))
+            fewshot_mlpmodel = fit_tlclassifier(fewshot_mlpmodel, x_k.to_numpy(), yt_tr_en[idx], seed=seed, epochs=20, lr=1e-3, batch_size=128)
+            fewshot_mlppred = predict_classifier(fewshot_mlpmodel, Xt_te.to_numpy())
+            fewshot_mlppred = le.inverse_transform(fewshot_mlppred)
+            fewshot_mlpmetrics.append(balanced_accuracy_score(Yt_te, fewshot_mlppred))
 
             # Method 1 - output recalibration, a logistic regression on the source model log-probabilites
             or_pred = tl_recalibrate(P_src_tr[idx], yt_tr_en[idx], P_src_te)
@@ -2694,20 +2966,32 @@ def problem5_2(preprocessed_data:dict, seed:int):
 
         results = {
             "k": k,
-            "mean few-shot": np.mean(fewshot_metrics),
-            "std few-shot": np.std(fewshot_metrics),
-            "mean recalibrate": np.mean(or_metrics),
-            "std recalibrate": np.std(or_metrics),
-            "recalibrate gain": np.mean(or_metrics) - np.mean(fewshot_metrics),
-            "mean pred as feat": np.mean(pf_metrics),
-            "std pred as feat": np.std(pf_metrics),
-            "pred as feat gain": np.mean(pf_metrics) - np.mean(fewshot_metrics),
-            "mean fine-tune": np.mean(ft_metrics),
-            "std fine-tune": np.std(ft_metrics),
-            "fine-tune gain": np.mean(ft_metrics) - np.mean(fewshot_metrics),
-            "mean head-ft": np.mean(ft_head_metrics),
-            "std head-ft": np.std(ft_head_metrics),
-            "head-ft gain": np.mean(ft_head_metrics) - np.mean(fewshot_metrics),
+            "Few-shot Results": {
+                "mean balanced accuracy RF": np.mean(fewshot_rfmetrics),
+                "std balanced accuracy RF": np.std(fewshot_rfmetrics),
+                "mean balanced accuracy MLP": np.mean(fewshot_rfmetrics),
+                "std balanced accuracy MLP": np.std(fewshot_rfmetrics),
+            },
+            "Output Recalibrate Results": {
+                "mean balanced accuracy": np.mean(or_metrics),
+                "std balanced accuracy": np.std(or_metrics),
+                "balanced accuracy gain": np.mean(or_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
+            "Prediction as Feature Results": {
+                "mean balanced accuracy": np.mean(pf_metrics),
+                "std balanced accuracy": np.std(pf_metrics),
+                "balanced accuracy gain": np.mean(pf_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
+            "Full Fine-Tuning Results": {
+                "mean balanced accuracy": np.mean(ft_metrics),
+                "std balanced accuracy": np.std(ft_metrics),
+                "balanced accuracy gain": np.mean(ft_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
+            "Head-only Fine-Tuning Results": {
+                "mean balanced accuracy": np.mean(ft_head_metrics),
+                "std balanced accuracy": np.std(ft_head_metrics),
+                "balanced accuracy gain": np.mean(ft_head_metrics) - np.max([np.mean(fewshot_rfmetrics),np.mean(fewshot_mlpmetrics)]),
+            },
         }
         tf_results.append(results)
 
@@ -2718,4 +3002,4 @@ def problem5_2(preprocessed_data:dict, seed:int):
         "Pytorch MLP zero shot": torch_zs_result,
         "transfer learning results": tf_results,
     }
-    _save_json(data, save_dir, "5.2", "Amhst", seed)
+    _save_json(data, save_dir, "5.2", seed, city="Amhst")

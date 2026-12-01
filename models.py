@@ -2,11 +2,13 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neural_network import MLPClassifier, MLPRegressor
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.semi_supervised import SelfTrainingClassifier, LabelSpreading
 import numpy as np
 import torch 
 from torch import nn, optim
 from torch.utils.data import TensorDataset, DataLoader
+import copy
 
 def _to_loader (features, labels, batch_size=64, shuffle=False):
     """Standardize windowed input features and labels to be a tensor dataset for PyTorch RNN models.
@@ -26,7 +28,7 @@ def train_and_predict_nb(train_features, train_labels, test_features):
     return sklearn_predictions
 
 def train_and_predict_knn(train_features, train_labels, test_features):
-    sklearn_knn = KNeighborsClassifier(n_neighbors=3)
+    sklearn_knn = KNeighborsClassifier(n_neighbors=7)
     sklearn_knn.fit(train_features, train_labels)
     sklearn_knn_predictions = sklearn_knn.predict(test_features)
     return sklearn_knn_predictions
@@ -288,3 +290,159 @@ class VariationalAutoEncoder(nn.Module):
         kl = (-0.5 * (1 + logvar - mu.pow(2) - logvar.exp()).sum(dim=1)).mean()
         return recon_loss + self.beta * kl
 
+
+# Threshold raised for all self-training classifiers, as it was pseudo-labeling too many rows during the first iteration
+def self_training_nb(x_tr, y_tr, x_te):
+    clf = GaussianNB()
+    self_training_model = SelfTrainingClassifier(clf, threshold=0.9)
+    self_training_model.fit(x_tr, y_tr)
+    predictions = self_training_model.predict(x_te)
+    return predictions
+
+def self_training_knn(x_tr, y_tr, x_te):
+    clf = KNeighborsClassifier(n_neighbors=7)
+    self_training_model = SelfTrainingClassifier(clf, threshold=0.9)
+    self_training_model.fit(x_tr, y_tr)
+    predictions = self_training_model.predict(x_te)
+    return predictions
+
+def self_training_rf(x_tr, y_tr, x_te, seed:int):
+    clf = RandomForestClassifier(n_estimators=100, random_state=seed)
+    self_training_model = SelfTrainingClassifier(clf, threshold=0.9)
+    self_training_model.fit(x_tr, y_tr)
+    predictions = self_training_model.predict(x_te)
+    return predictions
+
+def self_training_mlp(x_tr, y_tr, x_te, seed:int):
+    clf = MLPClassifier(hidden_layer_sizes=(100,), activation='tanh', max_iter=1000, early_stopping=True, n_iter_no_change=10, random_state=seed)
+    self_training_model = SelfTrainingClassifier(clf, threshold=0.9)
+    self_training_model.fit(x_tr, y_tr)
+    predictions = self_training_model.predict(x_te)
+    return predictions
+
+def label_spreading_train_predict(x_tr, y_tr, x_te):
+    # The default kernel for labelspreading is rbf, which creates too large of a matrix for my memory
+    # Reduced it to KNN which is more sparse
+    label_spread = LabelSpreading(kernel="knn", n_neighbors=7, alpha=0.2, max_iter=100)
+    label_spread.fit(x_tr, y_tr)
+
+    predictions = label_spread.predict(x_te)
+    # Return predictions and all assigned pseudo labels
+    return predictions, label_spread.transduction_
+
+# Given a base weak classifier, make two instances of the model with disjoint training features
+def co_train(clf, x_tr, y_tr, x_te, cols_a, cols_b, k_per_class=300, threshold=0.9, max_iter=15):
+    y = y_tr.copy()
+    X_a, X_b = x_tr[cols_a].to_numpy(), x_tr[cols_b].to_numpy()
+    classes = np.unique(y[y != -1])
+    for _ in range(max_iter):
+        lab, unlab = y != -1, np.where(y==-1)[0]
+        if len(unlab) == 0:
+            break
+        h_a = clf().fit(X_a[lab], y[lab])
+        h_b = clf().fit(X_b[lab], y[lab])
+
+        new_lab = {}
+        for h, Xv in [(h_a, X_a), (h_b, X_b)]:
+            proba = h.predict_proba(Xv[unlab])
+            pred, conf = h.classes_[proba.argmax(1)], proba.max(1)
+            for c in classes:
+                idx = np.where((pred == c) & (conf >= threshold))[0]
+                top = idx[np.argsort(-conf[idx])][:k_per_class]
+                for i in unlab[top]:
+                    # If two models disagree, keep unlabeled
+                    if new_lab.get(i, c) != c:
+                        new_lab[i] = None
+                    else:
+                        new_lab[i] = c
+
+        added = {i: c for i, c in new_lab.items() if c is not None}
+        if not added:
+            break
+
+        y[list(added)] = list(added.values())
+    
+    lab = y != -1
+    h_a = clf().fit(X_a[lab], y[lab])
+    h_b = clf().fit(X_b[lab], y[lab])
+    # Final prediction is an average of the two models
+    proba = (h_a.predict_proba(x_te[cols_a].to_numpy()) + h_b.predict_proba(x_te[cols_b].to_numpy())) / 2
+    # Return final predictions and final labels for diagnostics
+    return h_a.classes_[proba.argmax(1)], y
+
+# Using a early stopping version of MLP Classifier for problem 4, as otherwise self-training and co-training with it took far too long
+def mlpc_with_early_stop(train_features, train_labels, test_features, seed):
+    sklearn_mlpc = MLPClassifier(hidden_layer_sizes=(100,), activation='tanh', max_iter=1000, early_stopping=True, n_iter_no_change=10, random_state=seed)
+    sklearn_mlpc.fit(train_features, train_labels)
+    sklearn_mlpc_predictions = sklearn_mlpc.predict(test_features)
+    return sklearn_mlpc_predictions
+
+# Transfer Learning Recalibrate, using a logistic regression on the base model probabilities
+def tl_recalibrate(P_src_k, y_tr, P_src_test):
+    if len(np.unique(y_tr)) < 2:                     # if one class, revert to zero-shot
+        return P_src_test.argmax(1)
+    Z_tr, Z_te = np.log(P_src_k + 1e-3), np.log(P_src_test + 1e-3)   # RF gives exact zeros, so add a little noise (+1e-3)
+    cal = LogisticRegression(C=1.0, max_iter=1000).fit(Z_tr, y_tr)
+    return cal.predict(Z_te)
+
+# Transfer Learning using base model prediction as a feature
+def tl_pred_as_feat(X_k, P_src_k, y_tr, X_test, P_src_test, seed):
+    F_tr  = np.hstack([X_k.to_numpy(),    P_src_k])      # original features + source class probabilities
+    F_te = np.hstack([X_test.to_numpy(), P_src_test])
+
+    # Now stack a new RF, using the new features
+    model = RandomForestClassifier(n_estimators=100, random_state=seed, n_jobs=-1).fit(F_tr, y_tr)
+    return model.predict(F_te)
+
+# Transfer Learning MLP Classifier, with a feature extracting "body" and a classifier "head"
+class MLPClassifierNet(nn.Module):
+    def __init__(self, num_feats, n_classes, hidden=64):
+        super().__init__()
+        self.body = nn.Sequential(
+            nn.Linear(num_feats, hidden),
+            nn.ReLU(),
+            nn.Linear(hidden, hidden),
+            nn.ReLU()
+        )
+        # Reduce down to number of classes
+        self.head = nn.Linear(hidden, n_classes)
+
+    def forward(self, x):
+        return self.head(self.body(x))
+
+def fit_tlclassifier(model, x, y, epochs, lr, seed, batch_size=64, params=None):
+    # Set seed
+    torch.manual_seed(seed)
+    x = torch.tensor(x, dtype=torch.float32)
+    y = torch.tensor(y, dtype=torch.long)                       # long labels for cross-entropy
+
+    loader = DataLoader(TensorDataset(x, y), batch_size=batch_size, shuffle=True)
+    opt = torch.optim.Adam(params if params is not None else model.parameters(), lr=lr)
+    loss_fn = nn.CrossEntropyLoss()
+    model.train()
+
+    for _ in range(epochs):
+        for xb, yb in loader:
+            opt.zero_grad()
+            loss_fn(model(xb), yb).backward()
+            opt.step()
+
+    model.eval()
+    return model
+
+def predict_classifier(model, x):
+    with torch.no_grad():
+        return model(torch.tensor(x, dtype=torch.float32)).argmax(1).numpy()
+
+# Transfer learning fine-tuning using target data
+def fine_tune(pretrained, X_k, y_k, mode, seed, epochs=50):
+    # Make a copy of pretrained model, so nothing is modified
+    model = copy.deepcopy(pretrained)
+    # Freeze the body, just classifier head is updated
+    if mode == "head":                                
+        for p in model.body.parameters():
+            p.requires_grad = False
+        return fit_tlclassifier(model, X_k, y_k, epochs=epochs, lr=1e-2, batch_size=16,
+                              params=model.head.parameters(), seed=seed)
+    # Other option, a slow full model fine-tuning
+    return fit_tlclassifier(model, X_k, y_k, epochs=epochs, lr=1e-4, batch_size=16, seed=seed)

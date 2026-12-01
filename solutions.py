@@ -4,15 +4,19 @@ import torch
 import json
 import os
 import matplotlib
+from time import perf_counter
 import matplotlib.pyplot as plt
 from torch import nn
-from models import train_and_predict_nb, train_and_predict_knn, train_and_predict_rf, train_and_predict_mlpc, train_and_predict_linreg, train_and_predict_mlpr, train_linreg, train_mlpr, predict_model, train_and_predict_sequence_reg, RecurrentRegressionModel, TransformerRegressorModel, AutoEncoder, train_autoencoder, VariationalAutoEncoder
+from models import train_and_predict_nb, train_and_predict_knn, train_and_predict_rf, train_and_predict_mlpc, train_and_predict_linreg, train_and_predict_mlpr, train_linreg, train_mlpr, predict_model, train_and_predict_sequence_reg, RecurrentRegressionModel, TransformerRegressorModel, AutoEncoder, train_autoencoder, VariationalAutoEncoder, self_training_knn, self_training_mlp, self_training_nb, self_training_rf, co_train, label_spreading_train_predict, mlpc_with_early_stop, tl_recalibrate, tl_pred_as_feat, MLPClassifierNet, fit_tlclassifier, predict_classifier, fine_tune
 from sklearn.metrics import balanced_accuracy_score, confusion_matrix, root_mean_squared_error, mean_absolute_error, ConfusionMatrixDisplay
 from sklearn.metrics.pairwise import rbf_kernel
-from sklearn.semi_supervised import SelfTrainingClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neural_network import MLPClassifier
 from numpy.lib.stride_tricks import sliding_window_view
 from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import StandardScaler, LabelEncoder
 from sklearn.pipeline import make_pipeline
 from sklearn.decomposition import PCA, KernelPCA
 
@@ -1958,7 +1962,7 @@ def problem3_2_VarAutoEn(preprocessed_data:dict, d, seed:int):
 # Area under curve (AUC) of label-efficiency curve
 
 # Need a variety of methods, including a deep learning method
-# Use Self-training through sklearn, use Co training to split into irradiance-type and time/weather-type features, Label Spreading with a KNN kernel, and an AE feedinging inot models
+# Use Self-training through sklearn, use Co training to split into irradiance-type and time/weather-type features, Label Spreading with a KNN kernel
 
 # Targeting Problem 1 classifications
 
@@ -1968,62 +1972,750 @@ def problem4_1(preprocessed_data:dict, seed:int):
     for p in [.1, .3, .5]:
         for city in preprocessed_data.keys():
             # load preprocessed data for city, split into train/test sets, removing unapplicable features
+            load = perf_counter()
             df = preprocessed_data[city].copy()
             save_dir = f"results/Problem4_1/{p}/{city}"
 
             X_tr, Y_tr, X_te, Y_te = _problem1_1_preprocess(df)
 
+            le = LabelEncoder()
+            le.fit(SKY_CLASSES)
+            Y_tr = le.transform(Y_tr)
+
+            # Split training labels randomly
             rng = np.random.RandomState(seed)
-            random_unlabeled_points = rng.rand(X_tr.sahpe[0]) > p
+            random_unlabeled_points = rng.rand(X_tr.shape[0]) > p
+            Y_tr[random_unlabeled_points] = -1          # Labeled and unlabeled points for semi-supervised learning
+            super_x_tr = X_tr[~random_unlabeled_points]
+            super_y_tr = Y_tr[~random_unlabeled_points] # Labeled points for wholely supervised learning
 
-            X_tr_semi = X_tr
-            X_tr_semi[random_unlabeled_points] = -1
-
+            baseline = perf_counter()
+            
             # Drop cloud encoding features for Naive Bayes, as creating guassian distributions for categorical features is not appropriate. Keep for other models 
             # Naive Bayes
-            nb_predictions = train_and_predict_nb(X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1), Y_tr, X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1))
+            nb_predictions = train_and_predict_nb(super_x_tr.filter(cond=~(super_x_tr.columns.str.startswith("Cloud_")), axis=1), super_y_tr, X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1))
+            nb_predictions = le.inverse_transform(nb_predictions)
 
             classes = SKY_CLASSES
 
             nb_results = {
                 "model": "Naive Bayes",
                 "balanced accuracy": balanced_accuracy_score(Y_te, nb_predictions),
-                "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "1.1", city, "NaiveBayes", seed)            
+                "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "4.1", city, "NaiveBayes", seed)            
+            }
+
+            print("\n\nProcessing City: ", city)
+            print(f"Loading took: {baseline - load}\n\n")
+            nb_time = perf_counter()
+            print(f"NB time (base): {nb_time - baseline}")
+            # KNN
+            knn_predictions = train_and_predict_knn(super_x_tr, super_y_tr, X_te)
+            knn_predictions = le.inverse_transform(knn_predictions)
+
+            knn_results = {
+                "model": "KNN",
+                "balanced accuracy": balanced_accuracy_score(Y_te, knn_predictions),
+                "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "4.1", city, "KNN", seed)            
+            }
+
+            knn_time = perf_counter()
+            print(f"KNN time (base): {knn_time - nb_time}")
+
+            # Random Forest
+            rf_predictions = train_and_predict_rf(super_x_tr, super_y_tr, X_te, seed=seed)
+            rf_predictions = le.inverse_transform(rf_predictions)
+
+            rf_results = {
+                "model": "Random Forest",
+                "balanced accuracy": balanced_accuracy_score(Y_te, rf_predictions),
+                "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "4.1", city, "RandomForest", seed)            
+            }
+
+            rf_time = perf_counter()
+            print(f"RF time (base): {rf_time - knn_time}")
+
+            # MLP Classifier
+            mlpc_predictions = mlpc_with_early_stop(super_x_tr, super_y_tr, X_te, seed=seed)
+            mlpc_predictions = le.inverse_transform(mlpc_predictions)
+
+            mlp_results = {
+                "model": "Multi Layer Perceptron",
+                "balanced accuracy": balanced_accuracy_score(Y_te, mlpc_predictions),
+                "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "4.1", city, "MLPClassifier", seed)            
+            }
+
+            selfTrained = perf_counter()
+            print(f"MLP time (base): {selfTrained - rf_time}")
+            print(f"Baseline took: {selfTrained - baseline}\n\n")
+
+            # ---------------- SelfTrained Semi Models --------------------------
+            semi_nb_pred = le.inverse_transform(self_training_nb(X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1), Y_tr, X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1)))
+
+            self_nb_results = {
+                "model": "SelfTrained Naive Bayes",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_nb_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_nb_pred, classes, save_dir, "4.1", city, "ST-NaiveBayes", seed)
+            }
+
+            nb_time = perf_counter()
+            print(f"NB time (sf): {nb_time - selfTrained}")
+
+            semi_knn_pred = le.inverse_transform(self_training_knn(X_tr, Y_tr, X_te))
+
+            self_knn_results = {
+                "model": "SelfTrained KNN",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_knn_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_knn_pred, classes, save_dir, "4.1", city, "ST-KNN", seed)            
+            }
+
+            knn_time = perf_counter()
+            print(f"KNN time (sf): {knn_time - nb_time}")
+
+            semi_rf_pred = le.inverse_transform(self_training_rf(X_tr, Y_tr, X_te, seed))
+
+            self_rf_results = {
+                "model": "SelfTrained Random Forest",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_rf_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_rf_pred, classes, save_dir, "4.1", city, "ST-RandomForest", seed)            
+            }
+
+            rf_time = perf_counter()
+            print(f"RF time (sf): {rf_time - knn_time}")
+
+            semi_mlp_pred = le.inverse_transform(self_training_mlp(X_tr, Y_tr, X_te, seed))
+
+            self_mlp_results = {
+                "model": "SelfTrained Multi Layer Perceptron",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_mlp_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_mlp_pred, classes, save_dir, "4.1", city, "ST-MLPClassifier", seed)            
+            }
+
+            ls_time = perf_counter()
+            print(f"MLP time (sf): {ls_time - rf_time}")
+            print(f"SelfTrained took: {ls_time - selfTrained}\n\n")
+
+            # ------------------- Label Spreading Semi Models --------------
+            super_label_spread_pred, _ = label_spreading_train_predict(super_x_tr, super_y_tr, X_te)
+            super_label_spread_pred = le.inverse_transform(super_label_spread_pred)
+            # Super only control of label spreading on its own
+            super_label_spread_results = {
+                "model": "Label Spreading",
+                "balanced accuracy": balanced_accuracy_score(Y_te, super_label_spread_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, super_label_spread_pred, classes, save_dir, "4.1", city, "Label Spreading", seed)
+            }
+
+
+            label_spread_pred, label_spread_pseudo = label_spreading_train_predict(X_tr, Y_tr, X_te)
+            label_spread_pred = le.inverse_transform(label_spread_pred)
+            # First try label spreading on its own
+            label_spread_results = {
+                "model": "Label Spreading",
+                "balanced accuracy": balanced_accuracy_score(Y_te, label_spread_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, label_spread_pred, classes, save_dir, "4.1", city, "Semi Label Spreading", seed)
+            }
+
+            ls_stack_time = perf_counter()
+            print(f"Label Spreading time: {ls_stack_time - ls_time}\n\n")
+
+            # Now stack label spreading with other classifiers for comparison
+            pseudo_y = label_spread_pseudo.copy()
+            
+            # Apply the real labels where they are known
+            labeled = Y_tr != -1
+            pseudo_y[labeled] = Y_tr[labeled]
+
+            no_cloud_tr = X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1)
+            no_cloud_te = X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1)
+
+            ls_models = {
+                "NB":   train_and_predict_nb(no_cloud_tr, pseudo_y, no_cloud_te),
+                "KNN":  train_and_predict_knn(X_tr, pseudo_y, X_te),
+                "RF":   train_and_predict_rf(X_tr, pseudo_y, X_te, seed=seed),
+                "MLP":  mlpc_with_early_stop(X_tr, pseudo_y, X_te, seed=seed)
+            }
+
+            ls_stacked_results = []
+            for name, pred in ls_models.items():
+                pred = le.inverse_transform(pred)
+                stacked_result = {
+                    "model": f"Label Stacking w/ {name}",
+                    "balanced accuracy": balanced_accuracy_score(Y_te, pred),
+                    "confusion matrix": _save_confusion_matrix(Y_te, pred, classes, save_dir, "4.1", city, f"LS-{name}", seed)
+                }
+                ls_stacked_results.append(stacked_result)
+
+            # ------------ Co-training Semi Models --------------------
+            # Make a list of all classifier models, so each can be passed to the co-trainer
+            builders = {
+                "NB":          lambda: GaussianNB(),
+                "KNN":         lambda: KNeighborsClassifier(n_neighbors=7),
+                "RF":          lambda: RandomForestClassifier(n_estimators=100, random_state=seed),
+                # Applying early stopping to MLP, otherwise training took far too long for each city
+                "MLP":         lambda: MLPClassifier(hidden_layer_sizes=(100,), activation='tanh', max_iter=1000, early_stopping=True, n_iter_no_change=10, random_state=seed),
+            }
+            # Split features by type for co-training
+            irradiance_features = ["DHI", "DNI", "Clearsky DHI", "Clearsky DNI", "Solar Zenith Angle", "Output Power"]
+            weather_features = [c for c in X_tr.columns if c not in irradiance_features]
+            # Weather features ends up being: Dew Point, Surface Albedo, Wind Speed, Precipitable Water, Wind Direction,
+            # Relative Humidity, Temperature, Pressure, Cloud_*, and Day/Hour sin/cos 
+            weather_features_nb = [c for c in weather_features if not c.startswith("Cloud_")]
+            co_training_results = []
+            for name, build in builders.items():
+                start = perf_counter()
+                # Drop cloud columns for Naive Bayes
+                if name == "NB":
+                    predictions, pseudo_labels = co_train(build, X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1), Y_tr, X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1), irradiance_features, weather_features_nb)
+                else:
+                    predictions, pseudo_labels = co_train(build, X_tr, Y_tr, X_te, irradiance_features, weather_features)
+                predictions = le.inverse_transform(predictions)
+
+                co_resutls = {
+                    "model": f"Co-Training w/ {name}",
+                    "balanced accuracy": balanced_accuracy_score(Y_te, predictions),
+                    "confusion matrix": _save_confusion_matrix(Y_te, predictions, classes, save_dir, "4.1", city, f"Co-{name}", seed)
+                }
+                co_training_results.append(co_resutls)
+                end = perf_counter()
+                print(f"{name} stacked ls time: {end - start}")
+
+            end = perf_counter()
+            print(f"Total stacked ls time: {end - ls_stack_time}\n\n")
+
+            data = {
+                "problem": "4.1",
+                "part": "Sky-condition Classifier",
+                "city": city,
+                "p": p,
+                "supervised results": [nb_results, knn_results, rf_results, mlp_results, super_label_spread_results],
+                "self training results": [self_nb_results, self_knn_results, self_rf_results, self_mlp_results],
+                "label spreading": [label_spread_results],
+                "label spreading stacked": ls_stacked_results,
+                "co training results": co_training_results
+            }
+            _save_json(data, save_dir, "4.1", city, seed)
+
+def problem4_2(preprocessed_data:dict, seed:int):
+    # Generation regime classification - Labeling Output Power as low / medium / high
+    # Same-city classification: chronological 75/25 split in each city
+    for p in [.1, .3, .5]:
+        for city in preprocessed_data.keys():
+            # load preprocessed data for city, split into train/test sets, removing unapplicable features
+            df = preprocessed_data[city].copy()
+            save_dir = f"results/Problem4_2/{p}/{city}"
+
+            X_tr, Y_tr, X_te, Y_te = _problem1_2_preprocess(df)
+
+            le = LabelEncoder()
+            le.fit(POWER_CLASSES)
+            Y_tr = le.transform(Y_tr)
+
+            # Split training labels randomly
+            rng = np.random.RandomState(seed)
+            random_unlabeled_points = rng.rand(X_tr.shape[0]) > p
+            Y_tr[random_unlabeled_points] = -1          # Labeled and unlabeled points for semi-supervised learning
+            super_x_tr = X_tr[~random_unlabeled_points]
+            super_y_tr = Y_tr[~random_unlabeled_points] # Labeled points for wholely supervised learning
+
+            # Drop cloud encoding features for Naive Bayes, as creating guassian distributions for categorical features is not appropriate. Keep for other models 
+            # Naive Bayes
+            nb_predictions = train_and_predict_nb(super_x_tr.filter(cond=~(super_x_tr.columns.str.startswith("Cloud_")), axis=1), super_y_tr, X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1))
+            nb_predictions = le.inverse_transform(nb_predictions)
+
+            classes = POWER_CLASSES
+
+            nb_results = {
+                "model": "Naive Bayes",
+                "balanced accuracy": balanced_accuracy_score(Y_te, nb_predictions),
+                "confusion matrix": _save_confusion_matrix(Y_te, nb_predictions, classes, save_dir, "4.2", city, "NaiveBayes", seed)            
             }
 
             print("\n\nProcessing City: ", city)
 
             # KNN
-            knn_predictions = train_and_predict_knn(X_tr, Y_tr, X_te)
+            knn_predictions = train_and_predict_knn(super_x_tr, super_y_tr, X_te)
+            knn_predictions = le.inverse_transform(knn_predictions)
 
             knn_results = {
                 "model": "KNN",
                 "balanced accuracy": balanced_accuracy_score(Y_te, knn_predictions),
-                "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "1.1", city, "KNN", seed)            
+                "confusion matrix": _save_confusion_matrix(Y_te, knn_predictions, classes, save_dir, "4.2", city, "KNN", seed)            
             }
 
             # Random Forest
-            rf_predictions = train_and_predict_rf(X_tr, Y_tr, X_te, seed=seed)
+            rf_predictions = train_and_predict_rf(super_x_tr, super_y_tr, X_te, seed=seed)
+            rf_predictions = le.inverse_transform(rf_predictions)
 
             rf_results = {
                 "model": "Random Forest",
                 "balanced accuracy": balanced_accuracy_score(Y_te, rf_predictions),
-                "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "1.1", city, "RandomForest", seed)            
+                "confusion matrix": _save_confusion_matrix(Y_te, rf_predictions, classes, save_dir, "4.2", city, "RandomForest", seed)            
             }
 
             # MLP Classifier
-            mlpc_predictions = train_and_predict_mlpc(X_tr, Y_tr, X_te, seed=seed)
+            mlpc_predictions = mlpc_with_early_stop(super_x_tr, super_y_tr, X_te, seed=seed)
+            mlpc_predictions = le.inverse_transform(mlpc_predictions)
 
             mlp_results = {
                 "model": "Multi Layer Perceptron",
                 "balanced accuracy": balanced_accuracy_score(Y_te, mlpc_predictions),
-                "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "1.1", city, "MLPClassifier", seed)            
+                "confusion matrix": _save_confusion_matrix(Y_te, mlpc_predictions, classes, save_dir, "4.2", city, "MLPClassifier", seed)            
             }
 
-            data = {
-                "problem": "1",
-                "part": "Sky-condition Classifier",
-                "city": city,
-                "results": [nb_results, knn_results, rf_results, mlp_results]
+            # ---------------- SelfTrained Semi Models --------------------------
+            semi_nb_pred = le.inverse_transform(self_training_nb(X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1), Y_tr, X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1)))
+
+            self_nb_results = {
+                "model": "SelfTrained Naive Bayes",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_nb_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_nb_pred, classes, save_dir, "4.2", city, "ST-NaiveBayes", seed)
             }
-            _save_json(data, save_dir, "1.1", city, seed)
+
+            semi_knn_pred = le.inverse_transform(self_training_knn(X_tr, Y_tr, X_te))
+
+            self_knn_results = {
+                "model": "SelfTrained KNN",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_knn_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_knn_pred, classes, save_dir, "4.2", city, "ST-KNN", seed)            
+            }
+
+            semi_rf_pred = le.inverse_transform(self_training_rf(X_tr, Y_tr, X_te, seed))
+
+            self_rf_results = {
+                "model": "SelfTrained Random Forest",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_rf_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_rf_pred, classes, save_dir, "4.2", city, "ST-RandomForest", seed)            
+            }
+
+            semi_mlp_pred = le.inverse_transform(self_training_mlp(X_tr, Y_tr, X_te, seed))
+
+            self_mlp_results = {
+                "model": "SelfTrained Multi Layer Perceptron",
+                "balanced accuracy": balanced_accuracy_score(Y_te, semi_mlp_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, semi_mlp_pred, classes, save_dir, "4.2", city, "ST-MLPClassifier", seed)            
+            }
+
+            # ------------------- Label Spreading Semi Models --------------
+            super_label_spread_pred, _ = label_spreading_train_predict(super_x_tr, super_y_tr, X_te)
+            super_label_spread_pred = le.inverse_transform(super_label_spread_pred)
+            # Super only control of label spreading on its own
+            super_label_spread_results = {
+                "model": "Label Spreading",
+                "balanced accuracy": balanced_accuracy_score(Y_te, super_label_spread_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, super_label_spread_pred, classes, save_dir, "4.2", city, "Label Spreading", seed)
+            }
+
+
+            label_spread_pred, label_spread_pseudo = label_spreading_train_predict(X_tr, Y_tr, X_te)
+            label_spread_pred = le.inverse_transform(label_spread_pred)
+            # First try label spreading on its own
+            label_spread_results = {
+                "model": "Label Spreading",
+                "balanced accuracy": balanced_accuracy_score(Y_te, label_spread_pred),
+                "confusion matrix": _save_confusion_matrix(Y_te, label_spread_pred, classes, save_dir, "4.2", city, "Semi Label Spreading", seed)
+            }
+
+            # Now stack label spreading with other classifiers for comparison
+            pseudo_y = label_spread_pseudo.copy()
+            
+            # Apply the real labels where they are known
+            labeled = Y_tr != -1
+            pseudo_y[labeled] = Y_tr[labeled]
+
+            no_cloud_tr = X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1)
+            no_cloud_te = X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1)
+
+            ls_models = {
+                "NB":   train_and_predict_nb(no_cloud_tr, pseudo_y, no_cloud_te),
+                "KNN":  train_and_predict_knn(X_tr, pseudo_y, X_te),
+                "RF":   train_and_predict_rf(X_tr, pseudo_y, X_te, seed=seed),
+                "MLP":  mlpc_with_early_stop(X_tr, pseudo_y, X_te, seed=seed)
+            }
+
+            ls_stacked_results = []
+            for name, pred in ls_models.items():
+                pred = le.inverse_transform(pred)
+                stacked_result = {
+                    "model": f"Label Stacking w/ {name}",
+                    "balanced accuracy": balanced_accuracy_score(Y_te, pred),
+                    "confusion matrix": _save_confusion_matrix(Y_te, pred, classes, save_dir, "4.2", city, f"LS-{name}", seed)
+                }
+                ls_stacked_results.append(stacked_result)
+
+            # ------------ Co-training Semi Models --------------------
+            # Make a list of all classifier models, so each can be passed to the co-trainer
+            builders = {
+                "NB":          lambda: GaussianNB(),
+                "KNN":         lambda: KNeighborsClassifier(n_neighbors=7),
+                "RF":          lambda: RandomForestClassifier(n_estimators=100, random_state=seed),
+                # Applying early stopping to MLP, otherwise training took far too long for each city
+                "MLP":         lambda: MLPClassifier(hidden_layer_sizes=(100,), activation='tanh', max_iter=1000, early_stopping=True, n_iter_no_change=10, random_state=seed),
+            }
+            # Split features by type for co-training
+            irradiance_features = ['GHI', 'Clearsky GHI', "DHI", "DNI", "Clearsky DHI", "Clearsky DNI", "Solar Zenith Angle"]
+            weather_features = [c for c in X_tr.columns if c not in irradiance_features]
+            # Weather features ends up being: Dew Point, Surface Albedo, Wind Speed, Precipitable Water, Wind Direction,
+            # Relative Humidity, Temperature, Pressure, Cloud_*, and Day/Hour sin/cos 
+            weather_features_nb = [c for c in weather_features if not c.startswith("Cloud_")]
+            co_training_results = []
+            for name, build in builders.items():
+                # Drop cloud columns for Naive Bayes
+                if name == "NB":
+                    predictions, pseudo_labels = co_train(build, X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1), Y_tr, X_te.filter(cond=~(X_te.columns.str.startswith("Cloud_")), axis=1), irradiance_features, weather_features_nb)
+                else:
+                    predictions, pseudo_labels = co_train(build, X_tr, Y_tr, X_te, irradiance_features, weather_features)
+                predictions = le.inverse_transform(predictions)
+
+                co_resutls = {
+                    "model": f"Co-Training w/ {name}",
+                    "balanced accuracy": balanced_accuracy_score(Y_te, predictions),
+                    "confusion matrix": _save_confusion_matrix(Y_te, predictions, classes, save_dir, "4.2", city, f"Co-{name}", seed)
+                }
+                co_training_results.append(co_resutls)
+
+
+            data = {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": city,
+                "p": p,
+                "supervised results": [nb_results, knn_results, rf_results, mlp_results, super_label_spread_results],
+                "self training results": [self_nb_results, self_knn_results, self_rf_results, self_mlp_results],
+                "label spreading": [label_spread_results],
+                "label spreading stacked": ls_stacked_results,
+                "co training results": co_training_results
+            }
+            _save_json(data, save_dir, "4.2", city, seed)
+
+# --------------- Problem 5: Transfer Learning -----------------
+# Source = Davis6, Target = Amhst3
+# Baselines to beat: Zero-shot = source model applied directly to target, Few-shot = model trained only on target
+# Target-domain FMSE/accuracy for Zero-shot, Few-shot, and Transfer Learning, in one table
+
+# Zero-shot performance - metric for Target for source trained model, no target fine-tuning
+# Few-shot performance - metric for Target after updating on k target samples (ex: k= 10, 50, 100)
+# Transfer Gain - gain = metric_target - metric_target_only_baseline (model trained only on target data)
+
+# Going to perform transfer learning through feature extraction (pre-trained layers are frozen, training last few layers)
+# as well as through fine-tuning (pre-trained weights are adjusted)
+
+# Base task will again be problem 1 classification
+# For problem 1.1
+def problem5_1(preprocessed_data:dict, seed:int):
+    save_dir = f"results/Problem5_1"
+    # -------------------- Source City Preprocess -------------------------
+    source_df = preprocessed_data["davis6"].copy()
+
+    # Use the entire Davis dataset for training
+    # Create Clear-Sky Index labels
+    source_df["Clear-Sky Index"] = source_df["GHI"] / source_df["Clearsky GHI"]
+    source_df["Sky Condition"] = pd.cut(source_df["Clear-Sky Index"], bins=[-float("inf"), 0.4, 0.85, float("inf")], labels=["Cloudy", "Partly-Cloudy", "Clear"], right=False)
+
+    Y_tr = source_df['Sky Condition'].to_numpy()
+    # Drop year - should not be used as a training feature for future predictions, drop all features that define the label
+    train_features = source_df.drop(columns=['Year', 'GHI', 'Clearsky GHI', 'Sky Condition', "Clear-Sky Index"])
+    X_tr, scaler = _fit_and_scale(train_features)
+
+    # ---------------------- Target City Preprocess ------------------------
+    target_df = preprocessed_data["amhst"].copy()
+
+    # Still set aside chronological last 25% of data as test data
+    target_df["Clear-Sky Index"] = target_df["GHI"] / target_df["Clearsky GHI"]
+    target_df["Sky Condition"] = pd.cut(target_df["Clear-Sky Index"], bins=[-float("inf"), 0.4, 0.85, float("inf")], labels=["Cloudy", "Partly-Cloudy", "Clear"], right=False)
+
+    train_df = target_df.iloc[:int(len(target_df)*0.75)]
+    Yt_tr = train_df['Sky Condition'].to_numpy()
+    # Drop year - should not be used as a training feature for future predictions, drop all features that define the label
+    train_features = train_df.drop(columns=['Year', 'GHI', 'Clearsky GHI', 'Sky Condition', "Clear-Sky Index"])
+    test_df = target_df.iloc[int(len(target_df)*0.75):]
+    test_features = test_df.drop(columns=['Year', 'GHI', 'Clearsky GHI', 'Sky Condition', "Clear-Sky Index"])
+    Yt_te = test_df['Sky Condition'].to_numpy()
+
+    # Use the same scaler from the Davis dataset to normalize features
+    Xt_tr = scaler.transform(train_features)
+    Xt_te = scaler.transform(test_features)
+
+    no_cloud_tr = X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1)
+    no_cloud_te = Xt_te.filter(cond=~(Xt_te.columns.str.startswith("Cloud_")), axis=1)
+
+    classes = SKY_CLASSES
+
+    # Zero-shot baseline, train on Davis predict Amhst
+    zs_models = {
+        "NB":   train_and_predict_nb(no_cloud_tr, Y_tr, no_cloud_te),
+        "KNN":  train_and_predict_knn(X_tr, Y_tr, Xt_te),
+        "RF":   train_and_predict_rf(X_tr, Y_tr, Xt_te, seed=seed),
+        "MLP":  train_and_predict_mlpc(X_tr, Y_tr, Xt_te, seed=seed)
+    }
+    zs_results = []
+    for name, pred in zs_models.items():
+        baseline_result = {
+            "model": f"Zero-Shot {name}",
+            "balanced accuracy": balanced_accuracy_score(Yt_te, pred),
+            "confusion matrix": _save_confusion_matrix(Yt_te, pred, classes, save_dir, "5.1", "Amhst", f"ZeroShot-{name}", seed)
+        }
+        zs_results.append(baseline_result)
+
+    # -------------- Transfer Learning -----------------
+    # Standardize labels
+    le = LabelEncoder().fit(SKY_CLASSES)
+    Y_tr_en = le.transform(Y_tr)
+
+    yt_tr_en = le.transform(Yt_tr)
+
+    # source model
+    src_model = RandomForestClassifier(n_estimators=100, random_state=seed, n_jobs=-1).fit(X_tr, Y_tr_en)
+
+    # Precompute all probabilities for all training points
+    P_src_tr = src_model.predict_proba(Xt_tr)
+    P_src_te = src_model.predict_proba(Xt_te)
+
+    tf_results = []
+
+    # Pretrain MLP classifier using source dataset, training it one time for Method 3 (finetuning)
+    torch.manual_seed(seed=seed)
+    pretrain_model = MLPClassifierNet(X_tr.shape[1], len(classes))
+    pretrain_model = fit_tlclassifier(pretrain_model, X_tr.to_numpy(), Y_tr_en, seed=seed, epochs=20, lr=1e-3, batch_size=128)
+
+    # Zero shot baseline using pretrained MLP classifier, different from one above as it is a custom MLP, not one from SKlearn
+    torchmlp_zero_shot = predict_classifier(pretrain_model, Xt_te.to_numpy())
+    torchmlp_zero_shot = le.inverse_transform(torchmlp_zero_shot)
+    torch_zs_result = {
+        "model": f"Pytorch MLP ZeroShot",
+        "balanced accuracy": balanced_accuracy_score(Yt_te, torchmlp_zero_shot),
+        "confusion matrix": _save_confusion_matrix(Yt_te, torchmlp_zero_shot, classes, save_dir, "5.1", "Amhst", f"TorchMLP-ZeroShot", seed)
+    }
+
+    # Draw k target samples from Amhst training points
+    for k in [10, 50, 100, 500]:
+        # Randomly pick small number of training points
+        rng = np.random.default_rng(seed=seed)
+        # For small k values, the metrics have a large standard deviation, so we will perform the test 5 times and then report mean +/- std
+        fewshot_metrics = []
+        or_metrics = []
+        pf_metrics = []
+        ft_metrics = []
+        ft_head_metrics = []
+        for _ in range(5):
+            idx = rng.choice(len(Xt_tr), size=min(k, len(Xt_tr)), replace=False)
+            x_k = Xt_tr.iloc[idx]
+
+            # Other baseline, Few-Shot, training only on k samples
+            fewshot_pred = train_and_predict_rf(x_k, yt_tr_en[idx], Xt_te, seed=seed)
+            fewshot_pred = le.inverse_transform(fewshot_pred)
+            fewshot_metrics.append(balanced_accuracy_score(Yt_te, fewshot_pred))
+
+            # Method 1 - output recalibration, a logistic regression on the source model log-probabilites
+            or_pred = tl_recalibrate(P_src_tr[idx], yt_tr_en[idx], P_src_te)
+            or_pred = le.inverse_transform(or_pred)
+            or_metrics.append(balanced_accuracy_score(Yt_te, or_pred))
+
+            # Method 2 - use the source model prediction as a feature
+            pf_pred = tl_pred_as_feat(x_k, P_src_tr[idx], yt_tr_en[idx], Xt_te, P_src_te, seed)
+            pf_pred = le.inverse_transform(pf_pred)
+            pf_metrics.append(balanced_accuracy_score(Yt_te, pf_pred))
+
+            # Method 3 - Pretrain an MLP classifier, then fine-tune using the chosen target data
+            # Do full fine-tuning
+            ft = fine_tune(pretrain_model, x_k.to_numpy(), yt_tr_en[idx], mode="full", seed=seed)
+            ft_pred = predict_classifier(ft, Xt_te.to_numpy())
+
+            ft_pred = le.inverse_transform(ft_pred)
+            ft_metrics.append(balanced_accuracy_score(Yt_te, ft_pred))
+
+            # Method 3.1 - Finetuning, but freezing the body to only adjust the head
+            ft_head = fine_tune(pretrain_model, x_k.to_numpy(), yt_tr_en[idx], mode="head", seed=seed)
+            fthead_pred = predict_classifier(ft_head, Xt_te.to_numpy())
+
+            fthead_pred = le.inverse_transform(fthead_pred)
+            ft_head_metrics.append(balanced_accuracy_score(Yt_te, fthead_pred))
+
+        results = {
+            "k": k,
+            "mean few-shot": np.mean(fewshot_metrics),
+            "std few-shot": np.std(fewshot_metrics),
+            "mean recalibrate": np.mean(or_metrics),
+            "std recalibrate": np.std(or_metrics),
+            "recalibrate gain": np.mean(or_metrics) - np.mean(fewshot_metrics),
+            "mean pred as feat": np.mean(pf_metrics),
+            "std pred as feat": np.std(pf_metrics),
+            "pred as feat gain": np.mean(pf_metrics) - np.mean(fewshot_metrics),
+            "mean fine-tune": np.mean(ft_metrics),
+            "std fine-tune": np.std(ft_metrics),
+            "fine-tune gain": np.mean(ft_metrics) - np.mean(fewshot_metrics),
+            "mean head-ft": np.mean(ft_head_metrics),
+            "std head-ft": np.std(ft_head_metrics),
+            "head-ft gain": np.mean(ft_head_metrics) - np.mean(fewshot_metrics),
+        }
+        tf_results.append(results)
+
+
+    data = {
+        "problem": "5.1",
+        "part": "Transfer Learning",
+        "zero shot results": zs_results,
+        "Pytorch MLP zero shot": torch_zs_result,
+        "transfer learning results": tf_results,
+    }
+    _save_json(data, save_dir, "5.1", "Amhst", seed)
+
+# For problem 1.2
+def problem5_2(preprocessed_data:dict, seed:int):
+    save_dir = f"results/Problem5_2"
+    source_df = preprocessed_data["davis6"].copy()
+
+    # Split the training data into terciles, 3 equally sized populations, based on output power
+    train_power = source_df['Output Power'].to_numpy()
+    power_tercile_boundaries = np.quantile(train_power, [1/3, 2/3])
+    # Use the boundaries to label each sample as 0 (low), 1 (medium), or 2 (high)
+    Y_tr = POWER_CLASSES[np.digitize(train_power, power_tercile_boundaries)]
+
+    # Drop year - should not be used as a training feature for future predictions, drop all features that define the label, encoding existing features
+    train_features = source_df.drop(columns=['Year','Output Power'])
+
+    X_tr, scaler = _fit_and_scale(train_features)
+
+    target_df = preprocessed_data["amhst"].copy()
+    # Still set aside chronological last 25% of data as test data
+    train_df = target_df.iloc[:int(len(target_df)*0.75)]
+
+    # Split the training data into terciles, 3 equally sized populations, based on output power
+    train_power = train_df['Output Power'].to_numpy()
+    power_tercile_boundaries = np.quantile(train_power, [1/3, 2/3])
+    # Use the boundaries to label each sample as 0 (low), 1 (medium), or 2 (high)
+    Yt_tr = POWER_CLASSES[np.digitize(train_power, power_tercile_boundaries)]
+
+    # Drop year - should not be used as a training feature for future predictions, drop all features that define the label, encoding existing features
+    train_features = train_df.drop(columns=['Year','Output Power'])
+
+    # Use the same boundaries to generate test labels
+    test_df = target_df.iloc[int(len(target_df)*0.75):]
+    test_power = test_df['Output Power'].to_numpy()
+    Yt_te = POWER_CLASSES[np.digitize(test_power, power_tercile_boundaries)]
+    test_features = test_df.drop(columns=['Year', 'Output Power'])
+
+    # Use the same scaler from the Davis dataset to normalize features
+    Xt_tr = scaler.transform(train_features)
+    Xt_te = scaler.transform(test_features)
+
+    no_cloud_tr = X_tr.filter(cond=~(X_tr.columns.str.startswith("Cloud_")), axis=1)
+    no_cloud_te = Xt_te.filter(cond=~(Xt_te.columns.str.startswith("Cloud_")), axis=1)
+
+    classes = POWER_CLASSES
+
+    # Zero-shot baseline, train on Davis predict Amhst
+    zs_models = {
+        "NB":   train_and_predict_nb(no_cloud_tr, Y_tr, no_cloud_te),
+        "KNN":  train_and_predict_knn(X_tr, Y_tr, Xt_te),
+        "RF":   train_and_predict_rf(X_tr, Y_tr, Xt_te, seed=seed),
+        "MLP":  train_and_predict_mlpc(X_tr, Y_tr, Xt_te, seed=seed)
+    }
+    zs_results = []
+    for name, pred in zs_models.items():
+        baseline_result = {
+            "model": f"ZeroShot Baseline",
+            "balanced accuracy": balanced_accuracy_score(Yt_te, pred),
+            "confusion matrix": _save_confusion_matrix(Yt_te, pred, classes, save_dir, "5.2", "Amhst", f"ZeroShot-{name}", seed)
+        }
+        zs_results.append(baseline_result)
+
+    # -------------- Transfer Learning -----------------
+    # Standardize labels
+    le = LabelEncoder().fit(POWER_CLASSES)
+    Y_tr_en = le.transform(Y_tr)
+
+    yt_tr_en = le.transform(Yt_tr)
+
+    # source model
+    src_model = RandomForestClassifier(n_estimators=100, random_state=seed, n_jobs=-1).fit(X_tr, Y_tr_en)
+
+    # Precompute all probabilities for all training points
+    P_src_tr = src_model.predict_proba(Xt_tr)
+    P_src_te = src_model.predict_proba(Xt_te)
+
+    tf_results = []
+
+    # Pretrain MLP classifier using source dataset, training it one time for Method 3 (finetuning)
+    torch.manual_seed(seed=seed)
+    pretrain_model = MLPClassifierNet(X_tr.shape[1], len(classes))
+    pretrain_model = fit_tlclassifier(pretrain_model, X_tr.to_numpy(), Y_tr_en, seed=seed, epochs=20, lr=1e-3, batch_size=128)
+
+    # Zero shot baseline using pretrained MLP classifier, different from one above as it is a custom MLP, not one from SKlearn
+    torchmlp_zero_shot = predict_classifier(pretrain_model, Xt_te.to_numpy())
+    torchmlp_zero_shot = le.inverse_transform(torchmlp_zero_shot)
+    torch_zs_result = {
+        "model": f"Pytorch MLP ZeroShot",
+        "balanced accuracy": balanced_accuracy_score(Yt_te, torchmlp_zero_shot),
+        "confusion matrix": _save_confusion_matrix(Yt_te, torchmlp_zero_shot, classes, save_dir, "5.2", "Amhst", f"TorchMLP-ZeroShot", seed)
+    }
+
+    # Draw k target samples from Amhst training points
+    for k in [10, 50, 100, 500]:
+        # Randomly pick small number of training points
+        rng = np.random.default_rng(seed=seed)
+        # For small k values, the metrics have a large standard deviation, so we will perform the test 5 times and then report mean +/- std
+        fewshot_metrics = []
+        or_metrics = []
+        pf_metrics = []
+        ft_metrics = []
+        ft_head_metrics = []
+        for _ in range(5):
+            idx = rng.choice(len(Xt_tr), size=min(k, len(Xt_tr)), replace=False)
+            x_k = Xt_tr.iloc[idx]
+
+            # Other baseline, Few-Shot, training only on k samples
+            fewshot_pred = train_and_predict_rf(x_k, yt_tr_en[idx], Xt_te, seed=seed)
+            fewshot_pred = le.inverse_transform(fewshot_pred)
+            fewshot_metrics.append(balanced_accuracy_score(Yt_te, fewshot_pred))
+
+            # Method 1 - output recalibration, a logistic regression on the source model log-probabilites
+            or_pred = tl_recalibrate(P_src_tr[idx], yt_tr_en[idx], P_src_te)
+            or_pred = le.inverse_transform(or_pred)
+            or_metrics.append(balanced_accuracy_score(Yt_te, or_pred))
+
+            # Method 2 - use the source model prediction as a feature
+            pf_pred = tl_pred_as_feat(x_k, P_src_tr[idx], yt_tr_en[idx], Xt_te, P_src_te, seed)
+            pf_pred = le.inverse_transform(pf_pred)
+            pf_metrics.append(balanced_accuracy_score(Yt_te, pf_pred))
+
+            # Method 3 - Pretrain an MLP classifier, then fine-tune using the chosen target data
+            # Use full fine-tuning
+            ft = fine_tune(pretrain_model, x_k.to_numpy(), yt_tr_en[idx], mode="full", seed=seed)
+            ft_pred = predict_classifier(ft, Xt_te.to_numpy())
+
+            ft_pred = le.inverse_transform(ft_pred)
+            ft_metrics.append(balanced_accuracy_score(Yt_te, ft_pred))
+
+            # Method 3.1 - Finetuning, but freezing the body to only adjust the head
+            ft_head = fine_tune(pretrain_model, x_k.to_numpy(), yt_tr_en[idx], mode="head", seed=seed)
+            fthead_pred = predict_classifier(ft_head, Xt_te.to_numpy())
+
+            fthead_pred = le.inverse_transform(fthead_pred)
+            ft_head_metrics.append(balanced_accuracy_score(Yt_te, fthead_pred))
+
+        results = {
+            "k": k,
+            "mean few-shot": np.mean(fewshot_metrics),
+            "std few-shot": np.std(fewshot_metrics),
+            "mean recalibrate": np.mean(or_metrics),
+            "std recalibrate": np.std(or_metrics),
+            "recalibrate gain": np.mean(or_metrics) - np.mean(fewshot_metrics),
+            "mean pred as feat": np.mean(pf_metrics),
+            "std pred as feat": np.std(pf_metrics),
+            "pred as feat gain": np.mean(pf_metrics) - np.mean(fewshot_metrics),
+            "mean fine-tune": np.mean(ft_metrics),
+            "std fine-tune": np.std(ft_metrics),
+            "fine-tune gain": np.mean(ft_metrics) - np.mean(fewshot_metrics),
+            "mean head-ft": np.mean(ft_head_metrics),
+            "std head-ft": np.std(ft_head_metrics),
+            "head-ft gain": np.mean(ft_head_metrics) - np.mean(fewshot_metrics),
+        }
+        tf_results.append(results)
+
+    data = {
+        "problem": "5.2",
+        "part": "Transfer Learning",
+        "zero shot results": zs_results,
+        "Pytorch MLP zero shot": torch_zs_result,
+        "transfer learning results": tf_results,
+    }
+    _save_json(data, save_dir, "5.2", "Amhst", seed)

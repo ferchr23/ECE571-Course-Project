@@ -6,7 +6,7 @@ import glob
 
 
 from preprocess import load_preprocessed_data
-from solutions import problem1_1, problem1_2, problem2_cross_city, problem2_same_city, problem2_sequence_variant, problem3_1_PCA, problem3_1_KPCA, problem3_1_AutoEn
+from solutions import problem1_1, problem1_2, problem2_cross_city, problem2_same_city, problem2_sequence_variant, problem3_1_PCA, problem3_1_KPCA, problem3_1_AutoEn, problem3_1_VarAutoEn, problem3_2_PCA, problem3_2_KPCA, problem3_2_AutoEn, problem3_2_VarAutoEn, problem4_1, problem4_2, problem5_1, problem5_2
 
 SEEDS = [42, 789, 256]
 
@@ -64,19 +64,14 @@ preprocessed_data = load_preprocessed_data(data_folder)
 # problem2_sequence_variant(preprocessed_data, seed=SEEDS[0])
 
 # -------------- Problem 3: Dimension Reduction ----------------
-problem3_1_PCA(preprocessed_data, d=10, seed=SEEDS[0])
-problem3_1_KPCA(preprocessed_data, d=10, seed=SEEDS[0])
-problem3_1_AutoEn(preprocessed_data, d=10, seed=SEEDS[0])
+# problem3_1_PCA(preprocessed_data, d=10, seed=SEEDS[0])
+# problem3_1_KPCA(preprocessed_data, d=10, seed=SEEDS[0])
+# problem3_1_AutoEn(preprocessed_data, d=10, seed=SEEDS[0])
 
 # ----------- Problem 4: Semi-supervised Learning --------------
-
-
+# problem4_1(preprocessed_data, seed=SEEDS[0])
+# problem4_2(preprocessed_data, seed=SEEDS[0])
 
 # --------------- Problem 5: Transfer Learning -----------------
-# Source = Davis6, Target = Amhst3
-# Baselines to beat: Zero-shot = source model applied directly to target, Few-shot = model trained only on target
-# Target-domain FMSE/accuracy for Zero-shot, Few-shot, and Transfer Learning, in one table
-
-# Zero-shot performance - metric for Target for source trained model, no target fine-tuning
-# Few-shot performance - metric for Target after updating on k target samples (ex: k= 10, 50, 100)
-# Transfer Gain - gain = metric_target - metric_target_only_baseline (model trained only on target data)
+problem5_1(preprocessed_data, seed=SEEDS[0])
+problem5_2(preprocessed_data, seed=SEEDS[0])

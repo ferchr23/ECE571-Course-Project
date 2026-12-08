@@ -1,0 +1,155 @@
+{
+    "problem": "5.1",
+    "seed": 42,
+    "results": {
+        "Amhst": {
+            "problem": "5.1",
+            "part": "Transfer Learning",
+            "zero shot results": [
+                {
+                    "model": "Zero-Shot NB",
+                    "balanced accuracy": 0.9143004409439454,
+                    "confusion matrix": "results/Problem5_1\\5.1_Amhst_ZeroShot-NB_seed(42).png"
+                },
+                {
+                    "model": "Zero-Shot KNN",
+                    "balanced accuracy": 0.8969987330805326,
+                    "confusion matrix": "results/Problem5_1\\5.1_Amhst_ZeroShot-KNN_seed(42).png"
+                },
+                {
+                    "model": "Zero-Shot RF",
+                    "balanced accuracy": 0.9803981671937239,
+                    "confusion matrix": "results/Problem5_1\\5.1_Amhst_ZeroShot-RF_seed(42).png"
+                },
+                {
+                    "model": "Zero-Shot MLP",
+                    "balanced accuracy": 0.9541777004682879,
+                    "confusion matrix": "results/Problem5_1\\5.1_Amhst_ZeroShot-MLP_seed(42).png"
+                }
+            ],
+            "Pytorch MLP zero shot": {
+                "model": "Pytorch MLP ZeroShot",
+                "balanced accuracy": 0.9468676465615351,
+                "confusion matrix": "results/Problem5_1\\5.1_Amhst_TorchMLP-ZeroShot_seed(42).png"
+            },
+            "transfer learning results": [
+                {
+                    "k": 10,
+                    "Few-shot Results": {
+                        "mean balanced accuracy RF": 0.7326068660855045,
+                        "std balanced accuracy RF": 0.09007766072440417,
+                        "mean balanced accuracy MLP": 0.5679865338062855,
+                        "std balanced accuracy MLP": 0.05976786240936822
+                    },
+                    "Output Recalibrate Results": {
+                        "mean balanced accuracy": 0.8755545469174152,
+                        "std balanced accuracy": 0.11855697767411309,
+                        "balanced accuracy gain": 0.14294768083191067
+                    },
+                    "Prediction as Feature Results": {
+                        "mean balanced accuracy": 0.8375336786024123,
+                        "std balanced accuracy": 0.12229999677606498,
+                        "balanced accuracy gain": 0.10492681251690783
+                    },
+                    "Full Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.944531118818739,
+                        "std balanced accuracy": 0.002131714038987223,
+                        "balanced accuracy gain": 0.21192425273323445
+                    },
+                    "Head-only Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.9177928169805689,
+                        "std balanced accuracy": 0.02564051280990537,
+                        "balanced accuracy gain": 0.1851859508950644
+                    }
+                },
+                {
+                    "k": 50,
+                    "Few-shot Results": {
+                        "mean balanced accuracy RF": 0.8956305824914411,
+                        "std balanced accuracy RF": 0.02134881540347514,
+                        "mean balanced accuracy MLP": 0.557357739752703,
+                        "std balanced accuracy MLP": 0.08718224681912258
+                    },
+                    "Output Recalibrate Results": {
+                        "mean balanced accuracy": 0.9768904852190785,
+                        "std balanced accuracy": 0.003466881048309299,
+                        "balanced accuracy gain": 0.08125990272763739
+                    },
+                    "Prediction as Feature Results": {
+                        "mean balanced accuracy": 0.9754148461622776,
+                        "std balanced accuracy": 0.003941544485508601,
+                        "balanced accuracy gain": 0.07978426367083646
+                    },
+                    "Full Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.9471385154595658,
+                        "std balanced accuracy": 0.005409952415607842,
+                        "balanced accuracy gain": 0.051507932968124726
+                    },
+                    "Head-only Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.965656404793888,
+                        "std balanced accuracy": 0.008052870059082605,
+                        "balanced accuracy gain": 0.07002582230244692
+                    }
+                },
+                {
+                    "k": 100,
+                    "Few-shot Results": {
+                        "mean balanced accuracy RF": 0.9466697086143527,
+                        "std balanced accuracy RF": 0.012534645701747069,
+                        "mean balanced accuracy MLP": 0.6565869040872582,
+                        "std balanced accuracy MLP": 0.0842629552449346
+                    },
+                    "Output Recalibrate Results": {
+                        "mean balanced accuracy": 0.9795497057458558,
+                        "std balanced accuracy": 0.0013488058327618738,
+                        "balanced accuracy gain": 0.032879997131503025
+                    },
+                    "Prediction as Feature Results": {
+                        "mean balanced accuracy": 0.9746807937224228,
+                        "std balanced accuracy": 0.010124096096111902,
+                        "balanced accuracy gain": 0.028011085108070044
+                    },
+                    "Full Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.9624400326728793,
+                        "std balanced accuracy": 0.00758811329588104,
+                        "balanced accuracy gain": 0.01577032405852652
+                    },
+                    "Head-only Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.9673555155015439,
+                        "std balanced accuracy": 0.0035016536173640596,
+                        "balanced accuracy gain": 0.020685806887191127
+                    }
+                },
+                {
+                    "k": 500,
+                    "Few-shot Results": {
+                        "mean balanced accuracy RF": 0.9762436231331449,
+                        "std balanced accuracy RF": 0.003411360744775896,
+                        "mean balanced accuracy MLP": 0.9085797092323622,
+                        "std balanced accuracy MLP": 0.004597134298956768
+                    },
+                    "Output Recalibrate Results": {
+                        "mean balanced accuracy": 0.9817932157716023,
+                        "std balanced accuracy": 0.0014183180202248379,
+                        "balanced accuracy gain": 0.005549592638457335
+                    },
+                    "Prediction as Feature Results": {
+                        "mean balanced accuracy": 0.9833582606880661,
+                        "std balanced accuracy": 0.001623490067515967,
+                        "balanced accuracy gain": 0.007114637554921144
+                    },
+                    "Full Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.9713134538335246,
+                        "std balanced accuracy": 0.0013871960528454381,
+                        "balanced accuracy gain": -0.004930169299620313
+                    },
+                    "Head-only Fine-Tuning Results": {
+                        "mean balanced accuracy": 0.9664221171023051,
+                        "std balanced accuracy": 0.007586141233931422,
+                        "balanced accuracy gain": -0.009821506030839866
+                    }
+                }
+            ]
+        }
+    }
+}

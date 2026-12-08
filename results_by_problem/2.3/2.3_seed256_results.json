@@ -1,0 +1,307 @@
+{
+    "problem": "2.3",
+    "seed": 256,
+    "results": {
+        "problem": "2.3",
+        "part": "Sequence Variant Regression",
+        "results": [
+            {
+                "city": "amhst",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 16.508211847538348,
+                        "normalized rmse": 0.25865939691379985,
+                        "mean absolute error": 11.266709114615821,
+                        "prediction plot": "results/Problem2_3\\2.3_amhst_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 16.39794471584009,
+                        "normalized rmse": 0.2569316731574114,
+                        "mean absolute error": 11.311034425840692,
+                        "prediction plot": "results/Problem2_3\\2.3_amhst_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 16.125536271802744,
+                        "normalized rmse": 0.2526634335382649,
+                        "mean absolute error": 10.92424300738619,
+                        "prediction plot": "results/Problem2_3\\2.3_amhst_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 17.04248196094418,
+                        "normalized rmse": 0.2670306237067991,
+                        "mean absolute error": 11.471343676490736,
+                        "prediction plot": "results/Problem2_3\\2.3_amhst_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "davis3",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 13.69798101003792,
+                        "normalized rmse": 0.08132258787196943,
+                        "mean absolute error": 7.618815153983704,
+                        "prediction plot": "results/Problem2_3\\2.3_davis3_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 14.364745914919858,
+                        "normalized rmse": 0.08528105792149511,
+                        "mean absolute error": 7.781029245118606,
+                        "prediction plot": "results/Problem2_3\\2.3_davis3_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 14.0380050352994,
+                        "normalized rmse": 0.08334125278708679,
+                        "mean absolute error": 7.380666404221569,
+                        "prediction plot": "results/Problem2_3\\2.3_davis3_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 13.917833062760058,
+                        "normalized rmse": 0.08262781218664961,
+                        "mean absolute error": 7.78466019319702,
+                        "prediction plot": "results/Problem2_3\\2.3_davis3_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "davis6",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 18.269152252148558,
+                        "normalized rmse": 0.12138156819880404,
+                        "mean absolute error": 10.666761864768164,
+                        "prediction plot": "results/Problem2_3\\2.3_davis6_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 18.08677988887599,
+                        "normalized rmse": 0.12016987303393711,
+                        "mean absolute error": 10.173347719019906,
+                        "prediction plot": "results/Problem2_3\\2.3_davis6_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 17.71429967504315,
+                        "normalized rmse": 0.11769508756748293,
+                        "mean absolute error": 10.149716454885768,
+                        "prediction plot": "results/Problem2_3\\2.3_davis6_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 18.35497698157041,
+                        "normalized rmse": 0.12195179390515762,
+                        "mean absolute error": 10.169343085877262,
+                        "prediction plot": "results/Problem2_3\\2.3_davis6_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "huron3",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 3.8985829931550513,
+                        "normalized rmse": 0.07705333934044807,
+                        "mean absolute error": 2.289730282892382,
+                        "prediction plot": "results/Problem2_3\\2.3_huron3_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 4.077441122512084,
+                        "normalized rmse": 0.08058837146861934,
+                        "mean absolute error": 2.2591005294706177,
+                        "prediction plot": "results/Problem2_3\\2.3_huron3_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 3.8069511091914072,
+                        "normalized rmse": 0.0752422857699965,
+                        "mean absolute error": 2.1824890252976554,
+                        "prediction plot": "results/Problem2_3\\2.3_huron3_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 3.681170497087301,
+                        "normalized rmse": 0.07275630145109822,
+                        "mean absolute error": 1.9442338793682143,
+                        "prediction plot": "results/Problem2_3\\2.3_huron3_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "huron6",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 5.0307702336389015,
+                        "normalized rmse": 0.10498230132917268,
+                        "mean absolute error": 2.937715998847735,
+                        "prediction plot": "results/Problem2_3\\2.3_huron6_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 4.997483008272621,
+                        "normalized rmse": 0.10428766226566544,
+                        "mean absolute error": 2.8280302878457455,
+                        "prediction plot": "results/Problem2_3\\2.3_huron6_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 5.011819282417399,
+                        "normalized rmse": 0.10458683217053229,
+                        "mean absolute error": 2.8380374987136174,
+                        "prediction plot": "results/Problem2_3\\2.3_huron6_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 4.903121446836509,
+                        "normalized rmse": 0.10231852167356735,
+                        "mean absolute error": 2.7729277460867143,
+                        "prediction plot": "results/Problem2_3\\2.3_huron6_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "lajolla3",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 5.8569085388167315,
+                        "normalized rmse": 0.126824937334157,
+                        "mean absolute error": 3.868154475143459,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla3_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 5.85951768735611,
+                        "normalized rmse": 0.126881435587085,
+                        "mean absolute error": 3.900931427813478,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla3_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 5.670303574541342,
+                        "normalized rmse": 0.12278421128497576,
+                        "mean absolute error": 3.822528113907139,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla3_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 5.963811722160702,
+                        "normalized rmse": 0.12913980864187252,
+                        "mean absolute error": 3.9548404088965774,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla3_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "lajolla6",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 5.623811245280735,
+                        "normalized rmse": 0.12189354490931578,
+                        "mean absolute error": 3.7747282680549916,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla6_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 5.57554958043958,
+                        "normalized rmse": 0.12084749532583264,
+                        "mean absolute error": 3.728525812681018,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla6_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 5.58364385298575,
+                        "normalized rmse": 0.12102293499318328,
+                        "mean absolute error": 3.78697802766987,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla6_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 5.586608548012021,
+                        "normalized rmse": 0.12108719340630666,
+                        "mean absolute error": 3.751040393781794,
+                        "prediction plot": "results/Problem2_3\\2.3_lajolla6_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "sntbarb3",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 6.141459067553377,
+                        "normalized rmse": 0.12471463780365012,
+                        "mean absolute error": 3.6758371019030007,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb3_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 5.902344563556273,
+                        "normalized rmse": 0.11985893846061463,
+                        "mean absolute error": 3.340210987052854,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb3_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 5.909507297360329,
+                        "normalized rmse": 0.12000439212923489,
+                        "mean absolute error": 3.4353893745943638,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb3_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 6.162842954412699,
+                        "normalized rmse": 0.12514888049340184,
+                        "mean absolute error": 3.57266742518183,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb3_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "sntbarb6",
+                "results": [
+                    {
+                        "model": "RNN",
+                        "rmse": 6.193779548796064,
+                        "normalized rmse": 0.12807299466284144,
+                        "mean absolute error": 3.408210041170067,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb6_RNN_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "LSTM",
+                        "rmse": 6.124543714390051,
+                        "normalized rmse": 0.12664135819911193,
+                        "mean absolute error": 3.3421207860318254,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb6_LSTM_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "GRU",
+                        "rmse": 6.102789605879396,
+                        "normalized rmse": 0.12619153369353656,
+                        "mean absolute error": 3.3359727209839654,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb6_GRU_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Transformer",
+                        "rmse": 5.994743369844466,
+                        "normalized rmse": 0.12395738814443778,
+                        "mean absolute error": 3.276707854465055,
+                        "prediction plot": "results/Problem2_3\\2.3_sntbarb6_Transformer_prediction_seed(256).png"
+                    }
+                ]
+            }
+        ]
+    }
+}

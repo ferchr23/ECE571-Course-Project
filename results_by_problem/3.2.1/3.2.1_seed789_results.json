@@ -1,0 +1,2636 @@
+{
+    "problem": "3.2.1",
+    "seed": 789,
+    "results": {
+        "AE": {
+            "d2": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.14384743571281433,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 24.015457827165015,
+                                "normalized rmse": 0.37628689863884834,
+                                "mean absolute error": 17.746762184500643
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.83498055320463,
+                                "normalized rmse": 0.3421220271266778,
+                                "mean absolute error": 15.273685833931365
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.17049750685691833,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 30.734947384093143,
+                                "normalized rmse": 0.18246816502020777,
+                                "mean absolute error": 23.503030943565054
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.08339029890082,
+                                "normalized rmse": 0.125168509064581,
+                                "mean absolute error": 15.232820204714749
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.14837141335010529,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 32.33728123506975,
+                                "normalized rmse": 0.2148512341144294,
+                                "mean absolute error": 25.397556644578934
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.67499329285834,
+                                "normalized rmse": 0.14401022227379437,
+                                "mean absolute error": 14.96412950801488
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.21252962946891785,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.387410316132422,
+                                "normalized rmse": 0.14600808420277217,
+                                "mean absolute error": 5.959409387774112
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.846071948506433,
+                                "normalized rmse": 0.1353088303939074,
+                                "mean absolute error": 5.152214210070204
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.1559540182352066,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.974743963278704,
+                                "normalized rmse": 0.16641725519043427,
+                                "mean absolute error": 6.3137242945726735
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.07011203346031,
+                                "normalized rmse": 0.14753936225603745,
+                                "mean absolute error": 5.249123064416628
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.18724441528320312,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.546735353184225,
+                                "normalized rmse": 0.20672409427072608,
+                                "mean absolute error": 7.483321414176474
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.67265576386029,
+                                "normalized rmse": 0.1661429540838846,
+                                "mean absolute error": 5.848912179370583
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.17025838792324066,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 10.689893800456867,
+                                "normalized rmse": 0.2316985747228363,
+                                "mean absolute error": 8.521677950495768
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 8.561094902648286,
+                                "normalized rmse": 0.18555782910825283,
+                                "mean absolute error": 6.245847658150151
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.2778371274471283,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.094341794506448,
+                                "normalized rmse": 0.24559985498304554,
+                                "mean absolute error": 9.24182008965361
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.664427873858303,
+                                "normalized rmse": 0.23686959100006988,
+                                "mean absolute error": 9.064420327939212
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.2257392704486847,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 14.44898266445519,
+                                "normalized rmse": 0.29877144723821497,
+                                "mean absolute error": 11.224056426026
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.798909389821347,
+                                "normalized rmse": 0.24397407873576457,
+                                "mean absolute error": 8.933498050818176
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.06326232850551605,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.712786112340204,
+                                "normalized rmse": 0.3402074199801185,
+                                "mean absolute error": 15.916375289062602
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.930950153124144,
+                                "normalized rmse": 0.3279572005399976,
+                                "mean absolute error": 14.581032749563665
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.07686063647270203,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 18.933388443126805,
+                                "normalized rmse": 0.11240431303357805,
+                                "mean absolute error": 13.986327330172463
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 15.085321112994926,
+                                "normalized rmse": 0.08955899054681267,
+                                "mean absolute error": 9.82003573828955
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.06615466624498367,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 24.38274061363423,
+                                "normalized rmse": 0.16200069120993418,
+                                "mean absolute error": 19.34006412018917
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 17.01532225435571,
+                                "normalized rmse": 0.11305103105694513,
+                                "mean absolute error": 10.47570637019737
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.08623083680868149,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.583269592480886,
+                                "normalized rmse": 0.13011468699517528,
+                                "mean absolute error": 5.439781723220344
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.445927186664168,
+                                "normalized rmse": 0.08787129498036396,
+                                "mean absolute error": 2.909456660117281
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.06100260838866234,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.756032611274362,
+                                "normalized rmse": 0.14098514113086244,
+                                "mean absolute error": 5.342524212047269
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.744910716011267,
+                                "normalized rmse": 0.09901697422742407,
+                                "mean absolute error": 3.1661316741135965
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.07436590641736984,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.766198237975446,
+                                "normalized rmse": 0.16816851387180187,
+                                "mean absolute error": 6.028701757695845
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.6264257174498145,
+                                "normalized rmse": 0.14348798872225582,
+                                "mean absolute error": 4.917853588427896
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.08198503404855728,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.463643428988616,
+                                "normalized rmse": 0.20512015695498165,
+                                "mean absolute error": 7.714057516181593
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.807005922601083,
+                                "normalized rmse": 0.14753875013512022,
+                                "mean absolute error": 5.070074778690548
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.12766219675540924,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.91563133258109,
+                                "normalized rmse": 0.24197078080285678,
+                                "mean absolute error": 8.998076429354287
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.995601705062375,
+                                "normalized rmse": 0.20298073024087077,
+                                "mean absolute error": 7.178786154441011
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.08663716167211533,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.793522163172126,
+                                "normalized rmse": 0.243862683384274,
+                                "mean absolute error": 8.932354949694274
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.280733601330894,
+                                "normalized rmse": 0.21258172482249246,
+                                "mean absolute error": 7.2730013488124134
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.01955021731555462,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.449728373741106,
+                                "normalized rmse": 0.3360856921607789,
+                                "mean absolute error": 15.433235808383177
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.193336398994624,
+                                "normalized rmse": 0.316399878004976,
+                                "mean absolute error": 14.205371010196897
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.029702473431825638,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 17.255735726935352,
+                                "normalized rmse": 0.10244437365775687,
+                                "mean absolute error": 13.007352855444255
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 13.148292833022353,
+                                "normalized rmse": 0.0780591824807097,
+                                "mean absolute error": 7.891973977469829
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.029535576701164246,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 18.607192662413958,
+                                "normalized rmse": 0.12362753312078097,
+                                "mean absolute error": 11.562838027620643
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 16.43354317390266,
+                                "normalized rmse": 0.1091856487909265,
+                                "mean absolute error": 9.47890160590621
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.03231343999505043,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 4.979808355937045,
+                                "normalized rmse": 0.09842316138302493,
+                                "mean absolute error": 3.901409134456198
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.247753629333371,
+                                "normalized rmse": 0.08395450408784637,
+                                "mean absolute error": 3.0401125670030384
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.032540999352931976,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 4.8192397253945725,
+                                "normalized rmse": 0.10056807477429457,
+                                "mean absolute error": 3.1830992079184433
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.324057029822922,
+                                "normalized rmse": 0.09023458376890382,
+                                "mean absolute error": 2.4832367689827057
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.04130743443965912,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.443151794567829,
+                                "normalized rmse": 0.1395193927248205,
+                                "mean absolute error": 4.9401340544983725
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.236972045553336,
+                                "normalized rmse": 0.13505479615906668,
+                                "mean absolute error": 4.651432458658298
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.0269752349704504,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.412269920418325,
+                                "normalized rmse": 0.16065757135477604,
+                                "mean absolute error": 5.768054361552524
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.0981034415064475,
+                                "normalized rmse": 0.13217361203804298,
+                                "mean absolute error": 4.527948493343941
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.06425392627716064,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.811493453095922,
+                                "normalized rmse": 0.23985605240057065,
+                                "mean absolute error": 8.19125200714339
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 8.559676762542686,
+                                "normalized rmse": 0.1738213957651772,
+                                "mean absolute error": 5.736368748751208
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ AE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.038057003170251846,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.064980883700382,
+                                "normalized rmse": 0.22879813956860315,
+                                "mean absolute error": 7.848243266020697
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.428487729395105,
+                                "normalized rmse": 0.19495925696616112,
+                                "mean absolute error": 5.949529774428718
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "KPCA": {
+            "d2": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.2333343804591021,
+                        "Explained Variance Ratio": [
+                            0.1988998515660803,
+                            0.1371886183000505
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 22.165378482388775,
+                                "normalized rmse": 0.34729887667850146,
+                                "mean absolute error": 15.823132854214874
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 22.45480714465902,
+                                "normalized rmse": 0.35183379808148507,
+                                "mean absolute error": 16.105416146250565
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.21244487137093326,
+                        "Explained Variance Ratio": [
+                            0.2174816824216833,
+                            0.108569616509166
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 25.851934263357446,
+                                "normalized rmse": 0.15347854506818617,
+                                "mean absolute error": 20.838821538625208
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.499965113842762,
+                                "normalized rmse": 0.12764164302268333,
+                                "mean absolute error": 15.698024354477571
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.22624822312462362,
+                        "Explained Variance Ratio": [
+                            0.21210973546417905,
+                            0.10029533663973333
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 30.453058804236868,
+                                "normalized rmse": 0.20233232407781507,
+                                "mean absolute error": 23.75754241488164
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 24.864639817880608,
+                                "normalized rmse": 0.16520246435834626,
+                                "mean absolute error": 17.664565837809576
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.2501202192143594,
+                        "Explained Variance Ratio": [
+                            0.2210018043074282,
+                            0.10259530788804187
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.531670001706813,
+                                "normalized rmse": 0.16862374481611836,
+                                "mean absolute error": 6.72668751100973
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.8047449924998835,
+                                "normalized rmse": 0.15425647355170688,
+                                "mean absolute error": 5.833422595305556
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.2530628293123402,
+                        "Explained Variance Ratio": [
+                            0.21081467846564333,
+                            0.09440202352597814
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.716414549650882,
+                                "normalized rmse": 0.20276250210552224,
+                                "mean absolute error": 7.625296482764604
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 8.215815544377266,
+                                "normalized rmse": 0.17144794595813467,
+                                "mean absolute error": 6.168944228711699
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.27876293120066636,
+                        "Explained Variance Ratio": [
+                            0.17283593084809948,
+                            0.12228297120473118
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.379274042011193,
+                                "normalized rmse": 0.1814439986967075,
+                                "mean absolute error": 6.375920325055545
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 8.446623911469281,
+                                "normalized rmse": 0.18290238632848896,
+                                "mean absolute error": 6.425172791158432
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.2955392093763878,
+                        "Explained Variance Ratio": [
+                            0.17101034842326984,
+                            0.11939001953325228
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.505595550149353,
+                                "normalized rmse": 0.1843549059443676,
+                                "mean absolute error": 6.504110203092715
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.927058032130365,
+                                "normalized rmse": 0.17181536899003808,
+                                "mean absolute error": 6.006980014770984
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.336937266000569,
+                        "Explained Variance Ratio": [
+                            0.18360202390110936,
+                            0.12229423210944437
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.717332395389514,
+                                "normalized rmse": 0.2582509280081341,
+                                "mean absolute error": 9.907383243982556
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.753115188096476,
+                                "normalized rmse": 0.25897756934579746,
+                                "mean absolute error": 9.91838978217214
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.34407385799962764,
+                        "Explained Variance Ratio": [
+                            0.18536062880839602,
+                            0.11990276910871242
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 14.096825660282155,
+                                "normalized rmse": 0.29148965721636927,
+                                "mean absolute error": 11.203439712495868
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 13.417489830779337,
+                                "normalized rmse": 0.27744256797453415,
+                                "mean absolute error": 10.693841837326723
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.13142781673763362,
+                        "Explained Variance Ratio": [
+                            0.19889985156608053,
+                            0.13718861830005055,
+                            0.07413336331322871,
+                            0.055886942736280414,
+                            0.044678358894433785
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.771257655196436,
+                                "normalized rmse": 0.3411235830480202,
+                                "mean absolute error": 15.384711771610638
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.63293760129855,
+                                "normalized rmse": 0.33895631126518044,
+                                "mean absolute error": 15.279652785272503
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.1297166217044309,
+                        "Explained Variance Ratio": [
+                            0.2174816824216832,
+                            0.10856961650916604,
+                            0.07272342558260875,
+                            0.051652717945328094,
+                            0.050606197233359275
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 20.908661848970826,
+                                "normalized rmse": 0.12413117591944434,
+                                "mean absolute error": 16.047787709446276
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.80514660578214,
+                                "normalized rmse": 0.12351662349349694,
+                                "mean absolute error": 15.975812718976336
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.1369964151323562,
+                        "Explained Variance Ratio": [
+                            0.2121097354641789,
+                            0.10029533663973328,
+                            0.0864443749677302,
+                            0.05178275476169193,
+                            0.043825313141949894
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 24.159041330374325,
+                                "normalized rmse": 0.1605144170012422,
+                                "mean absolute error": 18.031466731710992
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.9807700874023,
+                                "normalized rmse": 0.1393977531129254,
+                                "mean absolute error": 14.108061168076615
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.1683813029119114,
+                        "Explained Variance Ratio": [
+                            0.22100180430742827,
+                            0.10259530788804193,
+                            0.06770764281234493,
+                            0.05837259960749683,
+                            0.057024324297995234
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.1331806337989665,
+                                "normalized rmse": 0.1212189273492737,
+                                "mean absolute error": 4.58122619139861
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.95107743718641,
+                                "normalized rmse": 0.09785531064445083,
+                                "mean absolute error": 3.531445410524593
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.15117160487438475,
+                        "Explained Variance Ratio": [
+                            0.21081467846564336,
+                            0.09440202352597828,
+                            0.07980684665021506,
+                            0.0578378654030303,
+                            0.04333943509856555
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.210758980978132,
+                                "normalized rmse": 0.15047438801543572,
+                                "mean absolute error": 5.473084748929295
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.060838992949788,
+                                "normalized rmse": 0.12647781471132974,
+                                "mean absolute error": 4.310208730873517
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.16544672723089393,
+                        "Explained Variance Ratio": [
+                            0.17283593084809967,
+                            0.12228297120473124,
+                            0.09071212895269054,
+                            0.07223783679168548,
+                            0.0449319787664295
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.249573463705374,
+                                "normalized rmse": 0.1786354747788724,
+                                "mean absolute error": 6.203263657246694
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.2038323489331715,
+                                "normalized rmse": 0.15599109669617647,
+                                "mean absolute error": 5.518308058338753
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.17231172882023577,
+                        "Explained Variance Ratio": [
+                            0.17101034842327004,
+                            0.1193900195332523,
+                            0.08495913756740302,
+                            0.06888730253129295,
+                            0.04532926608368454
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.379241293888933,
+                                "normalized rmse": 0.1816162350434039,
+                                "mean absolute error": 6.189865396932573
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.162319318885877,
+                                "normalized rmse": 0.15524000601622154,
+                                "mean absolute error": 5.3150525359358465
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.2510055719869091,
+                        "Explained Variance Ratio": [
+                            0.1836020239011095,
+                            0.12229423210944423,
+                            0.09367591126362529,
+                            0.06748203616431019,
+                            0.03964578294677855
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.351581289575483,
+                                "normalized rmse": 0.25082361860394503,
+                                "mean absolute error": 9.590484668566772
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.354141776347348,
+                                "normalized rmse": 0.2508756144207113,
+                                "mean absolute error": 9.581325448260909
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.2195155092070831,
+                        "Explained Variance Ratio": [
+                            0.18536062880839563,
+                            0.11990276910871238,
+                            0.0847045956360572,
+                            0.06516735781061414,
+                            0.040501368392326965
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.429322551443622,
+                                "normalized rmse": 0.2570095606814416,
+                                "mean absolute error": 9.634641232248686
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.619446968219163,
+                                "normalized rmse": 0.24026321211822332,
+                                "mean absolute error": 8.66610446169063
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.0752279115806709,
+                        "Explained Variance Ratio": [
+                            0.19889985156608062,
+                            0.1371886183000506,
+                            0.07413336331322871,
+                            0.05588694273628047,
+                            0.044678358894433855,
+                            0.04266263694906456,
+                            0.037036506315700414,
+                            0.02848085071891441,
+                            0.023279346425849518,
+                            0.022207415670562062
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.627705580054215,
+                                "normalized rmse": 0.33887433318831794,
+                                "mean absolute error": 15.40283411887275
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.533750849407177,
+                                "normalized rmse": 0.33740220076169264,
+                                "mean absolute error": 15.354368645651023
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.07753964335061907,
+                        "Explained Variance Ratio": [
+                            0.21748168242168334,
+                            0.10856961650916591,
+                            0.0727234255826085,
+                            0.051652717945328226,
+                            0.050606197233359324,
+                            0.04074439604811018,
+                            0.035159180613294184,
+                            0.031070355384974584,
+                            0.024766686713763406,
+                            0.020002063824316695
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 19.614145553165763,
+                                "normalized rmse": 0.11644585242978851,
+                                "mean absolute error": 14.724164725277184
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 19.642877754199937,
+                                "normalized rmse": 0.11661643062971773,
+                                "mean absolute error": 14.70600595519692
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.08056529106431484,
+                        "Explained Variance Ratio": [
+                            0.2121097354641789,
+                            0.10029533663973322,
+                            0.08644437496773028,
+                            0.051782754761691946,
+                            0.04382531314194986,
+                            0.03858710688001338,
+                            0.03489582100525508,
+                            0.027408391538586336,
+                            0.023956922827263073,
+                            0.023324350840681633
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 22.06765400572534,
+                                "normalized rmse": 0.14661908843463398,
+                                "mean absolute error": 15.853734654075728
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.78932440504094,
+                                "normalized rmse": 0.14476984644787202,
+                                "mean absolute error": 15.62954833083476
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.09438733008814187,
+                        "Explained Variance Ratio": [
+                            0.22100180430742827,
+                            0.1025953078880418,
+                            0.06770764281234488,
+                            0.05837259960749683,
+                            0.05702432429799543,
+                            0.041360079329881075,
+                            0.03237185577564569,
+                            0.029100841674295233,
+                            0.026351045334486563,
+                            0.01978083399689433
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 5.587126524424481,
+                                "normalized rmse": 0.11042646950965551,
+                                "mean absolute error": 4.114857540468917
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.136537970886765,
+                                "normalized rmse": 0.08175638803252483,
+                                "mean absolute error": 2.7078922836432144
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.08740122322082329,
+                        "Explained Variance Ratio": [
+                            0.2108146784656433,
+                            0.09440202352597818,
+                            0.07980684665021506,
+                            0.05783786540303024,
+                            0.04333943509856559,
+                            0.04224713048033492,
+                            0.034072110305437636,
+                            0.030552272400331492,
+                            0.026372398455744146,
+                            0.0223402492727675
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.5689214487546606,
+                                "normalized rmse": 0.13708049839557168,
+                                "mean absolute error": 4.80581110342764
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.942205837041579,
+                                "normalized rmse": 0.10313413618967847,
+                                "mean absolute error": 3.3591350795123165
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.09682624760848008,
+                        "Explained Variance Ratio": [
+                            0.17283593084809984,
+                            0.12228297120473107,
+                            0.09071212895269042,
+                            0.07223783679168552,
+                            0.04493197876642947,
+                            0.03406359789264366,
+                            0.03017432730549416,
+                            0.027765098194500102,
+                            0.026933988698794493,
+                            0.023417158099086618
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.526924441056306,
+                                "normalized rmse": 0.16298730195789576,
+                                "mean absolute error": 5.689698131336811
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.34825712353447,
+                                "normalized rmse": 0.137464552594163,
+                                "mean absolute error": 4.561087806593614
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.09169908894403987,
+                        "Explained Variance Ratio": [
+                            0.17101034842327026,
+                            0.11939001953325228,
+                            0.08495913756740305,
+                            0.06888730253129285,
+                            0.045329266083684566,
+                            0.034208937143476975,
+                            0.029227103089793045,
+                            0.02728560574684664,
+                            0.026077797425843072,
+                            0.021602689044551496
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.744167201749986,
+                                "normalized rmse": 0.16785129361941103,
+                                "mean absolute error": 5.832461757047827
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.499062735873399,
+                                "normalized rmse": 0.14086422195062476,
+                                "mean absolute error": 4.682172301953366
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.1667785052997584,
+                        "Explained Variance Ratio": [
+                            0.18360202390110938,
+                            0.12229423210944426,
+                            0.09367591126362519,
+                            0.06748203616431024,
+                            0.039645782946778604,
+                            0.03488073811184893,
+                            0.031760578411199974,
+                            0.028891715404624787,
+                            0.027043156675719004,
+                            0.020501868701527315
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.618718801046024,
+                                "normalized rmse": 0.23594137664621356,
+                                "mean absolute error": 8.775657113696226
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.09974392530034,
+                                "normalized rmse": 0.2050955467908441,
+                                "mean absolute error": 6.885389569089173
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ KPCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.1345672810776776,
+                        "Explained Variance Ratio": [
+                            0.1853606288083959,
+                            0.11990276910871239,
+                            0.0847045956360571,
+                            0.06516735781061414,
+                            0.040501368392326965,
+                            0.03730580873606256,
+                            0.031584296786538874,
+                            0.02835964226729191,
+                            0.02384096397962965,
+                            0.021048069106129295
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.734043750555069,
+                                "normalized rmse": 0.24263280777090326,
+                                "mean absolute error": 8.916124959817948
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.229635586685454,
+                                "normalized rmse": 0.21152513640093015,
+                                "mean absolute error": 7.089430519754729
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "PCA": {
+            "d2": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.22742147887314582,
+                        "Explained Variance Ratio": [
+                            0.3377444320475921,
+                            0.21648490516043883
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.494025437852347,
+                                "normalized rmse": 0.3367797619966814,
+                                "mean absolute error": 15.633830695775984
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.65659123576888,
+                                "normalized rmse": 0.33932692892404137,
+                                "mean absolute error": 14.782398403282468
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.20159857251229563,
+                        "Explained Variance Ratio": [
+                            0.36827549732921455,
+                            0.196330611523646
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 23.124849846249653,
+                                "normalized rmse": 0.13728830783672769,
+                                "mean absolute error": 18.1751384002319
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.805708830281297,
+                                "normalized rmse": 0.12351996132490456,
+                                "mean absolute error": 14.809869629854738
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.2103752854863392,
+                        "Explained Variance Ratio": [
+                            0.33590876887148335,
+                            0.1649618970025746
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 25.501723384468864,
+                                "normalized rmse": 0.1694352936280829,
+                                "mean absolute error": 19.630007596893908
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 22.639126247740393,
+                                "normalized rmse": 0.15041599132101258,
+                                "mean absolute error": 16.16546839965548
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.22784439158358952,
+                        "Explained Variance Ratio": [
+                            0.37104399127430865,
+                            0.18589460862818466
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.539986891438301,
+                                "normalized rmse": 0.14902367593266194,
+                                "mean absolute error": 6.146687770926785
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.111555874466908,
+                                "normalized rmse": 0.14055597354114405,
+                                "mean absolute error": 5.35324401522587
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.22788455230226481,
+                        "Explained Variance Ratio": [
+                            0.3441942968439214,
+                            0.1539287228713654
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.434133355820531,
+                                "normalized rmse": 0.17600381020993613,
+                                "mean absolute error": 6.742055959085449
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.65135289193806,
+                                "normalized rmse": 0.15966871822254927,
+                                "mean absolute error": 5.803724404159815
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.25809686890319533,
+                        "Explained Variance Ratio": [
+                            0.2830466481131447,
+                            0.22325039526109836
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.22844393259262,
+                                "normalized rmse": 0.17817793793302358,
+                                "mean absolute error": 6.392855966861171
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.7764204656150655,
+                                "normalized rmse": 0.16838986501143777,
+                                "mean absolute error": 5.843051186068912
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.2696068607697412,
+                        "Explained Variance Ratio": [
+                            0.28563173780482715,
+                            0.21234127189955726
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.203127377088709,
+                                "normalized rmse": 0.17779904618510822,
+                                "mean absolute error": 6.527344418810331
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.778698367167456,
+                                "normalized rmse": 0.16859974088746568,
+                                "mean absolute error": 5.978855394701155
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.2934414635695105,
+                        "Explained Variance Ratio": [
+                            0.2899053573009025,
+                            0.23008642333379375
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.21123497561816,
+                                "normalized rmse": 0.24797360535469318,
+                                "mean absolute error": 9.414422773459435
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.818994404821028,
+                                "normalized rmse": 0.24000837426208424,
+                                "mean absolute error": 9.061849349402355
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.31121050307249465,
+                        "Explained Variance Ratio": [
+                            0.28751695122578336,
+                            0.22047772392221643
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.860423128885408,
+                                "normalized rmse": 0.2659237206897005,
+                                "mean absolute error": 10.080323410211339
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.318593404299369,
+                                "normalized rmse": 0.254719938753586,
+                                "mean absolute error": 9.572701719141826
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.10563480848541756,
+                        "Explained Variance Ratio": [
+                            0.3377444320475921,
+                            0.21648490516043883,
+                            0.10412349628407913,
+                            0.06799775762700135,
+                            0.057781615998251754
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.856198925844733,
+                                "normalized rmse": 0.3424544878148049,
+                                "mean absolute error": 15.837266626766807
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.197908105658495,
+                                "normalized rmse": 0.33214003897468697,
+                                "mean absolute error": 14.589852646656395
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.10915025608350072,
+                        "Explained Variance Ratio": [
+                            0.36827549732921455,
+                            0.196330611523646,
+                            0.08114113084179025,
+                            0.07127040713184761,
+                            0.06541280332070527
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 19.26719302094795,
+                                "normalized rmse": 0.11438605414506252,
+                                "mean absolute error": 14.723743443018797
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 15.875821194749102,
+                                "normalized rmse": 0.09425205533600638,
+                                "mean absolute error": 10.300695499253143
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.12050031461988427,
+                        "Explained Variance Ratio": [
+                            0.33590876887148335,
+                            0.1649618970025746,
+                            0.13815362743518364,
+                            0.06742274028155602,
+                            0.06084905411495036
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 23.123835815288665,
+                                "normalized rmse": 0.1536364367263572,
+                                "mean absolute error": 17.34035837749943
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.42214120178137,
+                                "normalized rmse": 0.1356861824148464,
+                                "mean absolute error": 13.065601977914035
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.13207191447897845,
+                        "Explained Variance Ratio": [
+                            0.37104399127430865,
+                            0.18589460862818466,
+                            0.08866434721770183,
+                            0.07991869885226506,
+                            0.06753944642161304
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 5.566369001312979,
+                                "normalized rmse": 0.1100162085315037,
+                                "mean absolute error": 4.269169635914058
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.504912742216167,
+                                "normalized rmse": 0.08903711190310563,
+                                "mean absolute error": 2.9607895550990277
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.13003052415227617,
+                        "Explained Variance Ratio": [
+                            0.3441942968439214,
+                            0.1539287228713654,
+                            0.1251980248559023,
+                            0.0799818955480429,
+                            0.06542610875797003
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.029797300526783,
+                                "normalized rmse": 0.14669807290186807,
+                                "mean absolute error": 5.56295259469931
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 5.984213516090555,
+                                "normalized rmse": 0.12487879139530984,
+                                "mean absolute error": 4.136388193464366
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.13073283760633805,
+                        "Explained Variance Ratio": [
+                            0.2830466481131447,
+                            0.22325039526109836,
+                            0.12569520871085468,
+                            0.08955887283216284,
+                            0.052701804638615714
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.1850292875758,
+                                "normalized rmse": 0.15558393700390294,
+                                "mean absolute error": 5.481059711877572
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.0604059871849945,
+                                "normalized rmse": 0.15288535597643946,
+                                "mean absolute error": 5.255332324570793
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.13107392221915085,
+                        "Explained Variance Ratio": [
+                            0.28563173780482715,
+                            0.21234127189955726,
+                            0.12282863538485536,
+                            0.08858537585302077,
+                            0.05276130600851652
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.430537881938493,
+                                "normalized rmse": 0.16105352109256799,
+                                "mean absolute error": 5.591823922049705
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.881330360539936,
+                                "normalized rmse": 0.14914969844377152,
+                                "mean absolute error": 5.089289490081167
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.18475262354642033,
+                        "Explained Variance Ratio": [
+                            0.2899053573009025,
+                            0.23008642333379375,
+                            0.1229679661935469,
+                            0.09399156491496147,
+                            0.04967002126798906
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.293730761644388,
+                                "normalized rmse": 0.22934184302095081,
+                                "mean absolute error": 8.545749888531521
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.497459651100705,
+                                "normalized rmse": 0.21317196188152845,
+                                "mean absolute error": 7.49207788299682
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.16903060566264128,
+                        "Explained Variance Ratio": [
+                            0.28751695122578336,
+                            0.22047772392221643,
+                            0.12383543771275295,
+                            0.09070831385199325,
+                            0.05438459699443833
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.724543178968883,
+                                "normalized rmse": 0.24243635798697644,
+                                "mean absolute error": 8.955385606616812
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.749622652503115,
+                                "normalized rmse": 0.22227726281753096,
+                                "mean absolute error": 7.790907688096173
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.03260753152994418,
+                        "Explained Variance Ratio": [
+                            0.3377444320475921,
+                            0.21648490516043883,
+                            0.10412349628407913,
+                            0.06799775762700135,
+                            0.057781615998251754,
+                            0.04599038654975274,
+                            0.03622485023107842,
+                            0.03134321051527043,
+                            0.025197301686211333,
+                            0.01543765281320793
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.402479352041198,
+                                "normalized rmse": 0.33534536949164084,
+                                "mean absolute error": 14.949489244788905
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.228232844508167,
+                                "normalized rmse": 0.33261518302631815,
+                                "mean absolute error": 14.616327299325722
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.03873923947984945,
+                        "Explained Variance Ratio": [
+                            0.36827549732921455,
+                            0.196330611523646,
+                            0.08114113084179025,
+                            0.07127040713184761,
+                            0.06541280332070527,
+                            0.050690904342723254,
+                            0.03893302158184131,
+                            0.0372894674267638,
+                            0.01720141815134209,
+                            0.015318294060445268
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 15.340684601674813,
+                                "normalized rmse": 0.0910750402283128,
+                                "mean absolute error": 10.571290488625255
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.99388157030869,
+                                "normalized rmse": 0.07714246902700789,
+                                "mean absolute error": 7.284766898926984
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.0444107765330304,
+                        "Explained Variance Ratio": [
+                            0.33590876887148335,
+                            0.1649618970025746,
+                            0.13815362743518364,
+                            0.06742274028155602,
+                            0.06084905411495036,
+                            0.05036426016878144,
+                            0.03984464207985288,
+                            0.030044206892739397,
+                            0.021155012366401313,
+                            0.018379275682938276
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 19.035336710486742,
+                                "normalized rmse": 0.1264721531257375,
+                                "mean absolute error": 12.907252301550166
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 16.45835807516724,
+                                "normalized rmse": 0.10935052078874123,
+                                "mean absolute error": 9.28409679301453
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.04388685370186581,
+                        "Explained Variance Ratio": [
+                            0.37104399127430865,
+                            0.18589460862818466,
+                            0.08866434721770183,
+                            0.07991869885226506,
+                            0.06753944642161304,
+                            0.04178585503183238,
+                            0.040515496680630037,
+                            0.030747781347861443,
+                            0.01845504835851075,
+                            0.015764171554924038
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 4.459427076180423,
+                                "normalized rmse": 0.08813811283951455,
+                                "mean absolute error": 3.326326716119692
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 3.8628889385996565,
+                                "normalized rmse": 0.07634786606902555,
+                                "mean absolute error": 2.480373990071257
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.05070376596102508,
+                        "Explained Variance Ratio": [
+                            0.3441942968439214,
+                            0.1539287228713654,
+                            0.1251980248559023,
+                            0.0799818955480429,
+                            0.06542610875797003,
+                            0.050597522939201486,
+                            0.04372415473273235,
+                            0.026176358012887802,
+                            0.02202230471451977,
+                            0.019151103169542535
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.047485106817227,
+                                "normalized rmse": 0.126199145316232,
+                                "mean absolute error": 4.44211691026821
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 5.018814570853549,
+                                "normalized rmse": 0.10473281011116212,
+                                "mean absolute error": 3.267358356870801
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.04158824329055577,
+                        "Explained Variance Ratio": [
+                            0.2830466481131447,
+                            0.22325039526109836,
+                            0.12569520871085468,
+                            0.08955887283216284,
+                            0.052701804638615714,
+                            0.04663588473262578,
+                            0.04322072066115457,
+                            0.034257836443606506,
+                            0.02876882095331965,
+                            0.012889374092160557
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.1243385462039335,
+                                "normalized rmse": 0.1326158411366274,
+                                "mean absolute error": 4.6087937050696315
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.295079362300278,
+                                "normalized rmse": 0.13631304643841557,
+                                "mean absolute error": 4.717996809397175
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.0392680917336328,
+                        "Explained Variance Ratio": [
+                            0.28563173780482715,
+                            0.21234127189955726,
+                            0.12282863538485536,
+                            0.08858537585302077,
+                            0.05276130600851652,
+                            0.049646933003500995,
+                            0.04535720072095235,
+                            0.035630892791733766,
+                            0.03084911588973055,
+                            0.013692082140205085
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.481790682115337,
+                                "normalized rmse": 0.14048985805955336,
+                                "mean absolute error": 4.883613566487333
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.421530959047765,
+                                "normalized rmse": 0.13918375603379213,
+                                "mean absolute error": 4.795651811137824
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.06447092805326686,
+                        "Explained Variance Ratio": [
+                            0.2899053573009025,
+                            0.23008642333379375,
+                            0.1229679661935469,
+                            0.09399156491496147,
+                            0.04967002126798906,
+                            0.0429283947368055,
+                            0.04205055548714835,
+                            0.02965482657027283,
+                            0.022451651930787752,
+                            0.01442211209391493
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.432776173516313,
+                                "normalized rmse": 0.2321654388455135,
+                                "mean absolute error": 8.065234850348233
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.713806620329006,
+                                "normalized rmse": 0.2175653207902892,
+                                "mean absolute error": 7.431716999203843
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ PCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.053477387061008526,
+                        "Explained Variance Ratio": [
+                            0.28751695122578336,
+                            0.22047772392221643,
+                            0.12383543771275295,
+                            0.09070831385199325,
+                            0.05438459699443833,
+                            0.04877707568935207,
+                            0.039941517872657026,
+                            0.03641093941254518,
+                            0.025474651769901,
+                            0.01674670826068741
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 10.878591624326612,
+                                "normalized rmse": 0.22494404201267254,
+                                "mean absolute error": 7.913961291485785
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.858177872932941,
+                                "normalized rmse": 0.2038442524727729,
+                                "mean absolute error": 7.072421125925948
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "VAE": {
+            "d2": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.16616667807102203,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 22.73123269336645,
+                                "normalized rmse": 0.35616497982185585,
+                                "mean absolute error": 16.841412199313886
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.077483665526564,
+                                "normalized rmse": 0.33025316513602515,
+                                "mean absolute error": 14.366485158501792
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.17265813052654266,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 26.071973271172475,
+                                "normalized rmse": 0.15478487930351514,
+                                "mean absolute error": 20.067470213473243
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.761417370828,
+                                "normalized rmse": 0.12919384068797615,
+                                "mean absolute error": 16.385004745748592
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.15736033022403717,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 29.15380641852731,
+                                "normalized rmse": 0.19369999730715629,
+                                "mean absolute error": 23.298387673728605
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.576228164960227,
+                                "normalized rmse": 0.1367099473368034,
+                                "mean absolute error": 14.516596930060976
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.21405315399169922,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.701966782170683,
+                                "normalized rmse": 0.152225118997705,
+                                "mean absolute error": 6.32306809619252
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.724178736357797,
+                                "normalized rmse": 0.1328996783877871,
+                                "mean absolute error": 5.1314461852812245
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.180992990732193,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.700701616511907,
+                                "normalized rmse": 0.18156656664066526,
+                                "mean absolute error": 7.084223726759563
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.208672548531433,
+                                "normalized rmse": 0.15043084826512917,
+                                "mean absolute error": 5.491991731025115
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.1804908961057663,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.275296990831018,
+                                "normalized rmse": 0.20084639393318818,
+                                "mean absolute error": 7.626509871583499
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.8637499865896725,
+                                "normalized rmse": 0.17028089010626776,
+                                "mean absolute error": 5.95656875651396
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.18764330446720123,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.616641290895595,
+                                "normalized rmse": 0.20843631586181505,
+                                "mean absolute error": 7.398100000752088
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 8.198983410999306,
+                                "normalized rmse": 0.17770922760930782,
+                                "mean absolute error": 5.958996932150571
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.27810409665107727,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.576006048267399,
+                                "normalized rmse": 0.2553810132208539,
+                                "mean absolute error": 9.62591401762018
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.42263993609636,
+                                "normalized rmse": 0.2319596022251573,
+                                "mean absolute error": 8.565692765296443
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.26085835695266724,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.321086891571516,
+                                "normalized rmse": 0.27544917879731595,
+                                "mean absolute error": 10.271163077981289
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.991336753521837,
+                                "normalized rmse": 0.24795303028385252,
+                                "mean absolute error": 9.093712589490979
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.12287367880344391,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 22.18036232712984,
+                                "normalized rmse": 0.347533651485123,
+                                "mean absolute error": 16.37490712978216
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.041339530544665,
+                                "normalized rmse": 0.3296868397070367,
+                                "mean absolute error": 14.600045105613352
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.14772532880306244,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 23.684082126514344,
+                                "normalized rmse": 0.1406083749487598,
+                                "mean absolute error": 18.853151673079914
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 16.905046897020185,
+                                "normalized rmse": 0.10036239360787975,
+                                "mean absolute error": 11.966894520850742
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.1341455578804016,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 28.903246824086327,
+                                "normalized rmse": 0.1920352612493063,
+                                "mean absolute error": 23.166077039161916
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.70911618955219,
+                                "normalized rmse": 0.13759286497836593,
+                                "mean absolute error": 14.176314603978392
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.18404343724250793,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.779619503629535,
+                                "normalized rmse": 0.1537598821431308,
+                                "mean absolute error": 6.382445756689676
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.211653440645677,
+                                "normalized rmse": 0.12276989902938756,
+                                "mean absolute error": 4.74502943398901
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.13972920179367065,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.864496697701855,
+                                "normalized rmse": 0.14324857374175473,
+                                "mean absolute error": 5.540801138732265
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 5.5144082994765675,
+                                "normalized rmse": 0.11507487856963675,
+                                "mean absolute error": 3.912424098882294
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.14861683547496796,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.420910670562502,
+                                "normalized rmse": 0.16069168991097268,
+                                "mean absolute error": 5.80321526449175
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.870474164363696,
+                                "normalized rmse": 0.14877259045049188,
+                                "mean absolute error": 5.263845443242517
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.15948010981082916,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.608915649100022,
+                                "normalized rmse": 0.16491977787538112,
+                                "mean absolute error": 6.055365515368052
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.892206988439542,
+                                "normalized rmse": 0.14938544439496343,
+                                "mean absolute error": 5.158677705386149
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.21075958013534546,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.23151217599389,
+                                "normalized rmse": 0.22807836991322422,
+                                "mean absolute error": 8.478760638344987
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.147801808765733,
+                                "normalized rmse": 0.20607145845354027,
+                                "mean absolute error": 7.500721761902766
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.15008807182312012,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.675620737370545,
+                                "normalized rmse": 0.2414247553698095,
+                                "mean absolute error": 8.839939469813048
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.699367147308498,
+                                "normalized rmse": 0.2212380955372199,
+                                "mean absolute error": 7.6990607698571925
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Same-City": {
+                    "amhst": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.12724249064922333,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 21.755208461540906,
+                                "normalized rmse": 0.34087211579098287,
+                                "mean absolute error": 15.586211111295775
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 21.17907260406099,
+                                "normalized rmse": 0.33184491437071567,
+                                "mean absolute error": 14.362313436633965
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.15007583796977997,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 22.07773524075524,
+                                "normalized rmse": 0.13107176618325767,
+                                "mean absolute error": 17.477725225085102
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 16.105836302718547,
+                                "normalized rmse": 0.09561761598439816,
+                                "mean absolute error": 11.09958662398457
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.1298317313194275,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 23.765684791627603,
+                                "normalized rmse": 0.15790092772295805,
+                                "mean absolute error": 17.717120050289022
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 20.088372620473535,
+                                "normalized rmse": 0.13346859983326437,
+                                "mean absolute error": 13.612624706378757
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.17774032056331635,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 5.8000224221554735,
+                                "normalized rmse": 0.11463423932778109,
+                                "mean absolute error": 4.44746901536679
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.666883660316682,
+                                "normalized rmse": 0.09223837762903615,
+                                "mean absolute error": 3.539034769391871
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.12127938866615295,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.169074093223768,
+                                "normalized rmse": 0.12873646883060907,
+                                "mean absolute error": 4.521250230468016
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 4.833026481790005,
+                                "normalized rmse": 0.10085577732222234,
+                                "mean absolute error": 3.212489531331498
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.1291906237602234,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.305355566340216,
+                                "normalized rmse": 0.15818947073604356,
+                                "mean absolute error": 5.527207060821431
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.763482649706917,
+                                "normalized rmse": 0.14645580642497696,
+                                "mean absolute error": 4.9960238756405655
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.12057789415121078,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.1831495555702825,
+                                "normalized rmse": 0.15569149190008597,
+                                "mean absolute error": 5.526116175087096
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.330543988021234,
+                                "normalized rmse": 0.13721165491672635,
+                                "mean absolute error": 4.657953216767363
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.22004497051239014,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.148705538292377,
+                                "normalized rmse": 0.2263968151368938,
+                                "mean absolute error": 8.562091672491576
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.286321519315168,
+                                "normalized rmse": 0.208884378858906,
+                                "mean absolute error": 7.438325627206578
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.1",
+                        "part": "Same-city Regression w/ VAE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.15355746448040009,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.836476088078575,
+                                "normalized rmse": 0.24475087092016412,
+                                "mean absolute error": 9.126905727237746
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.898159561503006,
+                                "normalized rmse": 0.20467098105529738,
+                                "mean absolute error": 7.108584618096587
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

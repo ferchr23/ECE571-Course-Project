@@ -1,0 +1,3360 @@
+{
+    "problem": "4.2",
+    "seed": 256,
+    "results": {
+        "0.1": {
+            "amhst": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "amhst",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.711809190865826,
+                        "macro f1": 0.7074234716917162,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.6987256799128497,
+                        "macro f1": 0.6951690841240573,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.7366036618901464,
+                        "macro f1": 0.7350093676797091,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.68950385240531,
+                        "macro f1": 0.6669200962752715,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7024948998107017,
+                        "macro f1": 0.7038411975823161,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.6341065141398167,
+                        "macro f1": 0.6284634312943366,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7056620434345656,
+                        "macro f1": 0.6799503555065849,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.7279196315939425,
+                        "macro f1": 0.7199360446290571,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.6963439232631284,
+                        "macro f1": 0.6612962772945752,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.6673028696416315,
+                        "macro f1": 0.6685970310893405,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6901677761338254,
+                        "macro f1": 0.6794624230014832,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.6548493283000364,
+                        "macro f1": 0.6564101732570552,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7194850635250817,
+                        "macro f1": 0.7187274584001453,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7259068016717948,
+                        "macro f1": 0.7273582780473863,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.5993384347770216,
+                        "macro f1": 0.5908718631597817,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7164955037643511,
+                        "macro f1": 0.704074911074649,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7030713305466122,
+                        "macro f1": 0.6858682392334471,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.6301043299074794,
+                        "macro f1": 0.47833795241406296,
+                        "confusion matrix": "results/Problem4_2/0.1/amhst\\4.2_amhst_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "davis3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "davis3",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8612909207668955,
+                        "macro f1": 0.8639727889098167,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8468502638073212,
+                        "macro f1": 0.8529205393989262,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9293422857062584,
+                        "macro f1": 0.9315726115975927,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8470976761422156,
+                        "macro f1": 0.8541195106073584,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8452341021911596,
+                        "macro f1": 0.8513931373573355,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.82848928172761,
+                        "macro f1": 0.8283350357608747,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7955775262793819,
+                        "macro f1": 0.8016472021253689,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.9208822153095682,
+                        "macro f1": 0.923817002659104,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8875993579168929,
+                        "macro f1": 0.8922540723836447,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8212149168256891,
+                        "macro f1": 0.8215086445979538,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.8303445286600332,
+                        "macro f1": 0.8346218537400162,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8156752531101201,
+                        "macro f1": 0.8158613291221443,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8851187716477781,
+                        "macro f1": 0.8876112444675713,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.84151838991887,
+                        "macro f1": 0.8413917557797097,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.8119461973112436,
+                        "macro f1": 0.811370361807949,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8504436581046861,
+                        "macro f1": 0.8568464721644617,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.8843908428005767,
+                        "macro f1": 0.8950761547997663,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.784650478066478,
+                        "macro f1": 0.7907717832228484,
+                        "confusion matrix": "results/Problem4_2/0.1/davis3\\4.2_davis3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "davis6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "davis6",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8588773750333553,
+                        "macro f1": 0.8570819826281909,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8760755679984819,
+                        "macro f1": 0.8754209167158082,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9338449106242429,
+                        "macro f1": 0.9339991118893226,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8851857384086177,
+                        "macro f1": 0.884037432320321,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8773760995495862,
+                        "macro f1": 0.8769965200555045,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.824385249354962,
+                        "macro f1": 0.8248256290611616,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8557774193963336,
+                        "macro f1": 0.8523524372714526,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.9229253672170549,
+                        "macro f1": 0.9227186287446743,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.918734195690516,
+                        "macro f1": 0.9189680738823682,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8492334581425109,
+                        "macro f1": 0.8482850904842166,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.835616043702834,
+                        "macro f1": 0.8300625471139403,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8440531918213717,
+                        "macro f1": 0.842652004975196,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.880626124714233,
+                        "macro f1": 0.8810062187330353,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8532622257725923,
+                        "macro f1": 0.8540078893371885,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.8096335460324413,
+                        "macro f1": 0.8110766512239936,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8700574783533949,
+                        "macro f1": 0.8684383333552557,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.9081983115120584,
+                        "macro f1": 0.9078582816487059,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.8957788226764135,
+                        "macro f1": 0.8947966907661399,
+                        "confusion matrix": "results/Problem4_2/0.1/davis6\\4.2_davis6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "huron3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "huron3",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7941531405985183,
+                        "macro f1": 0.7928768703280603,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8057755792148774,
+                        "macro f1": 0.8075191689527489,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8695475989154854,
+                        "macro f1": 0.871766149543415,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8580858156828078,
+                        "macro f1": 0.8573041261464279,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8088185153656,
+                        "macro f1": 0.81072633052132,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.769787836002204,
+                        "macro f1": 0.7635434886443987,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7736059310318049,
+                        "macro f1": 0.772319224952635,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8472759023332331,
+                        "macro f1": 0.8479894572508657,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8820581467667936,
+                        "macro f1": 0.8830945719898562,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.76579244430022,
+                        "macro f1": 0.7639972774775575,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7541866565365213,
+                        "macro f1": 0.749152662049966,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7566088917466,
+                        "macro f1": 0.7540582809370381,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8344345849590868,
+                        "macro f1": 0.8355126397958464,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7912248667525318,
+                        "macro f1": 0.7879602063179925,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7440034885496934,
+                        "macro f1": 0.7461135488953804,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7076746467384365,
+                        "macro f1": 0.7114181412434757,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.817068166448465,
+                        "macro f1": 0.8223087604675138,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.6478018053120332,
+                        "macro f1": 0.527421580535309,
+                        "confusion matrix": "results/Problem4_2/0.1/huron3\\4.2_huron3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "huron6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "huron6",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8098708104954052,
+                        "macro f1": 0.8040321939571428,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8384149359287267,
+                        "macro f1": 0.8346616913607151,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8945433366788226,
+                        "macro f1": 0.8927481494589568,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8832821217786214,
+                        "macro f1": 0.8818027232214077,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8408476527841747,
+                        "macro f1": 0.837461029095114,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7783955575736233,
+                        "macro f1": 0.774901163215553,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.815587709014026,
+                        "macro f1": 0.8083825239743488,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8767647483510004,
+                        "macro f1": 0.875701792216972,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8918149777654486,
+                        "macro f1": 0.8894748682952903,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.788640143716346,
+                        "macro f1": 0.7847537840181604,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7859271387507499,
+                        "macro f1": 0.7758766467615162,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7894452671778414,
+                        "macro f1": 0.7852500061005107,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8611379586757274,
+                        "macro f1": 0.8586292357837997,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8353811482211683,
+                        "macro f1": 0.8349825256773981,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7611440705670534,
+                        "macro f1": 0.7603350897788989,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7924752682727226,
+                        "macro f1": 0.7874778452553132,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.8158772634888575,
+                        "macro f1": 0.8191761355695512,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.8029420235070573,
+                        "macro f1": 0.7948523511423896,
+                        "confusion matrix": "results/Problem4_2/0.1/huron6\\4.2_huron6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "lajolla3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "lajolla3",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7562083588350489,
+                        "macro f1": 0.7501150379535507,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7443540956611644,
+                        "macro f1": 0.7362274596473445,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8082825212302427,
+                        "macro f1": 0.8061682988254236,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.7445788485177279,
+                        "macro f1": 0.7339910502570813,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7481066246994973,
+                        "macro f1": 0.7415426204085999,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7196613471937993,
+                        "macro f1": 0.7131653451289065,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.722080709242864,
+                        "macro f1": 0.7093243792325797,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.7978909445146375,
+                        "macro f1": 0.7960949331238565,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.7483931755789399,
+                        "macro f1": 0.7322007553807713,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.6847415741833425,
+                        "macro f1": 0.6754308319665848,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7420084749270942,
+                        "macro f1": 0.7329952292762947,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.6731243763120203,
+                        "macro f1": 0.6636894262612844,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7488850458572864,
+                        "macro f1": 0.7414965063209603,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7350586898070466,
+                        "macro f1": 0.7315406141047992,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.677797797624741,
+                        "macro f1": 0.6695408657320633,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7057947088057833,
+                        "macro f1": 0.6951138092992828,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7498923956339416,
+                        "macro f1": 0.7455349169886452,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7139255409141677,
+                        "macro f1": 0.7020809181390174,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla3\\4.2_lajolla3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "lajolla6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "lajolla6",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7645011797817829,
+                        "macro f1": 0.7569042372333318,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7469078405120047,
+                        "macro f1": 0.7368102354983735,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8275947178783124,
+                        "macro f1": 0.8234583992025494,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.7930038965278884,
+                        "macro f1": 0.7909136920771075,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7504513803365066,
+                        "macro f1": 0.7417891255135224,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7213125353367067,
+                        "macro f1": 0.7134641928322146,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7179654806494581,
+                        "macro f1": 0.6994147598798911,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8144073404453923,
+                        "macro f1": 0.8091433662904203,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.7958676422778374,
+                        "macro f1": 0.7866683452443451,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7064453283551045,
+                        "macro f1": 0.702759314065597,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7461273638131362,
+                        "macro f1": 0.7347894830434117,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.6987965732790431,
+                        "macro f1": 0.6942549237825544,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.761822638788057,
+                        "macro f1": 0.7587928263609524,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7243583602145286,
+                        "macro f1": 0.7212205826560746,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6663147581300027,
+                        "macro f1": 0.6585383213045463,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.6906630773090029,
+                        "macro f1": 0.6781023618001867,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7484599565370177,
+                        "macro f1": 0.7428834310898177,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7033821701046782,
+                        "macro f1": 0.6595295002103049,
+                        "confusion matrix": "results/Problem4_2/0.1/lajolla6\\4.2_lajolla6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "sntbarb3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "sntbarb3",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.683291593404533,
+                        "macro f1": 0.6799080235971645,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7005457528608573,
+                        "macro f1": 0.6986705923322291,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.7959785408837466,
+                        "macro f1": 0.7960262798988308,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.6776081056255627,
+                        "macro f1": 0.6740964170445872,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7042909173493581,
+                        "macro f1": 0.7033227054942266,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.6071030456401499,
+                        "macro f1": 0.5987805432889918,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.690892310667683,
+                        "macro f1": 0.6883663073537085,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.7731776162745377,
+                        "macro f1": 0.772775271985709,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.698871768407809,
+                        "macro f1": 0.6963308553554604,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.6042661262017412,
+                        "macro f1": 0.6027579585346333,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6442060027969175,
+                        "macro f1": 0.6361266327270231,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.5939443184609622,
+                        "macro f1": 0.5908007518733837,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7175904068423778,
+                        "macro f1": 0.7161365204843465,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.6647982610487303,
+                        "macro f1": 0.6619164556545626,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6192828516677221,
+                        "macro f1": 0.6081411642657075,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.5965173678132006,
+                        "macro f1": 0.5801400342498968,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.6951817848952125,
+                        "macro f1": 0.692164644647828,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.6096420394239815,
+                        "macro f1": 0.5508882689181108,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb3\\4.2_sntbarb3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "sntbarb6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "sntbarb6",
+                "p": 0.1,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.721105069018772,
+                        "macro f1": 0.7172210117564557,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7341614165979036,
+                        "macro f1": 0.7312758436979724,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8113247968763359,
+                        "macro f1": 0.8099726898175286,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.735639367149267,
+                        "macro f1": 0.7267536065704983,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.739539240641011,
+                        "macro f1": 0.7385928129064506,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.6222473149758931,
+                        "macro f1": 0.6183997725370511,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.6917416065691314,
+                        "macro f1": 0.6865264586629563,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.7802780300843768,
+                        "macro f1": 0.7778147798429121,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.7311647156145827,
+                        "macro f1": 0.7214392815264251,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.668501728192227,
+                        "macro f1": 0.6671456591706383,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6799744727142083,
+                        "macro f1": 0.6753604373165928,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.6584741624695786,
+                        "macro f1": 0.6561660187263817,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7425695932309212,
+                        "macro f1": 0.7405576694569854,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7311897691797463,
+                        "macro f1": 0.7309634232104507,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6370650567367703,
+                        "macro f1": 0.6323942753762359,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.6355114450381644,
+                        "macro f1": 0.6272510521745698,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.6957520071607993,
+                        "macro f1": 0.6941072932161164,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.6893923306199513,
+                        "macro f1": 0.6441042202866266,
+                        "confusion matrix": "results/Problem4_2/0.1/sntbarb6\\4.2_sntbarb6_Co-MLP_seed(256).png"
+                    }
+                ]
+            }
+        },
+        "0.3": {
+            "amhst": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "amhst",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7033503775733184,
+                        "macro f1": 0.6983798065844331,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7091347404377452,
+                        "macro f1": 0.7044394084139548,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.7393156626336431,
+                        "macro f1": 0.7400937587306675,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.717295534407384,
+                        "macro f1": 0.7121767868821184,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7116439818254565,
+                        "macro f1": 0.7100735151170624,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.6367133201203143,
+                        "macro f1": 0.6270681747240053,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7166497319823436,
+                        "macro f1": 0.7037918864078913,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.7399351916241059,
+                        "macro f1": 0.7394365774870485,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.7285184449108081,
+                        "macro f1": 0.7266690144695831,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.6970739430955657,
+                        "macro f1": 0.6979154251233486,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6942654006342521,
+                        "macro f1": 0.6878496855893294,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.6832858529926114,
+                        "macro f1": 0.6846350804809508,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7372326247624454,
+                        "macro f1": 0.7393720132888504,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7212125969210513,
+                        "macro f1": 0.7267688882776406,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6101351529888976,
+                        "macro f1": 0.5866426524707036,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7134088817280345,
+                        "macro f1": 0.6867960971891215,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7293366929710822,
+                        "macro f1": 0.7074325506195743,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7215546286315898,
+                        "macro f1": 0.6877151503042335,
+                        "confusion matrix": "results/Problem4_2/0.3/amhst\\4.2_amhst_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "davis3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "davis3",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8732443373202073,
+                        "macro f1": 0.8752150212315328,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.862316186671995,
+                        "macro f1": 0.8656690628520359,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9348560678301098,
+                        "macro f1": 0.9369873478740168,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8958158937307911,
+                        "macro f1": 0.9003444298207465,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8625206980359721,
+                        "macro f1": 0.8659774103575257,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.8396548811311414,
+                        "macro f1": 0.8390847153093789,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8505055536513977,
+                        "macro f1": 0.8537185734692838,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.9357379145929906,
+                        "macro f1": 0.9377649977125042,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8982707661236372,
+                        "macro f1": 0.9024691163824353,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8518883130480429,
+                        "macro f1": 0.8544154971476591,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.8509450386325059,
+                        "macro f1": 0.8551748923317835,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8506934462304003,
+                        "macro f1": 0.8536173260794175,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.91970935126329,
+                        "macro f1": 0.9231133542971751,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.901012776979527,
+                        "macro f1": 0.9054805441262262,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.8519702383060269,
+                        "macro f1": 0.8527160591153398,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8825877585775636,
+                        "macro f1": 0.8877503199688815,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.9253182665038011,
+                        "macro f1": 0.9290020304632195,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.890383869149475,
+                        "macro f1": 0.8963279258606729,
+                        "confusion matrix": "results/Problem4_2/0.3/davis3\\4.2_davis3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "davis6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "davis6",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8632153858242212,
+                        "macro f1": 0.8615716084817725,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8899683796220833,
+                        "macro f1": 0.8890928829609036,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9395510588243035,
+                        "macro f1": 0.939410849694502,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.9312721856562612,
+                        "macro f1": 0.9310898006866362,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8890813867900377,
+                        "macro f1": 0.8882355173143698,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.8353840166022057,
+                        "macro f1": 0.8355894961054888,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8838738005738929,
+                        "macro f1": 0.8823674687088342,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.9367471590154616,
+                        "macro f1": 0.9364585199309454,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.9274612498251678,
+                        "macro f1": 0.9277994746357501,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8704570320611486,
+                        "macro f1": 0.8698088380969847,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.8540713885695875,
+                        "macro f1": 0.8513932949280597,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8660710537052122,
+                        "macro f1": 0.8652893269728968,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.9253956596715844,
+                        "macro f1": 0.9251106648467976,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.9088616546919571,
+                        "macro f1": 0.9094544747050257,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.8347402024289554,
+                        "macro f1": 0.8333852884796075,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8931371430602227,
+                        "macro f1": 0.8914605635870908,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.9204118979492161,
+                        "macro f1": 0.919972945329509,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.9132594156013029,
+                        "macro f1": 0.9123706525033909,
+                        "confusion matrix": "results/Problem4_2/0.3/davis6\\4.2_davis6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "huron3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "huron3",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7979212543782609,
+                        "macro f1": 0.7981675095074298,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8136122681110541,
+                        "macro f1": 0.818340526726295,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8875919108417135,
+                        "macro f1": 0.8920671617710317,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8905601046526653,
+                        "macro f1": 0.8942148405219519,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8158878878292978,
+                        "macro f1": 0.8207950920340098,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7765236940868241,
+                        "macro f1": 0.7768759060816679,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8045894283248698,
+                        "macro f1": 0.8086311554240398,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8788033497957759,
+                        "macro f1": 0.8827308700066226,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.9045521097567589,
+                        "macro f1": 0.9080381424441707,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7999748850436035,
+                        "macro f1": 0.8037658713849881,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7723580352223397,
+                        "macro f1": 0.7732024694965455,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7976571265219009,
+                        "macro f1": 0.8015573924422664,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8638992586114603,
+                        "macro f1": 0.8685471730461947,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8564775594612851,
+                        "macro f1": 0.8608983918043801,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.77861677608314,
+                        "macro f1": 0.777878581878817,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.758980342334262,
+                        "macro f1": 0.7592327627792782,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.839601054751657,
+                        "macro f1": 0.8432311682826453,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7891323012100034,
+                        "macro f1": 0.7922147184096829,
+                        "confusion matrix": "results/Problem4_2/0.3/huron3\\4.2_huron3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "huron6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "huron6",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8065510863969738,
+                        "macro f1": 0.8008617432673182,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8522285344350946,
+                        "macro f1": 0.8492208495757447,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9074304632359621,
+                        "macro f1": 0.9054851238385253,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.908997020581829,
+                        "macro f1": 0.9080430357563212,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8521889049173691,
+                        "macro f1": 0.8494782081204337,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7787256461498201,
+                        "macro f1": 0.7763613453149705,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8452805814503587,
+                        "macro f1": 0.8415644998868993,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.9022098953676566,
+                        "macro f1": 0.9008645169332331,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.908458489713888,
+                        "macro f1": 0.9069363371868229,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8338857562720564,
+                        "macro f1": 0.8308736967302721,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.8017047079171223,
+                        "macro f1": 0.795650320515656,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8305153989209298,
+                        "macro f1": 0.8271626874160818,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8946288152384391,
+                        "macro f1": 0.8922795925162902,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8935031024566656,
+                        "macro f1": 0.8910738713424617,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7755042384479868,
+                        "macro f1": 0.7700589212772467,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8157088532207274,
+                        "macro f1": 0.8099673991076847,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.8543623424903135,
+                        "macro f1": 0.8552966859390225,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.848389652419212,
+                        "macro f1": 0.8457725954470264,
+                        "confusion matrix": "results/Problem4_2/0.3/huron6\\4.2_huron6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "lajolla3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "lajolla3",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7555882391765913,
+                        "macro f1": 0.7497908112119273,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7489055295743722,
+                        "macro f1": 0.7439316399387746,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8225419516549609,
+                        "macro f1": 0.8204295031755198,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8026621470418456,
+                        "macro f1": 0.8016218738882687,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7518254257106193,
+                        "macro f1": 0.7479871395207577,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.721776349515418,
+                        "macro f1": 0.7149502588034776,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7409457507376961,
+                        "macro f1": 0.7319729126595669,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8162040075018294,
+                        "macro f1": 0.8141258250963149,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.7969198050756287,
+                        "macro f1": 0.7948376386723607,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.738974204608173,
+                        "macro f1": 0.733695349971303,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7437460230569951,
+                        "macro f1": 0.7362247900283528,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7356591724743519,
+                        "macro f1": 0.7308863813225428,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7987173230852598,
+                        "macro f1": 0.7956235373050768,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7896388839339125,
+                        "macro f1": 0.7853887120959134,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7207895180432394,
+                        "macro f1": 0.7134732837085584,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7246969616771696,
+                        "macro f1": 0.7077623863322694,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7651719967824734,
+                        "macro f1": 0.758415642812614,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7148293553317546,
+                        "macro f1": 0.6870759974563728,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla3\\4.2_lajolla3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "lajolla6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "lajolla6",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7605732097834527,
+                        "macro f1": 0.7523177905575746,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7617397354444142,
+                        "macro f1": 0.7535808342009185,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8358953982144123,
+                        "macro f1": 0.8311519461807598,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8193916138872464,
+                        "macro f1": 0.818783222932188,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7635420308987378,
+                        "macro f1": 0.756486984518293,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7246808982479678,
+                        "macro f1": 0.7167447557729997,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7623365201323798,
+                        "macro f1": 0.7503388020606874,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8343273734861626,
+                        "macro f1": 0.8295564320842194,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8239290119330803,
+                        "macro f1": 0.8173725083091448,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7425645841046103,
+                        "macro f1": 0.7370770623866995,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7475381493450178,
+                        "macro f1": 0.737315187666459,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7396443735022172,
+                        "macro f1": 0.7330650098804812,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8050495215147603,
+                        "macro f1": 0.7990655570054092,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8069148808588799,
+                        "macro f1": 0.8019107511222657,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7145083175776007,
+                        "macro f1": 0.7069318200385458,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7235705704474401,
+                        "macro f1": 0.7054406795762969,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7719982424361986,
+                        "macro f1": 0.7591800950495174,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7715120739830564,
+                        "macro f1": 0.755984632770273,
+                        "confusion matrix": "results/Problem4_2/0.3/lajolla6\\4.2_lajolla6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "sntbarb3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "sntbarb3",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.676072534463224,
+                        "macro f1": 0.6719931066220819,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7327451874520451,
+                        "macro f1": 0.7317659691042074,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8225007816032094,
+                        "macro f1": 0.8224539105468245,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.7746072917891214,
+                        "macro f1": 0.7745312323354819,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7318490298639841,
+                        "macro f1": 0.7313782355421136,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.611047503146427,
+                        "macro f1": 0.6034473300891766,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7314293710896139,
+                        "macro f1": 0.7299384381210393,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8258725304182694,
+                        "macro f1": 0.8257646100378352,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8047134781679895,
+                        "macro f1": 0.8045604193429087,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.6927412499415379,
+                        "macro f1": 0.6915972639569369,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6594720249253474,
+                        "macro f1": 0.6537288729729239,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.6783431760562282,
+                        "macro f1": 0.6756726959144413,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7646126092190414,
+                        "macro f1": 0.7640131587407429,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7597457914564659,
+                        "macro f1": 0.7587912228854329,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6305836437625325,
+                        "macro f1": 0.6198828928186795,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.6360215006191731,
+                        "macro f1": 0.6203714045218715,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7454278635013211,
+                        "macro f1": 0.742430980992607,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.691006243555987,
+                        "macro f1": 0.6752056947847703,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb3\\4.2_sntbarb3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "sntbarb6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "sntbarb6",
+                "p": 0.3,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7165262096449956,
+                        "macro f1": 0.7123306879634699,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7590967724700834,
+                        "macro f1": 0.7549438659224249,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8221503302629278,
+                        "macro f1": 0.8220067915291022,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8130956706543079,
+                        "macro f1": 0.8122675084631151,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7599392793861282,
+                        "macro f1": 0.75703601254253,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.6324171185579485,
+                        "macro f1": 0.6289390074086181,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7405479629357156,
+                        "macro f1": 0.7355225555978674,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8314185191315594,
+                        "macro f1": 0.8308626585313897,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.7888842962446571,
+                        "macro f1": 0.787197019653458,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7221909331642528,
+                        "macro f1": 0.7203601847175717,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6886533694853076,
+                        "macro f1": 0.6844217113794899,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.714336612224122,
+                        "macro f1": 0.7109676187035182,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.781153856064535,
+                        "macro f1": 0.7802112619408597,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7900048532084091,
+                        "macro f1": 0.7894474442526326,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6566615280498108,
+                        "macro f1": 0.6508358988094044,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.6887119321684776,
+                        "macro f1": 0.6715209129780754,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7481933703170082,
+                        "macro f1": 0.7460213205581931,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7726331745353231,
+                        "macro f1": 0.759552897553577,
+                        "confusion matrix": "results/Problem4_2/0.3/sntbarb6\\4.2_sntbarb6_Co-MLP_seed(256).png"
+                    }
+                ]
+            }
+        },
+        "0.5": {
+            "amhst": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "amhst",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7019312992102131,
+                        "macro f1": 0.6962199383772109,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7135114919427563,
+                        "macro f1": 0.7084434606766137,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.7485676460106593,
+                        "macro f1": 0.7503848278799987,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.7295697906020314,
+                        "macro f1": 0.731516187655744,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7158085253600789,
+                        "macro f1": 0.7124620936972859,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.6629968333137934,
+                        "macro f1": 0.6561071812048894,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7153424830383336,
+                        "macro f1": 0.7100657191108256,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.7501928084239817,
+                        "macro f1": 0.7517188270868941,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.7302786913636784,
+                        "macro f1": 0.731415124268417,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7022763076412565,
+                        "macro f1": 0.7012831699331056,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7048562789389079,
+                        "macro f1": 0.7007952991458656,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.69577489188408,
+                        "macro f1": 0.6939712227353579,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.7424804363866929,
+                        "macro f1": 0.7431868027588736,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.7318359230928008,
+                        "macro f1": 0.7379996607572087,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6132974039309794,
+                        "macro f1": 0.569569951986639,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7225137577244669,
+                        "macro f1": 0.7057456090477207,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7378595853815457,
+                        "macro f1": 0.725863525906119,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7280097954267459,
+                        "macro f1": 0.7107219013577524,
+                        "confusion matrix": "results/Problem4_2/0.5/amhst\\4.2_amhst_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "davis3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "davis3",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8688947920453951,
+                        "macro f1": 0.8714339336144229,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8653845931567717,
+                        "macro f1": 0.8681458204135377,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.935911795988364,
+                        "macro f1": 0.937899913830309,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.902025135204557,
+                        "macro f1": 0.9060506107269023,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8649460439637742,
+                        "macro f1": 0.8679512860610524,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.8552136296897365,
+                        "macro f1": 0.8556191866551875,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8635764261942261,
+                        "macro f1": 0.866571522678215,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.9363723479527258,
+                        "macro f1": 0.9382758117341955,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.9296033086305568,
+                        "macro f1": 0.9314840852963832,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8634161543200055,
+                        "macro f1": 0.8669953542140411,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.8590569445759729,
+                        "macro f1": 0.8640269231525991,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.861017793487481,
+                        "macro f1": 0.8648489182723459,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.9309366784980835,
+                        "macro f1": 0.934027539637651,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.9233813271921706,
+                        "macro f1": 0.9258690421388504,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.8600036299178081,
+                        "macro f1": 0.8611744250102423,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8868285612145632,
+                        "macro f1": 0.8910657888663037,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.9331132735721527,
+                        "macro f1": 0.9363911514676867,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.9092983303713397,
+                        "macro f1": 0.9133829413903604,
+                        "confusion matrix": "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "davis6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "davis6",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8648360532690317,
+                        "macro f1": 0.8633240553960757,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8922972928240136,
+                        "macro f1": 0.8918478023901644,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9421719254949806,
+                        "macro f1": 0.9421945071658128,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.9345502375365998,
+                        "macro f1": 0.9345849818066349,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8933169562052751,
+                        "macro f1": 0.8929588390580151,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.8435956041928693,
+                        "macro f1": 0.843440408659812,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.88599269129355,
+                        "macro f1": 0.8853970174800817,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.9412511249507993,
+                        "macro f1": 0.9412199860658893,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.9360266348785865,
+                        "macro f1": 0.9357142880823668,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8867395259483858,
+                        "macro f1": 0.8864455082594717,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.8601915801772293,
+                        "macro f1": 0.8581055463014063,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8820554361534652,
+                        "macro f1": 0.8815679344791234,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.9341840155510025,
+                        "macro f1": 0.9339797010894083,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.9249283539626537,
+                        "macro f1": 0.9247448906483581,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.8542069588312042,
+                        "macro f1": 0.8518674381655963,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8980039265802345,
+                        "macro f1": 0.8967494245602697,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.9287054540870731,
+                        "macro f1": 0.9285397135319485,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.918682291745466,
+                        "macro f1": 0.9189865542567485,
+                        "confusion matrix": "results/Problem4_2/0.5/davis6\\4.2_davis6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "huron3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "huron3",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7967565937041797,
+                        "macro f1": 0.7970535836037742,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8249045875537888,
+                        "macro f1": 0.8309767134246507,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8849788555211923,
+                        "macro f1": 0.8891582937549916,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8994837088000187,
+                        "macro f1": 0.902906573477461,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8247109460754342,
+                        "macro f1": 0.8307128714679832,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7793960474643984,
+                        "macro f1": 0.7793897490199596,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8252737085523121,
+                        "macro f1": 0.8317559124032257,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.883120702614337,
+                        "macro f1": 0.8872994396509309,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.9053884779733895,
+                        "macro f1": 0.9086915294061712,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.81809171090715,
+                        "macro f1": 0.82447811701974,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.779256757965176,
+                        "macro f1": 0.7802247635200715,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8170607830720985,
+                        "macro f1": 0.8235002120126828,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8746255447033313,
+                        "macro f1": 0.8793162870040736,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8852707571145574,
+                        "macro f1": 0.8896864321075121,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7804275587009504,
+                        "macro f1": 0.7778076294362025,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7729743080499557,
+                        "macro f1": 0.776050949013273,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.8512758847355485,
+                        "macro f1": 0.8553827006583848,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.8347739811729641,
+                        "macro f1": 0.8395389707269144,
+                        "confusion matrix": "results/Problem4_2/0.5/huron3\\4.2_huron3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "huron6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "huron6",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8058589594573474,
+                        "macro f1": 0.8004842265725444,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8601446667393792,
+                        "macro f1": 0.8568564905617467,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.912025285893559,
+                        "macro f1": 0.9101980834781682,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.9098566600974548,
+                        "macro f1": 0.9079800732639334,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.8609182121792238,
+                        "macro f1": 0.8579129576792331,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7885507969318799,
+                        "macro f1": 0.7855494215471964,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.8565450490592447,
+                        "macro f1": 0.8533984264079301,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.906872535067533,
+                        "macro f1": 0.9051174659900347,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.9035124302769021,
+                        "macro f1": 0.9007969287590952,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.849468870946791,
+                        "macro f1": 0.8471797977050247,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.8050784557653459,
+                        "macro f1": 0.7993453543916996,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.8450857973357598,
+                        "macro f1": 0.8427943989780698,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.9044770002417367,
+                        "macro f1": 0.9021916077027535,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.9094668724676728,
+                        "macro f1": 0.9078196064472591,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7846262855785185,
+                        "macro f1": 0.777589038673887,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.8229543342814355,
+                        "macro f1": 0.8178204335841968,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.869015951364752,
+                        "macro f1": 0.8677283614755233,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.8796610851216439,
+                        "macro f1": 0.8778984422958483,
+                        "confusion matrix": "results/Problem4_2/0.5/huron6\\4.2_huron6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "lajolla3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "lajolla3",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7546672085526401,
+                        "macro f1": 0.7483786343489837,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7628807840096288,
+                        "macro f1": 0.759099691079261,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8260750626091969,
+                        "macro f1": 0.8234981550279139,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.7999399151837093,
+                        "macro f1": 0.7966692302949462,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.760778252105265,
+                        "macro f1": 0.7579557541675492,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7325880376504981,
+                        "macro f1": 0.7259918948405665,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7648998678472999,
+                        "macro f1": 0.7606733470034732,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.829464948175657,
+                        "macro f1": 0.8267943117999548,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8058975686465025,
+                        "macro f1": 0.8017654813238551,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7582407944032994,
+                        "macro f1": 0.7542899999330174,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7475503852913619,
+                        "macro f1": 0.7405618029323784,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7571704802770372,
+                        "macro f1": 0.7529157994845171,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8166303004197047,
+                        "macro f1": 0.812987146644157,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8090037361738585,
+                        "macro f1": 0.8069817972226593,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7332070834369842,
+                        "macro f1": 0.7271798055827308,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7383992750387098,
+                        "macro f1": 0.7266188774699383,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7892891342422615,
+                        "macro f1": 0.7843899775103628,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7709010561928927,
+                        "macro f1": 0.7637940346866713,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla3\\4.2_lajolla3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "lajolla6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "lajolla6",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7599344026889797,
+                        "macro f1": 0.7511892567854068,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7685113786705267,
+                        "macro f1": 0.7596066946786738,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8312749798510239,
+                        "macro f1": 0.8250163860031661,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8140313807658549,
+                        "macro f1": 0.810069982387704,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.771031086933923,
+                        "macro f1": 0.7636724319999995,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.7318370440184488,
+                        "macro f1": 0.7235419171191143,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7698290605075336,
+                        "macro f1": 0.7597385185084659,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8285314648124268,
+                        "macro f1": 0.8221609427359698,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.8263486646578665,
+                        "macro f1": 0.8180719164137051,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7615774377231838,
+                        "macro f1": 0.7547489232967634,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.7498736243261791,
+                        "macro f1": 0.7406667877714916,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7560868955388519,
+                        "macro f1": 0.7476832604153024,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8154768369378876,
+                        "macro f1": 0.8091511029936941,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8196396913041643,
+                        "macro f1": 0.8125374904841242,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.7342200688317716,
+                        "macro f1": 0.7261689522537504,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7427920359175594,
+                        "macro f1": 0.7247374676885441,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.790099358168043,
+                        "macro f1": 0.7798814300202975,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7850202764286767,
+                        "macro f1": 0.7750810265994561,
+                        "confusion matrix": "results/Problem4_2/0.5/lajolla6\\4.2_lajolla6_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "sntbarb3": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "sntbarb3",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.6780844464332138,
+                        "macro f1": 0.6743536736051706,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7352256926668765,
+                        "macro f1": 0.7346859387074094,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8366332684033848,
+                        "macro f1": 0.8369398866960021,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8311648953136251,
+                        "macro f1": 0.8311322480481996,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7302642977558507,
+                        "macro f1": 0.7299656339822573,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.6280363019929407,
+                        "macro f1": 0.6210358950501863,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7240409349406972,
+                        "macro f1": 0.7234268707899568,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8335683883847443,
+                        "macro f1": 0.8337916520016032,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.797580537785143,
+                        "macro f1": 0.7971567517384482,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7283849633868406,
+                        "macro f1": 0.7281608642590207,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6647399041514296,
+                        "macro f1": 0.6601659860427453,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7189807704543032,
+                        "macro f1": 0.7184591050319146,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8224415872738987,
+                        "macro f1": 0.8226195267601618,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8196895118118995,
+                        "macro f1": 0.8196369002166749,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6371368231179269,
+                        "macro f1": 0.6264865264812579,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.6737053248456703,
+                        "macro f1": 0.6677083876724444,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7713040965277856,
+                        "macro f1": 0.7702990137335779,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.7844908908464784,
+                        "macro f1": 0.7820536605331734,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb3\\4.2_sntbarb3_Co-MLP_seed(256).png"
+                    }
+                ]
+            },
+            "sntbarb6": {
+                "problem": "4.2",
+                "part": "Output-Power Classifier",
+                "city": "sntbarb6",
+                "p": 0.5,
+                "supervised results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7128101901338747,
+                        "macro f1": 0.7086017197090331,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7565919579162642,
+                        "macro f1": 0.7533055114360417,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8361304018818781,
+                        "macro f1": 0.8349747608785778,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8296036092072744,
+                        "macro f1": 0.8281758762012933,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_MLPClassifier_seed(256).png"
+                    },
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7597525022746202,
+                        "macro f1": 0.7574481553407527,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_Label-Spreading_seed(256).png"
+                    }
+                ],
+                "self training results": [
+                    {
+                        "model": "SelfTrained Naive Bayes",
+                        "balanced accuracy": 0.651291664084113,
+                        "macro f1": 0.6476842969632267,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_ST-NaiveBayes_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained KNN",
+                        "balanced accuracy": 0.7455139557856924,
+                        "macro f1": 0.7418486474714445,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_ST-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Random Forest",
+                        "balanced accuracy": 0.8302164463405229,
+                        "macro f1": 0.8293404624157809,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_ST-RandomForest_seed(256).png"
+                    },
+                    {
+                        "model": "SelfTrained Multi Layer Perceptron",
+                        "balanced accuracy": 0.831118148595681,
+                        "macro f1": 0.8304005036373776,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_ST-MLPClassifier_seed(256).png"
+                    }
+                ],
+                "label spreading": [
+                    {
+                        "model": "Label Spreading",
+                        "balanced accuracy": 0.7392002663567778,
+                        "macro f1": 0.7368328293865812,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_Semi-Label-Spreading_seed(256).png"
+                    }
+                ],
+                "label spreading stacked": [
+                    {
+                        "model": "Label Stacking w/ NB",
+                        "balanced accuracy": 0.6974574695559633,
+                        "macro f1": 0.6929088079735942,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_LS-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ KNN",
+                        "balanced accuracy": 0.7358517086450203,
+                        "macro f1": 0.7327943078563655,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_LS-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ RF",
+                        "balanced accuracy": 0.8083692128894975,
+                        "macro f1": 0.8075532774864674,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_LS-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Label Stacking w/ MLP",
+                        "balanced accuracy": 0.8161209519196276,
+                        "macro f1": 0.8160237686447928,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_LS-MLP_seed(256).png"
+                    }
+                ],
+                "co training results": [
+                    {
+                        "model": "Co-Training w/ NB",
+                        "balanced accuracy": 0.6668778507122344,
+                        "macro f1": 0.6598171213054101,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_Co-NB_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ KNN",
+                        "balanced accuracy": 0.7106097291611643,
+                        "macro f1": 0.6977835579293471,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_Co-KNN_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ RF",
+                        "balanced accuracy": 0.7820921745264872,
+                        "macro f1": 0.7791876803284511,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_Co-RF_seed(256).png"
+                    },
+                    {
+                        "model": "Co-Training w/ MLP",
+                        "balanced accuracy": 0.8040606685400175,
+                        "macro f1": 0.7980240153156823,
+                        "confusion matrix": "results/Problem4_2/0.5/sntbarb6\\4.2_sntbarb6_Co-MLP_seed(256).png"
+                    }
+                ]
+            }
+        }
+    }
+}

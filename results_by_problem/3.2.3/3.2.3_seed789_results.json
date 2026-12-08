@@ -1,0 +1,3932 @@
+{
+    "problem": "3.2.3",
+    "seed": 789,
+    "results": {
+        "AE": {
+            "d2": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.1359182596206665,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.1135101090289,
+                                "normalized rmse": 0.3151491174616117,
+                                "mean absolute error": 13.9028085508216
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 21.484602345198315,
+                                "normalized rmse": 0.33663211599568116,
+                                "mean absolute error": 15.349511480406573
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 21.00428764979762,
+                                "normalized rmse": 0.3291062912371562,
+                                "mean absolute error": 14.769563418780358
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.788440421448808,
+                                "normalized rmse": 0.32572428266918735,
+                                "mean absolute error": 15.370431403199255
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.16436326503753662,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.768000587061483,
+                                "normalized rmse": 0.12329609388630221,
+                                "mean absolute error": 14.509717877188157
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.30716477696722,
+                                "normalized rmse": 0.11462335967489877,
+                                "mean absolute error": 12.23136122486728
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.24568787059788,
+                                "normalized rmse": 0.11425838171817261,
+                                "mean absolute error": 12.237913437862364
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 19.78467707111945,
+                                "normalized rmse": 0.11745826910225773,
+                                "mean absolute error": 12.456963875171668
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.14360928535461426,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 23.990551149664558,
+                                "normalized rmse": 0.15939495606083395,
+                                "mean absolute error": 15.833291335076147
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 23.072211790974176,
+                                "normalized rmse": 0.15329344297702827,
+                                "mean absolute error": 14.702918608912231
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 22.49084690190394,
+                                "normalized rmse": 0.149430812628498,
+                                "mean absolute error": 14.151908268700776
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 22.608938471709397,
+                                "normalized rmse": 0.15021542155485687,
+                                "mean absolute error": 14.465717962251393
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.1812116801738739,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.09085495340489,
+                                "normalized rmse": 0.12038238365636113,
+                                "mean absolute error": 4.283833425759083
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.88950167927416,
+                                "normalized rmse": 0.11640274741772112,
+                                "mean absolute error": 4.038357348674312
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.6172457548404,
+                                "normalized rmse": 0.11102175946141123,
+                                "mean absolute error": 3.5316472247370125
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.373143871318396,
+                                "normalized rmse": 0.10619722057184873,
+                                "mean absolute error": 3.661599168225948
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.16056635975837708,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.4584798882896655,
+                                "normalized rmse": 0.13477579978252976,
+                                "mean absolute error": 4.061964061485826
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.489828647556675,
+                                "normalized rmse": 0.1354299868630008,
+                                "mean absolute error": 3.989696886973799
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.403705698169495,
+                                "normalized rmse": 0.13363276993517026,
+                                "mean absolute error": 3.9516860656618062
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.329708087947562,
+                                "normalized rmse": 0.13208858503838983,
+                                "mean absolute error": 3.926702381749478
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.17046388983726501,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.393949150003188,
+                                "normalized rmse": 0.20341567643979414,
+                                "mean absolute error": 6.459776729939019
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.164033005427546,
+                                "normalized rmse": 0.19843709423475125,
+                                "mean absolute error": 6.292132935173831
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.982499698412132,
+                                "normalized rmse": 0.194506189366815,
+                                "mean absolute error": 6.259939349173677
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.633539733371308,
+                                "normalized rmse": 0.20860374801716844,
+                                "mean absolute error": 6.490219791100852
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.17926634848117828,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.568816427924627,
+                                "normalized rmse": 0.18572518964846121,
+                                "mean absolute error": 5.929427448159854
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.716141205329848,
+                                "normalized rmse": 0.1889183870350143,
+                                "mean absolute error": 5.949174408877612
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.669911483052312,
+                                "normalized rmse": 0.1879163788802579,
+                                "mean absolute error": 6.282400945198933
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.589325486265933,
+                                "normalized rmse": 0.18616971413816055,
+                                "mean absolute error": 6.049534179402635
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.26819923520088196,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.680189115644213,
+                                "normalized rmse": 0.19657564532288752,
+                                "mean absolute error": 5.930942639480768
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.422356572072099,
+                                "normalized rmse": 0.1913398386632821,
+                                "mean absolute error": 5.676518802792627
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.821367069782882,
+                                "normalized rmse": 0.1994425466931638,
+                                "mean absolute error": 6.39473487551814
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.857444089803408,
+                                "normalized rmse": 0.20017516290625004,
+                                "mean absolute error": 6.127530436767274
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.2458251565694809,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 10.249981449809207,
+                                "normalized rmse": 0.2119458416583147,
+                                "mean absolute error": 6.718771133802123
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 10.245392474962165,
+                                "normalized rmse": 0.21185095230255657,
+                                "mean absolute error": 6.261183118268162
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.92270743752708,
+                                "normalized rmse": 0.205178574192936,
+                                "mean absolute error": 6.0604739000901695
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.876524875452821,
+                                "normalized rmse": 0.2042236259292054,
+                                "mean absolute error": 6.045043585497789
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.0713062733411789,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.194350882211857,
+                                "normalized rmse": 0.3007472444137017,
+                                "mean absolute error": 13.179421481657403
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.300973074271422,
+                                "normalized rmse": 0.30241785732747206,
+                                "mean absolute error": 13.632253110198151
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 18.825765695312867,
+                                "normalized rmse": 0.2949720567049936,
+                                "mean absolute error": 12.683984602559114
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.143832616002676,
+                                "normalized rmse": 0.3156242265430305,
+                                "mean absolute error": 14.680669353439223
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.07984170317649841,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 16.639588939493812,
+                                "normalized rmse": 0.0987864147784864,
+                                "mean absolute error": 9.767044733294586
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 16.571499764567744,
+                                "normalized rmse": 0.09838218090584507,
+                                "mean absolute error": 9.626195231831362
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 16.47427082852718,
+                                "normalized rmse": 0.09780494921826553,
+                                "mean absolute error": 9.505407356350773
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 15.697054253302861,
+                                "normalized rmse": 0.0931907463523166,
+                                "mean absolute error": 9.23219349719805
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.0677415281534195,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 21.10667479138851,
+                                "normalized rmse": 0.14023427306757494,
+                                "mean absolute error": 12.350220017149576
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.638150790849174,
+                                "normalized rmse": 0.13712136573945555,
+                                "mean absolute error": 12.261706634869496
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 20.993719883386728,
+                                "normalized rmse": 0.1394837924935573,
+                                "mean absolute error": 12.263645813749607
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.680409081320935,
+                                "normalized rmse": 0.13740213287610578,
+                                "mean absolute error": 12.41606963748939
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.0821286141872406,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.707540748141091,
+                                "normalized rmse": 0.09304194251151499,
+                                "mean absolute error": 2.9744038117712726
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 4.639087940331404,
+                                "normalized rmse": 0.09168901057746945,
+                                "mean absolute error": 2.740485576785263
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.493972685197845,
+                                "normalized rmse": 0.08882088771926329,
+                                "mean absolute error": 2.812148595996306
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.837565271928518,
+                                "normalized rmse": 0.0956118054005604,
+                                "mean absolute error": 3.154250547870237
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.06587442755699158,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.9081067634101885,
+                                "normalized rmse": 0.1232905928348489,
+                                "mean absolute error": 3.3561835414713572
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.7594616652251,
+                                "normalized rmse": 0.12018866136828621,
+                                "mean absolute error": 3.2864331553903954
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.699360136641819,
+                                "normalized rmse": 0.11893446042269662,
+                                "mean absolute error": 3.2576770289919645
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.6692800632883396,
+                                "normalized rmse": 0.11830674832730355,
+                                "mean absolute error": 3.2456612007803285
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.08667536079883575,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.6942922052622595,
+                                "normalized rmse": 0.16661146751665423,
+                                "mean absolute error": 5.49036314898464
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.133461182957331,
+                                "normalized rmse": 0.15446728619856187,
+                                "mean absolute error": 4.998551096327799
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.206278934643121,
+                                "normalized rmse": 0.15604407482914384,
+                                "mean absolute error": 5.054143240459183
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.168866245829709,
+                                "normalized rmse": 0.15523394404379579,
+                                "mean absolute error": 5.272598216998352
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.08235593885183334,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.046180522249473,
+                                "normalized rmse": 0.15272275054549553,
+                                "mean absolute error": 4.952273791131597
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.110110878677534,
+                                "normalized rmse": 0.154108411875945,
+                                "mean absolute error": 4.920912639533605
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.957938405132396,
+                                "normalized rmse": 0.15081014288556924,
+                                "mean absolute error": 4.760144374722476
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.005635917908292,
+                                "normalized rmse": 0.15184396473022846,
+                                "mean absolute error": 4.990338533644481
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.1219061017036438,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 10.576308797367666,
+                                "normalized rmse": 0.21477315186092022,
+                                "mean absolute error": 6.222138678932
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.998075945728896,
+                                "normalized rmse": 0.20303097465757533,
+                                "mean absolute error": 5.967509342469425
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.034198551264067,
+                                "normalized rmse": 0.1834575119322598,
+                                "mean absolute error": 5.222372547728126
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.254031847406711,
+                                "normalized rmse": 0.18792166769785942,
+                                "mean absolute error": 6.020528088918404
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.11754431575536728,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.403751102870812,
+                                "normalized rmse": 0.19444776090598279,
+                                "mean absolute error": 5.73793358750652
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.281790699554364,
+                                "normalized rmse": 0.1919259026512663,
+                                "mean absolute error": 5.539216022295713
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.104748069930896,
+                                "normalized rmse": 0.18826507171916293,
+                                "mean absolute error": 5.427944244907038
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.716348121116138,
+                                "normalized rmse": 0.2009115421778131,
+                                "mean absolute error": 6.309076218309174
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.022761361673474312,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 17.039105158986004,
+                                "normalized rmse": 0.26697771418721783,
+                                "mean absolute error": 12.136914145515156
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 16.548714388190774,
+                                "normalized rmse": 0.25929401214865316,
+                                "mean absolute error": 11.505024735275516
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 16.87142772474177,
+                                "normalized rmse": 0.264350455437559,
+                                "mean absolute error": 11.406330246136228
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 17.036328064013432,
+                                "normalized rmse": 0.2669342011939626,
+                                "mean absolute error": 11.361159417530946
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.030002864077687263,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 15.357526521565442,
+                                "normalized rmse": 0.09117502784760023,
+                                "mean absolute error": 8.160317555865895
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 15.464321819299036,
+                                "normalized rmse": 0.09180905340055502,
+                                "mean absolute error": 8.6005033031184
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 16.382148683176872,
+                                "normalized rmse": 0.0972580356800795,
+                                "mean absolute error": 9.917418674083603
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 16.51028641389794,
+                                "normalized rmse": 0.09801876763456555,
+                                "mean absolute error": 10.072128544997788
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.02029302343726158,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.46332018489648,
+                                "normalized rmse": 0.1359597785553984,
+                                "mean absolute error": 12.420404158186116
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.760633612580502,
+                                "normalized rmse": 0.13129107817331442,
+                                "mean absolute error": 11.304601304765352
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.595444185565018,
+                                "normalized rmse": 0.130193547679055,
+                                "mean absolute error": 11.911571662009452
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 19.451548594175662,
+                                "normalized rmse": 0.1292374949679786,
+                                "mean absolute error": 11.654186571045175
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.03221873939037323,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.293627696822732,
+                                "normalized rmse": 0.084861179691621,
+                                "mean absolute error": 2.5268213278899183
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 4.359391830618243,
+                                "normalized rmse": 0.08616097146895989,
+                                "mean absolute error": 2.630373417065116
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.121859405259857,
+                                "normalized rmse": 0.08146627429113033,
+                                "mean absolute error": 2.2885824128505523
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.341501482649983,
+                                "normalized rmse": 0.08580737862372936,
+                                "mean absolute error": 2.657142056131442
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.020463790744543076,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.342009460440897,
+                                "normalized rmse": 0.11147725315088433,
+                                "mean absolute error": 3.0585515147002216
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.3721108997875815,
+                                "normalized rmse": 0.11210541111262247,
+                                "mean absolute error": 3.0339730916258048
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.217487598921342,
+                                "normalized rmse": 0.10887872628899273,
+                                "mean absolute error": 2.9438286231994946
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.072356538415841,
+                                "normalized rmse": 0.10585012589211272,
+                                "mean absolute error": 2.937515116515012
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.030083127319812775,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.851825066366128,
+                                "normalized rmse": 0.1267148603079042,
+                                "mean absolute error": 3.907548482643242
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.714744934027633,
+                                "normalized rmse": 0.12374654023283947,
+                                "mean absolute error": 3.8792163324518665
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.754324870420492,
+                                "normalized rmse": 0.12460360038999337,
+                                "mean absolute error": 3.8451170536151342
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.9601478186965515,
+                                "normalized rmse": 0.1290604708266822,
+                                "mean absolute error": 4.392768489053957
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.0326303206384182,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.818377752825638,
+                                "normalized rmse": 0.1261106852596743,
+                                "mean absolute error": 4.024860932762214
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.704663174915203,
+                                "normalized rmse": 0.12364597362465968,
+                                "mean absolute error": 3.887151532695026
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.72302552020826,
+                                "normalized rmse": 0.12404396908770049,
+                                "mean absolute error": 3.889645423615748
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.6624113997965395,
+                                "normalized rmse": 0.12273018566107058,
+                                "mean absolute error": 3.9055347870995543
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.06167075037956238,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.335868038489213,
+                                "normalized rmse": 0.12866250167921317,
+                                "mean absolute error": 3.467668460053402
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.2801444503449595,
+                                "normalized rmse": 0.12753092251600645,
+                                "mean absolute error": 3.3517196580945674
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.132038130556857,
+                                "normalized rmse": 0.12452332679231418,
+                                "mean absolute error": 3.215138222259471
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.540202638063989,
+                                "normalized rmse": 0.1328119253416384,
+                                "mean absolute error": 3.5889778243897092
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ AE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.025023488327860832,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.37690052453972,
+                                "normalized rmse": 0.13185951169405066,
+                                "mean absolute error": 3.6378271806618603
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.395874712302992,
+                                "normalized rmse": 0.13225185388656696,
+                                "mean absolute error": 3.839399873892863
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.197458784612892,
+                                "normalized rmse": 0.12814907272558482,
+                                "mean absolute error": 3.3655950119429208
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.66868073651146,
+                                "normalized rmse": 0.1378928496965056,
+                                "mean absolute error": 3.736709068096555
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "KPCA": {
+            "d2": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.23400108516216278,
+                        "Explained Variance Ratio": [
+                            0.19809404015541077,
+                            0.14013199508190155
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.353576984505345,
+                                "normalized rmse": 0.31891061227420564,
+                                "mean absolute error": 14.496598936545311
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.630945531450884,
+                                "normalized rmse": 0.32325656940986525,
+                                "mean absolute error": 14.562992625321558
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 20.226432042769346,
+                                "normalized rmse": 0.31691843806092296,
+                                "mean absolute error": 14.31090518238474
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.2552787349875,
+                                "normalized rmse": 0.3173704232959694,
+                                "mean absolute error": 14.47865617384529
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.21253100037574768,
+                        "Explained Variance Ratio": [
+                            0.2270212471485138,
+                            0.105913445353508
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.77464284457074,
+                                "normalized rmse": 0.12333552784153756,
+                                "mean absolute error": 14.738734810394238
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.535218544212942,
+                                "normalized rmse": 0.1219141064152512,
+                                "mean absolute error": 14.155741463608877
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 20.244042629085516,
+                                "normalized rmse": 0.12018544443748973,
+                                "mean absolute error": 13.78863329017753
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 25.75982056643856,
+                                "normalized rmse": 0.15293168168690327,
+                                "mean absolute error": 18.548507101988026
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.22381320595741272,
+                        "Explained Variance Ratio": [
+                            0.22136670351028442,
+                            0.09772954136133194
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 23.91100740977172,
+                                "normalized rmse": 0.15886646170294963,
+                                "mean absolute error": 15.771976098638381
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 23.812300217363262,
+                                "normalized rmse": 0.15821064398126905,
+                                "mean absolute error": 15.663279759428091
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 23.723902730536526,
+                                "normalized rmse": 0.15762332468873863,
+                                "mean absolute error": 15.468164800384287
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 22.93665271083814,
+                                "normalized rmse": 0.1523927786493464,
+                                "mean absolute error": 14.932957110949282
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.2519877851009369,
+                        "Explained Variance Ratio": [
+                            0.22309185564517975,
+                            0.10173647850751877
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.930171669417412,
+                                "normalized rmse": 0.1369710149222779,
+                                "mean absolute error": 5.135378754718585
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.886302672255232,
+                                "normalized rmse": 0.13610396842594896,
+                                "mean absolute error": 4.88459633295771
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.777154902943043,
+                                "normalized rmse": 0.13394672305709798,
+                                "mean absolute error": 4.811646977659513
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.9089087051780975,
+                                "normalized rmse": 0.11678631656455998,
+                                "mean absolute error": 3.9778987101548227
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.251442551612854,
+                        "Explained Variance Ratio": [
+                            0.21385128796100616,
+                            0.09342363476753235
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.03944631104106,
+                                "normalized rmse": 0.14689942881404325,
+                                "mean absolute error": 4.728869601808438
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.0260136391274095,
+                                "normalized rmse": 0.14661911531432,
+                                "mean absolute error": 4.622758611286819
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.080454451184369,
+                                "normalized rmse": 0.1477551882157919,
+                                "mean absolute error": 4.514974330716166
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.696510374368285,
+                                "normalized rmse": 0.13974302886565165,
+                                "mean absolute error": 4.312868441980635
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.2796618640422821,
+                        "Explained Variance Ratio": [
+                            0.17375876009464264,
+                            0.12357859313488007
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.226026255840944,
+                                "normalized rmse": 0.1781255857918738,
+                                "mean absolute error": 5.988511525391282
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.081779208304354,
+                                "normalized rmse": 0.17500207402056633,
+                                "mean absolute error": 5.720680166156573
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.966588122606114,
+                                "normalized rmse": 0.1725077372679415,
+                                "mean absolute error": 5.57157650593696
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.870728010140428,
+                                "normalized rmse": 0.17043199156084496,
+                                "mean absolute error": 5.583971622093037
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.2958695888519287,
+                        "Explained Variance Ratio": [
+                            0.17119736969470978,
+                            0.12244698405265808
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.876944053275556,
+                                "normalized rmse": 0.17072917134475807,
+                                "mean absolute error": 5.6485790656080725
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.919785324001774,
+                                "normalized rmse": 0.17165773635689652,
+                                "mean absolute error": 5.652020502532193
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.712079872094014,
+                                "normalized rmse": 0.16715581537736968,
+                                "mean absolute error": 5.501570699664865
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.342952047401387,
+                                "normalized rmse": 0.15915513805837075,
+                                "mean absolute error": 5.229804154266858
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.34224793314933777,
+                        "Explained Variance Ratio": [
+                            0.1797567754983902,
+                            0.12207543849945068
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 10.177222785637635,
+                                "normalized rmse": 0.206668910367499,
+                                "mean absolute error": 6.872992758609145
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 10.227576607304417,
+                                "normalized rmse": 0.20769144565791234,
+                                "mean absolute error": 6.949249637748502
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 10.214115466589044,
+                                "normalized rmse": 0.2074180902108963,
+                                "mean absolute error": 6.791274594564359
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.389260785533445,
+                                "normalized rmse": 0.1906677623723561,
+                                "mean absolute error": 6.079321615341971
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.3495714068412781,
+                        "Explained Variance Ratio": [
+                            0.18082468211650848,
+                            0.12033214420080185
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 10.881285580594827,
+                                "normalized rmse": 0.22499974677969614,
+                                "mean absolute error": 7.405845238460799
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 11.100643689265157,
+                                "normalized rmse": 0.22953556366818176,
+                                "mean absolute error": 7.760576637961878
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 10.543430651358056,
+                                "normalized rmse": 0.21801369049402053,
+                                "mean absolute error": 7.074424291126332
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 10.554542741060567,
+                                "normalized rmse": 0.21824346273469375,
+                                "mean absolute error": 7.314294159738128
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.13742861151695251,
+                        "Explained Variance Ratio": [
+                            0.19809404015541077,
+                            0.14013199508190155,
+                            0.06976926326751709,
+                            0.054316386580467224,
+                            0.043376434594392776
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.26235582198799,
+                                "normalized rmse": 0.3018127817881979,
+                                "mean absolute error": 13.21765232833932
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.043555983547154,
+                                "normalized rmse": 0.29838451016322587,
+                                "mean absolute error": 12.987169756578837
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.568871279339103,
+                                "normalized rmse": 0.3066154281362952,
+                                "mean absolute error": 13.492730011055945
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 19.453914001574574,
+                                "normalized rmse": 0.3048142166900138,
+                                "mean absolute error": 13.38595787906528
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.13102494180202484,
+                        "Explained Variance Ratio": [
+                            0.227021262049675,
+                            0.10591341555118561,
+                            0.07186363637447357,
+                            0.04907076060771942,
+                            0.048617806285619736
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 17.93885556675819,
+                                "normalized rmse": 0.10649994017959456,
+                                "mean absolute error": 10.928320237488501
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 17.470552626949353,
+                                "normalized rmse": 0.103719705125582,
+                                "mean absolute error": 10.287315231065133
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 17.96669145301644,
+                                "normalized rmse": 0.10666519711085852,
+                                "mean absolute error": 10.469654361706887
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 17.447527390085934,
+                                "normalized rmse": 0.10358300820311393,
+                                "mean absolute error": 10.287402799498398
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.140186607837677,
+                        "Explained Variance Ratio": [
+                            0.22136671841144562,
+                            0.09772952646017075,
+                            0.08288398385047913,
+                            0.052212733775377274,
+                            0.04189693182706833
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 21.462070634625128,
+                                "normalized rmse": 0.14259554874079747,
+                                "mean absolute error": 13.265732026823274
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 21.71108643198782,
+                                "normalized rmse": 0.14425002769926168,
+                                "mean absolute error": 12.791702919016787
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 21.772918397053935,
+                                "normalized rmse": 0.1446608437448533,
+                                "mean absolute error": 13.232621177742372
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 21.782672915086724,
+                                "normalized rmse": 0.14472565346779512,
+                                "mean absolute error": 13.519510260078864
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.17097410559654236,
+                        "Explained Variance Ratio": [
+                            0.22309185564517975,
+                            0.10173644870519638,
+                            0.06803195923566818,
+                            0.05902789533138275,
+                            0.05443260073661804
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.861871846893248,
+                                "normalized rmse": 0.09609221142814779,
+                                "mean absolute error": 3.066211083217134
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.162934276114847,
+                                "normalized rmse": 0.10204254403930453,
+                                "mean absolute error": 3.319454635089223
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.71686272115009,
+                                "normalized rmse": 0.0932261861587186,
+                                "mean absolute error": 2.765333685370045
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.537917381736578,
+                                "normalized rmse": 0.08968943037195456,
+                                "mean absolute error": 2.713632129418925
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.16638675332069397,
+                        "Explained Variance Ratio": [
+                            0.21385128796100616,
+                            0.09342358261346817,
+                            0.07699628919363022,
+                            0.05916823074221611,
+                            0.04329433664679527
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.833632086482365,
+                                "normalized rmse": 0.1217364524922131,
+                                "mean absolute error": 3.435141359519824
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.896501498096066,
+                                "normalized rmse": 0.12304841372436885,
+                                "mean absolute error": 3.4003921641116275
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.8368620182026385,
+                                "normalized rmse": 0.12180385482811448,
+                                "mean absolute error": 3.3654623592116493
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.78239810540492,
+                                "normalized rmse": 0.12066729985952072,
+                                "mean absolute error": 3.470048398006976
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.17002226412296295,
+                        "Explained Variance Ratio": [
+                            0.1737588346004486,
+                            0.12357859313488007,
+                            0.08645734935998917,
+                            0.06932314485311508,
+                            0.043724991381168365
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.7895835446667,
+                                "normalized rmse": 0.16867489706628105,
+                                "mean absolute error": 5.388959993687214
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.058353925539176,
+                                "normalized rmse": 0.1744948251880058,
+                                "mean absolute error": 5.64657025053388
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.51400785382686,
+                                "normalized rmse": 0.16270760741339524,
+                                "mean absolute error": 5.207386256305195
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.487044803069895,
+                                "normalized rmse": 0.1621237520910991,
+                                "mean absolute error": 5.335598050812679
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.17491766810417175,
+                        "Explained Variance Ratio": [
+                            0.17119728028774261,
+                            0.12244698405265808,
+                            0.08045946806669235,
+                            0.06541768461465836,
+                            0.0441134013235569
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.970160108490168,
+                                "normalized rmse": 0.15107504273411218,
+                                "mean absolute error": 4.854253064561275
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.9646670961698,
+                                "normalized rmse": 0.15095598419627057,
+                                "mean absolute error": 4.707784865129643
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.948709703930773,
+                                "normalized rmse": 0.1506101149942849,
+                                "mean absolute error": 4.766650829873494
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.679571628674445,
+                                "normalized rmse": 0.14477666991011826,
+                                "mean absolute error": 4.5583743088260205
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.2589460611343384,
+                        "Explained Variance Ratio": [
+                            0.17975682020187378,
+                            0.12207546830177307,
+                            0.08926541358232498,
+                            0.0646124929189682,
+                            0.03925282880663872
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.011296191755255,
+                                "normalized rmse": 0.18299243361136358,
+                                "mean absolute error": 5.546214814450089
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.26483668305947,
+                                "normalized rmse": 0.18814108154563394,
+                                "mean absolute error": 5.734890758405847
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.370555834160664,
+                                "normalized rmse": 0.1902879208379696,
+                                "mean absolute error": 6.179674479965286
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 10.626455725726977,
+                                "normalized rmse": 0.215791485767978,
+                                "mean absolute error": 6.086286788947768
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.22905831038951874,
+                        "Explained Variance Ratio": [
+                            0.18082474172115326,
+                            0.12033211439847946,
+                            0.0815817192196846,
+                            0.0623227022588253,
+                            0.03979846090078354
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.428917921462224,
+                                "normalized rmse": 0.1949681523402832,
+                                "mean absolute error": 5.964663699509765
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.373670955739138,
+                                "normalized rmse": 0.1938257732338834,
+                                "mean absolute error": 5.640793469145646
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.434638754702673,
+                                "normalized rmse": 0.19508644590228338,
+                                "mean absolute error": 6.031927791813473
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.349279599336532,
+                                "normalized rmse": 0.19332141655897112,
+                                "mean absolute error": 5.71074495934765
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.0804954543709755,
+                        "Explained Variance Ratio": [
+                            0.19809404015541077,
+                            0.14013196527957916,
+                            0.06976925581693649,
+                            0.05431630089879036,
+                            0.04337644204497337,
+                            0.04072810709476471,
+                            0.036676034331321716,
+                            0.02712470293045044,
+                            0.02318968065083027,
+                            0.02140936255455017
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 18.235718069043262,
+                                "normalized rmse": 0.28572687833129384,
+                                "mean absolute error": 12.957394820559426
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 18.795699238879347,
+                                "normalized rmse": 0.2945009595589033,
+                                "mean absolute error": 13.43275312196343
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 18.21892589280588,
+                                "normalized rmse": 0.28546376963008835,
+                                "mean absolute error": 12.633001533081103
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 18.603327895640135,
+                                "normalized rmse": 0.291486783578773,
+                                "mean absolute error": 12.712045596470432
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.07928233593702316,
+                        "Explained Variance Ratio": [
+                            0.2270212471485138,
+                            0.10591341555118561,
+                            0.07186361402273178,
+                            0.04907072335481644,
+                            0.04861777275800705,
+                            0.04335197061300278,
+                            0.03404362127184868,
+                            0.03079795278608799,
+                            0.023744672536849976,
+                            0.020085185766220093
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 17.562461479954877,
+                                "normalized rmse": 0.1042653523833258,
+                                "mean absolute error": 11.228232812908924
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 16.088431152416717,
+                                "normalized rmse": 0.09551428456177403,
+                                "mean absolute error": 9.400761940552567
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 15.95307545402904,
+                                "normalized rmse": 0.09471070075858162,
+                                "mean absolute error": 8.971166710711174
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 16.87047372690194,
+                                "normalized rmse": 0.10015713856606788,
+                                "mean absolute error": 10.461886588773458
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.08328330516815186,
+                        "Explained Variance Ratio": [
+                            0.22136670351028442,
+                            0.09772951155900955,
+                            0.08288401365280151,
+                            0.05221273750066757,
+                            0.041896943002939224,
+                            0.03899824246764183,
+                            0.03608221188187599,
+                            0.026966065168380737,
+                            0.023926226422190666,
+                            0.022437695413827896
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.19290816511773,
+                                "normalized rmse": 0.13416314154851752,
+                                "mean absolute error": 12.078504507621055
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.956336658940035,
+                                "normalized rmse": 0.13259134336025596,
+                                "mean absolute error": 11.584852432215667
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.837100180162835,
+                                "normalized rmse": 0.13179912757592596,
+                                "mean absolute error": 11.458284822443504
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 21.284965403808147,
+                                "normalized rmse": 0.1414188487847145,
+                                "mean absolute error": 12.348486191570766
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.09595683217048645,
+                        "Explained Variance Ratio": [
+                            0.22309187054634094,
+                            0.10173647850751877,
+                            0.06803197413682938,
+                            0.05902790278196335,
+                            0.05443257465958595,
+                            0.043245185166597366,
+                            0.030873620882630348,
+                            0.027993768453598022,
+                            0.025209637358784676,
+                            0.019141923636198044
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.3977066374946645,
+                                "normalized rmse": 0.08691824246234289,
+                                "mean absolute error": 2.5894672567536463
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 4.748514869670037,
+                                "normalized rmse": 0.09385177339003929,
+                                "mean absolute error": 2.7676539353849243
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.39358655348157,
+                                "normalized rmse": 0.08683681127769721,
+                                "mean absolute error": 2.509511608439077
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.463893685045261,
+                                "normalized rmse": 0.08822639289643978,
+                                "mean absolute error": 2.62389626866861
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.09033682197332382,
+                        "Explained Variance Ratio": [
+                            0.21385128796100616,
+                            0.09342364221811295,
+                            0.0769963189959526,
+                            0.059168219566345215,
+                            0.043294284492731094,
+                            0.041020527482032776,
+                            0.0344543531537056,
+                            0.029811184853315353,
+                            0.02590768039226532,
+                            0.021373583003878593
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.677954872108393,
+                                "normalized rmse": 0.11848777456209962,
+                                "mean absolute error": 3.260084273117353
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.6974523447752,
+                                "normalized rmse": 0.11889464855069429,
+                                "mean absolute error": 3.2062834668234506
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.73524999675495,
+                                "normalized rmse": 0.11968341136541007,
+                                "mean absolute error": 3.210812861428226
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.693762135865667,
+                                "normalized rmse": 0.11881764113319832,
+                                "mean absolute error": 3.2405585153440586
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.10211209207773209,
+                        "Explained Variance Ratio": [
+                            0.17375878989696503,
+                            0.12357856333255768,
+                            0.08645730465650558,
+                            0.06932312250137329,
+                            0.043724991381168365,
+                            0.03224949911236763,
+                            0.031083064153790474,
+                            0.026761844754219055,
+                            0.025633476674556732,
+                            0.02326725609600544
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.230875675838654,
+                                "normalized rmse": 0.15657669031051485,
+                                "mean absolute error": 5.018406929765894
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.025665281725054,
+                                "normalized rmse": 0.15213308406307413,
+                                "mean absolute error": 4.795831436906502
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.9018669183583885,
+                                "normalized rmse": 0.1494523661430329,
+                                "mean absolute error": 4.685635167543275
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.970715464934017,
+                                "normalized rmse": 0.15094320598578137,
+                                "mean absolute error": 4.738702773924618
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.09668968617916107,
+                        "Explained Variance Ratio": [
+                            0.17119738459587097,
+                            0.12244696915149689,
+                            0.08045943081378937,
+                            0.06541767716407776,
+                            0.044113364070653915,
+                            0.033266738057136536,
+                            0.02988194115459919,
+                            0.026192033663392067,
+                            0.02499142847955227,
+                            0.021420586854219437
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.581768855787802,
+                                "normalized rmse": 0.1426568393949818,
+                                "mean absolute error": 4.439341439923992
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.491757936332719,
+                                "normalized rmse": 0.14070589375075626,
+                                "mean absolute error": 4.452424058724501
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.558377085671648,
+                                "normalized rmse": 0.14214983344175844,
+                                "mean absolute error": 4.49903608843021
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.301886930125657,
+                                "normalized rmse": 0.13659052625126933,
+                                "mean absolute error": 4.2776618697077975
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.17411288619041443,
+                        "Explained Variance Ratio": [
+                            0.1797567903995514,
+                            0.12207543104887009,
+                            0.08926545083522797,
+                            0.06461253017187119,
+                            0.039252836257219315,
+                            0.03459809720516205,
+                            0.03083539754152298,
+                            0.02807684987783432,
+                            0.027501460164785385,
+                            0.02079426497220993
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.322337977337227,
+                                "normalized rmse": 0.16900175595188946,
+                                "mean absolute error": 4.737890310657811
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.173515917229208,
+                                "normalized rmse": 0.16597962568619698,
+                                "mean absolute error": 4.4885800055675595
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.436116324738569,
+                                "normalized rmse": 0.17131225338091638,
+                                "mean absolute error": 4.92205559568946
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.946691091064322,
+                                "normalized rmse": 0.18168049753162874,
+                                "mean absolute error": 5.120192926751891
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ KPCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.14316172897815704,
+                        "Explained Variance Ratio": [
+                            0.18082469701766968,
+                            0.12033215910196304,
+                            0.08158170431852341,
+                            0.06232273951172829,
+                            0.03979846090078354,
+                            0.037429098039865494,
+                            0.03021962381899357,
+                            0.028714656829833984,
+                            0.023015033453702927,
+                            0.02075469121336937
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.747256930138403,
+                                "normalized rmse": 0.1601953036346187,
+                                "mean absolute error": 4.594306687667628
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.567116008813096,
+                                "normalized rmse": 0.1564704072165762,
+                                "mean absolute error": 4.4333968845912395
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.610720972566549,
+                                "normalized rmse": 0.1573720567257446,
+                                "mean absolute error": 4.488146749589395
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.703737129321774,
+                                "normalized rmse": 0.15929541509744927,
+                                "mean absolute error": 4.62218765371115
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "PCA": {
+            "d2": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.22769328951835632,
+                        "Explained Variance Ratio": [
+                            0.33818110823631287,
+                            0.22646574676036835
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.695966482708965,
+                                "normalized rmse": 0.30860682302254316,
+                                "mean absolute error": 13.855322966377452
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.14237590021412,
+                                "normalized rmse": 0.3156014019493784,
+                                "mean absolute error": 14.364902786780176
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.685413283437697,
+                                "normalized rmse": 0.30844146991317994,
+                                "mean absolute error": 13.981517988795911
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.116400874131326,
+                                "normalized rmse": 0.3151944114985988,
+                                "mean absolute error": 14.232680149440696
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.1990913301706314,
+                        "Explained Variance Ratio": [
+                            0.3941636085510254,
+                            0.18677112460136414
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.29135217623121,
+                                "normalized rmse": 0.11452948294869393,
+                                "mean absolute error": 12.952021855706615
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.305690877874188,
+                                "normalized rmse": 0.12055143962507218,
+                                "mean absolute error": 13.738965938685274
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.120268379161967,
+                                "normalized rmse": 0.11351378748887118,
+                                "mean absolute error": 12.558772858503099
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.68993619243109,
+                                "normalized rmse": 0.12283263882768079,
+                                "mean absolute error": 14.796780190686784
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.2074388861656189,
+                        "Explained Variance Ratio": [
+                            0.3624430000782013,
+                            0.15924279391765594
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 22.056115315220616,
+                                "normalized rmse": 0.14654242454081484,
+                                "mean absolute error": 14.720746679172695
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 21.95341292623895,
+                                "normalized rmse": 0.14586006244429817,
+                                "mean absolute error": 14.181237461699334
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 21.037149390833598,
+                                "normalized rmse": 0.13977234128045476,
+                                "mean absolute error": 13.64324511192757
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 21.261254275369918,
+                                "normalized rmse": 0.14126131033334727,
+                                "mean absolute error": 13.759533543143087
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.2274133265018463,
+                        "Explained Variance Ratio": [
+                            0.38778844475746155,
+                            0.1786227524280548
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.666092001593031,
+                                "normalized rmse": 0.11198717854653678,
+                                "mean absolute error": 3.8769319141530914
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.5852127328187535,
+                                "normalized rmse": 0.11038864447571832,
+                                "mean absolute error": 3.7665338554394974
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.6975377990851195,
+                                "normalized rmse": 0.11260868736377706,
+                                "mean absolute error": 4.002709347272274
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.403709266807213,
+                                "normalized rmse": 0.10680132872981533,
+                                "mean absolute error": 3.8265847084397144
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.22504869103431702,
+                        "Explained Variance Ratio": [
+                            0.36266469955444336,
+                            0.14847981929779053
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.435735276297514,
+                                "normalized rmse": 0.13430116436908773,
+                                "mean absolute error": 4.318884945518372
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.447855232024383,
+                                "normalized rmse": 0.13455408405834454,
+                                "mean absolute error": 4.241681636328875
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.390117472732501,
+                                "normalized rmse": 0.13334921033870595,
+                                "mean absolute error": 4.161442525469365
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.433199880094728,
+                                "normalized rmse": 0.134248255626333,
+                                "mean absolute error": 4.240983697240466
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.25754278898239136,
+                        "Explained Variance Ratio": [
+                            0.2828105688095093,
+                            0.23289047181606293
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.888272175666121,
+                                "normalized rmse": 0.17081189124318244,
+                                "mean absolute error": 5.462624601514067
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.789182253967782,
+                                "normalized rmse": 0.16866620755586686,
+                                "mean absolute error": 5.512740568382554
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.634411736263636,
+                                "normalized rmse": 0.16531482156803495,
+                                "mean absolute error": 5.349011993547886
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.823743560583557,
+                                "normalized rmse": 0.16941459478381865,
+                                "mean absolute error": 5.6080771709914075
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.26984280347824097,
+                        "Explained Variance Ratio": [
+                            0.278862863779068,
+                            0.22837196290493011
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.200631888180209,
+                                "normalized rmse": 0.15607041348940778,
+                                "mean absolute error": 5.188160231312485
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.383906649689963,
+                                "normalized rmse": 0.16004281039223417,
+                                "mean absolute error": 5.229486697957424
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.232354329650798,
+                                "normalized rmse": 0.15675798294637938,
+                                "mean absolute error": 5.128686953704474
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.099287712156462,
+                                "normalized rmse": 0.15387382467576038,
+                                "mean absolute error": 5.188879075008221
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.2984660565853119,
+                        "Explained Variance Ratio": [
+                            0.29558032751083374,
+                            0.2281443178653717
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.069888589377832,
+                                "normalized rmse": 0.1841822697019684,
+                                "mean absolute error": 5.940503428047901
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.147990755253268,
+                                "normalized rmse": 0.18576829074708073,
+                                "mean absolute error": 5.83678249365786
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.094281903105331,
+                                "normalized rmse": 0.18467762483710698,
+                                "mean absolute error": 5.9061704052056205
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.960933672918994,
+                                "normalized rmse": 0.2022767263511486,
+                                "mean absolute error": 6.716343728918326
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.3158414363861084,
+                        "Explained Variance Ratio": [
+                            0.29104283452033997,
+                            0.2210947573184967
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.283202772604712,
+                                "normalized rmse": 0.19195510104665897,
+                                "mean absolute error": 5.84264179736804
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 9.243618902941614,
+                                "normalized rmse": 0.1911365984363938,
+                                "mean absolute error": 5.657185100813677
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.29943640553715,
+                                "normalized rmse": 0.19229077492196162,
+                                "mean absolute error": 5.747163972391963
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.32987228516443,
+                                "normalized rmse": 0.19292011831695235,
+                                "mean absolute error": 5.975181381893518
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.10975714027881622,
+                        "Explained Variance Ratio": [
+                            0.33818110823631287,
+                            0.22646574676036835,
+                            0.0985880121588707,
+                            0.06423138827085495,
+                            0.05460796505212784
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.26326878493958,
+                                "normalized rmse": 0.30182708657472745,
+                                "mean absolute error": 13.211556769353233
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.257477077354825,
+                                "normalized rmse": 0.3174048680872159,
+                                "mean absolute error": 14.632992153792697
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.703769673327226,
+                                "normalized rmse": 0.30872908754143613,
+                                "mean absolute error": 14.091707535233056
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 19.819767129475625,
+                                "normalized rmse": 0.3105465970529435,
+                                "mean absolute error": 13.75516498143225
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.10807734727859497,
+                        "Explained Variance Ratio": [
+                            0.3941636085510254,
+                            0.18677112460136414,
+                            0.07840415835380554,
+                            0.06726367026567459,
+                            0.06243279576301575
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 16.821086584281087,
+                                "normalized rmse": 0.09986393548434463,
+                                "mean absolute error": 9.708994446429351
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 17.665250783774443,
+                                "normalized rmse": 0.10487559503047501,
+                                "mean absolute error": 10.19610315348611
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 17.619053909660778,
+                                "normalized rmse": 0.10460133203129536,
+                                "mean absolute error": 9.919113973301624
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 16.485002991056046,
+                                "normalized rmse": 0.09786866424529544,
+                                "mean absolute error": 9.991396622353928
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.11969657242298126,
+                        "Explained Variance Ratio": [
+                            0.3624430000782013,
+                            0.15924279391765594,
+                            0.1304168403148651,
+                            0.06479092687368393,
+                            0.05760006234049797
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 21.436985059046222,
+                                "normalized rmse": 0.14242887836327192,
+                                "mean absolute error": 12.942570334840157
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 21.13546794506922,
+                                "normalized rmse": 0.14042557686202126,
+                                "mean absolute error": 12.61339734004461
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 21.072615762289427,
+                                "normalized rmse": 0.14000798241619075,
+                                "mean absolute error": 12.938333104226027
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.573173883663753,
+                                "normalized rmse": 0.13668965447108256,
+                                "mean absolute error": 12.122180478689758
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.1326196938753128,
+                        "Explained Variance Ratio": [
+                            0.38778844475746155,
+                            0.1786227524280548,
+                            0.08553368598222733,
+                            0.07541969418525696,
+                            0.07009696960449219
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.296788031390901,
+                                "normalized rmse": 0.08492364195863905,
+                                "mean absolute error": 2.5147353557952323
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 4.837695028402822,
+                                "normalized rmse": 0.09561436996559948,
+                                "mean absolute error": 2.8404745298584895
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.310874859912793,
+                                "normalized rmse": 0.08520206034301968,
+                                "mean absolute error": 2.4881529920612797
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.451546792448363,
+                                "normalized rmse": 0.08798236338450192,
+                                "mean absolute error": 2.6993676426170436
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.1301937848329544,
+                        "Explained Variance Ratio": [
+                            0.36266469955444336,
+                            0.14847981929779053,
+                            0.11949097365140915,
+                            0.07951682806015015,
+                            0.06178262084722519
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.7050876523344005,
+                                "normalized rmse": 0.11905398243431337,
+                                "mean absolute error": 3.3743671046087407
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.911007156147957,
+                                "normalized rmse": 0.12335111833894237,
+                                "mean absolute error": 3.437635907280321
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.688214786894957,
+                                "normalized rmse": 0.11870187884746976,
+                                "mean absolute error": 3.2603662977470074
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.627173227269972,
+                                "normalized rmse": 0.11742806129895542,
+                                "mean absolute error": 3.4354382889460235
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.13202489912509918,
+                        "Explained Variance Ratio": [
+                            0.2828105688095093,
+                            0.23289047181606293,
+                            0.11887054890394211,
+                            0.08770224452018738,
+                            0.04982512816786766
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.397991567289011,
+                                "normalized rmse": 0.1601954018407132,
+                                "mean absolute error": 5.223863643221626
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.394090349046599,
+                                "normalized rmse": 0.16011092523401163,
+                                "mean absolute error": 5.035753891967976
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.695051452875875,
+                                "normalized rmse": 0.16662790819186366,
+                                "mean absolute error": 5.269701817514853
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.041974403882652,
+                                "normalized rmse": 0.15248624023444066,
+                                "mean absolute error": 4.899516915795372
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.13329482078552246,
+                        "Explained Variance Ratio": [
+                            0.278862863779068,
+                            0.22837196290493011,
+                            0.11611764878034592,
+                            0.08700711280107498,
+                            0.050345491617918015
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.513961416590524,
+                                "normalized rmse": 0.14118714406302788,
+                                "mean absolute error": 4.445519941914475
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.7124179742013235,
+                                "normalized rmse": 0.14548859947513473,
+                                "mean absolute error": 4.592983527528564
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.514965919625005,
+                                "normalized rmse": 0.14120891620835863,
+                                "mean absolute error": 4.435765996707139
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.3759586220381195,
+                                "normalized rmse": 0.1381959964050227,
+                                "mean absolute error": 4.415724384041252
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.18758951127529144,
+                        "Explained Variance Ratio": [
+                            0.29558032751083374,
+                            0.2281443178653717,
+                            0.1177944540977478,
+                            0.08873745054006577,
+                            0.04978007450699806
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.305921217603084,
+                                "normalized rmse": 0.16866838073573437,
+                                "mean absolute error": 4.873399009304522
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.269145516115842,
+                                "normalized rmse": 0.1679215763948591,
+                                "mean absolute error": 4.746001868999475
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.122327613618962,
+                                "normalized rmse": 0.16494014456708267,
+                                "mean absolute error": 4.710103998456104
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.535303530422725,
+                                "normalized rmse": 0.17332644842733616,
+                                "mean absolute error": 5.069827820900685
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.1746855527162552,
+                        "Explained Variance Ratio": [
+                            0.29104283452033997,
+                            0.2210947573184967,
+                            0.11818121373653412,
+                            0.08561922609806061,
+                            0.05490054190158844
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.295667052597892,
+                                "normalized rmse": 0.17153515293559277,
+                                "mean absolute error": 4.894230738328985
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.399341508092292,
+                                "normalized rmse": 0.17367890020341215,
+                                "mean absolute error": 4.7687134477371504
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.01053194642255,
+                                "normalized rmse": 0.1656392203077546,
+                                "mean absolute error": 4.500919469460857
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.405284016042248,
+                                "normalized rmse": 0.1738017774842328,
+                                "mean absolute error": 5.152462410628358
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.037804197520017624,
+                        "Explained Variance Ratio": [
+                            0.33818110823631287,
+                            0.22646574676036835,
+                            0.0985880121588707,
+                            0.06423138827085495,
+                            0.05460796505212784,
+                            0.04344882071018219,
+                            0.03420698270201683,
+                            0.029594454914331436,
+                            0.02710229530930519,
+                            0.01465087290853262
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 17.553115509733814,
+                                "normalized rmse": 0.2750315003004427,
+                                "mean absolute error": 12.090637935162185
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 17.54215313288937,
+                                "normalized rmse": 0.27485973598038715,
+                                "mean absolute error": 12.397729574139412
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 17.638724874183268,
+                                "normalized rmse": 0.27637287311435965,
+                                "mean absolute error": 12.14221323647612
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 17.43723388347517,
+                                "normalized rmse": 0.2732158056729279,
+                                "mean absolute error": 12.067592469660388
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.03897027298808098,
+                        "Explained Variance Ratio": [
+                            0.3941636085510254,
+                            0.18677112460136414,
+                            0.07840415835380554,
+                            0.06726367026567459,
+                            0.06243279576301575,
+                            0.04807627201080322,
+                            0.03738857060670853,
+                            0.03520732372999191,
+                            0.018070556223392487,
+                            0.014515607617795467
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 16.8118925484956,
+                                "normalized rmse": 0.09980935205467602,
+                                "mean absolute error": 10.676308578591419
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 16.185075399212554,
+                                "normalized rmse": 0.09608804504856515,
+                                "mean absolute error": 9.558908743365084
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 15.133076632310361,
+                                "normalized rmse": 0.08984250695795787,
+                                "mean absolute error": 7.988652786870294
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 15.344675389115244,
+                                "normalized rmse": 0.09109873285586607,
+                                "mean absolute error": 8.616048720281041
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.04240342602133751,
+                        "Explained Variance Ratio": [
+                            0.3624430000782013,
+                            0.15924279391765594,
+                            0.1304168403148651,
+                            0.06479092687368393,
+                            0.05760006234049797,
+                            0.04765951633453369,
+                            0.038489945232868195,
+                            0.028346261009573936,
+                            0.019964953884482384,
+                            0.019154401496052742
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.553920422355073,
+                                "normalized rmse": 0.12991766079462957,
+                                "mean absolute error": 11.215624703008979
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.658273062225724,
+                                "normalized rmse": 0.13061098727734555,
+                                "mean absolute error": 11.116014055694636
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.432604217816706,
+                                "normalized rmse": 0.12911162716200375,
+                                "mean absolute error": 10.92843993623136
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 19.00333386209725,
+                                "normalized rmse": 0.1262595238876245,
+                                "mean absolute error": 11.278562696793642
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.045860692858695984,
+                        "Explained Variance Ratio": [
+                            0.38778844475746155,
+                            0.1786227524280548,
+                            0.08553368598222733,
+                            0.07541969418525696,
+                            0.07009696960449219,
+                            0.04002716392278671,
+                            0.03840393200516701,
+                            0.02902035601437092,
+                            0.01921950839459896,
+                            0.01603393629193306
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.040705877974273,
+                                "normalized rmse": 0.07986231965233222,
+                                "mean absolute error": 2.3598512407594496
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 4.225109786535153,
+                                "normalized rmse": 0.08350696104306159,
+                                "mean absolute error": 2.362008435936164
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.09267198797223,
+                                "normalized rmse": 0.08088940111113559,
+                                "mean absolute error": 2.3131368390196236
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.202063143506472,
+                                "normalized rmse": 0.08305145687422254,
+                                "mean absolute error": 2.582839979737189
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.048138052225112915,
+                        "Explained Variance Ratio": [
+                            0.36266469955444336,
+                            0.14847981929779053,
+                            0.11949097365140915,
+                            0.07951682806015015,
+                            0.06178262084722519,
+                            0.05045735836029053,
+                            0.04143242910504341,
+                            0.024694088846445084,
+                            0.02090025134384632,
+                            0.018212132155895233
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.382035514461936,
+                                "normalized rmse": 0.11231251834271462,
+                                "mean absolute error": 3.094119078696146
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.492967397546695,
+                                "normalized rmse": 0.11462744902651827,
+                                "mean absolute error": 3.10586949134746
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.355484637178221,
+                                "normalized rmse": 0.11175845364285718,
+                                "mean absolute error": 2.979089690896354
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.363988632367369,
+                                "normalized rmse": 0.11193591533241704,
+                                "mean absolute error": 3.166109397344208
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.043504927307367325,
+                        "Explained Variance Ratio": [
+                            0.2828105688095093,
+                            0.23289047181606293,
+                            0.11887054890394211,
+                            0.08770224452018738,
+                            0.04982512816786766,
+                            0.04425138980150223,
+                            0.040849778801202774,
+                            0.032553039491176605,
+                            0.028831567615270615,
+                            0.018712880089879036
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.195497749990122,
+                                "normalized rmse": 0.13415671572961788,
+                                "mean absolute error": 4.252461843574738
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.042210130312489,
+                                "normalized rmse": 0.13083744027382505,
+                                "mean absolute error": 4.091562784242393
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.97171392039446,
+                                "normalized rmse": 0.1293109220866457,
+                                "mean absolute error": 3.9849731295766246
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.14168146283574,
+                                "normalized rmse": 0.13299138299466443,
+                                "mean absolute error": 4.151504154692186
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.04106168448925018,
+                        "Explained Variance Ratio": [
+                            0.278862863779068,
+                            0.22837196290493011,
+                            0.11611764878034592,
+                            0.08700711280107498,
+                            0.050345491617918015,
+                            0.047282349318265915,
+                            0.04297772794961929,
+                            0.033686790615320206,
+                            0.030079247429966927,
+                            0.019684763625264168
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.795826569983048,
+                                "normalized rmse": 0.12562189865239118,
+                                "mean absolute error": 3.8706285674308507
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.827530701164865,
+                                "normalized rmse": 0.1263090712422011,
+                                "mean absolute error": 3.876792725589759
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.799444575736133,
+                                "normalized rmse": 0.12570031727768124,
+                                "mean absolute error": 3.8809233442579476
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.747083483114903,
+                                "normalized rmse": 0.1245654144659479,
+                                "mean absolute error": 3.8149224625906246
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.06426727771759033,
+                        "Explained Variance Ratio": [
+                            0.29558032751083374,
+                            0.2281443178653717,
+                            0.1177944540977478,
+                            0.08873745054006577,
+                            0.04978007450699806,
+                            0.0413365475833416,
+                            0.039752617478370667,
+                            0.029257887974381447,
+                            0.022677462548017502,
+                            0.01963081583380699
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.779896117709911,
+                                "normalized rmse": 0.13767938194586302,
+                                "mean absolute error": 4.033662884940532
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.039066016786546,
+                                "normalized rmse": 0.12263534164624965,
+                                "mean absolute error": 3.1799134086985927
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.122045435363964,
+                                "normalized rmse": 0.12432040508462942,
+                                "mean absolute error": 3.2197155482563886
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.167424232277523,
+                                "normalized rmse": 0.12524191252427674,
+                                "mean absolute error": 3.503302461681461
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ PCA",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.05540963634848595,
+                        "Explained Variance Ratio": [
+                            0.29104283452033997,
+                            0.2210947573184967,
+                            0.11818121373653412,
+                            0.08561922609806061,
+                            0.05490054190158844,
+                            0.046639084815979004,
+                            0.03783028945326805,
+                            0.03434868901968002,
+                            0.026704762130975723,
+                            0.021303284913301468
+                        ],
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.591130610704282,
+                                "normalized rmse": 0.13628929297151107,
+                                "mean absolute error": 3.7060597361384264
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.743042590286851,
+                                "normalized rmse": 0.13943048035104605,
+                                "mean absolute error": 3.877564290850198
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.60337226013193,
+                                "normalized rmse": 0.13654242188729823,
+                                "mean absolute error": 3.866070333979617
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.542217802741028,
+                                "normalized rmse": 0.13527788955557257,
+                                "mean absolute error": 3.6222641246476592
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "VAE": {
+            "d2": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.18209461867809296,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.578415968986125,
+                                "normalized rmse": 0.3067649793833127,
+                                "mean absolute error": 13.268632632356422
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.40399601297451,
+                                "normalized rmse": 0.3197006042864997,
+                                "mean absolute error": 14.024990121715646
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 20.315122736108854,
+                                "normalized rmse": 0.31830809076606953,
+                                "mean absolute error": 14.124727572712848
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 19.494967865959268,
+                                "normalized rmse": 0.3054574703567826,
+                                "mean absolute error": 13.177503892851886
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.1723497062921524,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.720044915209165,
+                                "normalized rmse": 0.12301138920352366,
+                                "mean absolute error": 13.985321777552262
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.62454272643791,
+                                "normalized rmse": 0.11650757868246946,
+                                "mean absolute error": 13.218748454433966
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.933338306059532,
+                                "normalized rmse": 0.11834084561719896,
+                                "mean absolute error": 13.338776609486949
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.12074051865038,
+                                "normalized rmse": 0.11945342073974094,
+                                "mean absolute error": 13.742433917573386
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.15372954308986664,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 22.322196557490436,
+                                "normalized rmse": 0.14831028754886427,
+                                "mean absolute error": 14.333388724828662
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 22.20162610578457,
+                                "normalized rmse": 0.14750920875196635,
+                                "mean absolute error": 13.999504408836989
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 22.069137799099796,
+                                "normalized rmse": 0.14662894686507388,
+                                "mean absolute error": 13.676514907064073
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 21.211131949647516,
+                                "normalized rmse": 0.14092829397801854,
+                                "mean absolute error": 13.288199212308092
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.19931694865226746,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.710933381306109,
+                                "normalized rmse": 0.11287344364685453,
+                                "mean absolute error": 4.155413543744697
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.49568764835549,
+                                "normalized rmse": 0.10861923063362708,
+                                "mean absolute error": 3.813278773407944
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.414820725163412,
+                                "normalized rmse": 0.10702094056642127,
+                                "mean absolute error": 3.67128956302801
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.5110733623672825,
+                                "normalized rmse": 0.10892332077223056,
+                                "mean absolute error": 4.000008330862067
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.2190740704536438,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 6.298159608064322,
+                                "normalized rmse": 0.131430230180632,
+                                "mean absolute error": 4.111871410519551
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 6.346790962582549,
+                                "normalized rmse": 0.132445071104978,
+                                "mean absolute error": 4.084275207488401
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 6.155504114486382,
+                                "normalized rmse": 0.1284532900069544,
+                                "mean absolute error": 3.950097838421908
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.082676578813499,
+                                "normalized rmse": 0.12693352226961105,
+                                "mean absolute error": 3.905806873465073
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.18842177093029022,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.630820355625735,
+                                "normalized rmse": 0.18689095851337004,
+                                "mean absolute error": 5.9551165452633885
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.293104252120008,
+                                "normalized rmse": 0.17957808630783914,
+                                "mean absolute error": 5.776493936008687
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.636585884529989,
+                                "normalized rmse": 0.1870158047248371,
+                                "mean absolute error": 6.000932489878084
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.282234542795251,
+                                "normalized rmse": 0.1793427146617196,
+                                "mean absolute error": 5.662623991531701
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.20725832879543304,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.60241048800789,
+                                "normalized rmse": 0.1864533255856127,
+                                "mean absolute error": 5.981452154684903
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.356987330403319,
+                                "normalized rmse": 0.18113389053018428,
+                                "mean absolute error": 5.7402954251268845
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.393957432088213,
+                                "normalized rmse": 0.18193520062995178,
+                                "mean absolute error": 5.886656682691421
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.096813220910308,
+                                "normalized rmse": 0.1754947353173666,
+                                "mean absolute error": 5.646200479521319
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.2812732756137848,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.906926339438538,
+                                "normalized rmse": 0.20117999917936932,
+                                "mean absolute error": 6.1926834934658475
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 10.187482981882994,
+                                "normalized rmse": 0.20687726422029834,
+                                "mean absolute error": 6.241965205350658
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.874085529283537,
+                                "normalized rmse": 0.20051310069505018,
+                                "mean absolute error": 6.0311132992632155
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.650628354935147,
+                                "normalized rmse": 0.19597535481789843,
+                                "mean absolute error": 5.903771103993126
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.257669597864151,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 10.351709060750542,
+                                "normalized rmse": 0.21404933269646212,
+                                "mean absolute error": 6.518029350527471
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 10.287849151651086,
+                                "normalized rmse": 0.2127288578986702,
+                                "mean absolute error": 6.301751771058002
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 10.100205522855642,
+                                "normalized rmse": 0.20884882289259601,
+                                "mean absolute error": 6.199324105939112
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 10.670693302577456,
+                                "normalized rmse": 0.22064518693686205,
+                                "mean absolute error": 6.3230041196774
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.15873084962368011,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 20.532927214560026,
+                                "normalized rmse": 0.3217207665641273,
+                                "mean absolute error": 14.268773657236688
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 20.191274564651486,
+                                "normalized rmse": 0.3163675720936721,
+                                "mean absolute error": 13.833621962690888
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 20.2375792762384,
+                                "normalized rmse": 0.31709309881237147,
+                                "mean absolute error": 14.092966818165154
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 20.276909962147208,
+                                "normalized rmse": 0.3177093528071308,
+                                "mean absolute error": 14.14576048702207
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.14306770265102386,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 18.34011714343119,
+                                "normalized rmse": 0.10888216204168669,
+                                "mean absolute error": 10.809298395403962
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 18.31611047300464,
+                                "normalized rmse": 0.10873963851476355,
+                                "mean absolute error": 11.22726637260475
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 18.104095181111695,
+                                "normalized rmse": 0.10748093971874899,
+                                "mean absolute error": 11.116904377397882
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 18.052629988513402,
+                                "normalized rmse": 0.10717539960708176,
+                                "mean absolute error": 10.652433895623
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.1235070675611496,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 21.897560608755544,
+                                "normalized rmse": 0.14548897560950122,
+                                "mean absolute error": 13.963188218047295
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 22.289634827707765,
+                                "normalized rmse": 0.14809394506237472,
+                                "mean absolute error": 13.98723275806722
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 22.20688979260061,
+                                "normalized rmse": 0.1475441810676721,
+                                "mean absolute error": 14.026685337606546
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 21.444910089902045,
+                                "normalized rmse": 0.1424815328411605,
+                                "mean absolute error": 13.330596642840641
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.17470422387123108,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.820943128051949,
+                                "normalized rmse": 0.09528327790866507,
+                                "mean absolute error": 3.181594957250592
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 4.653116295262427,
+                                "normalized rmse": 0.0919662732636265,
+                                "mean absolute error": 3.0239206934072014
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.539206670974407,
+                                "normalized rmse": 0.08971491246155605,
+                                "mean absolute error": 2.789810609710845
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.449327237045599,
+                                "normalized rmse": 0.0879384950980157,
+                                "mean absolute error": 2.7375991805460913
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.13420164585113525,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.926720717175798,
+                                "normalized rmse": 0.12367902951797984,
+                                "mean absolute error": 3.554719814204074
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.757897186686198,
+                                "normalized rmse": 0.1201560137716427,
+                                "mean absolute error": 3.3808835850761234
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.813267855553132,
+                                "normalized rmse": 0.12131149095979121,
+                                "mean absolute error": 3.4062247233013014
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.775072134526309,
+                                "normalized rmse": 0.12051442122531787,
+                                "mean absolute error": 3.4214860189426397
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.1597498208284378,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.352769029917073,
+                                "normalized rmse": 0.15921615734162695,
+                                "mean absolute error": 5.25221992895857
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.201752370882283,
+                                "normalized rmse": 0.15594605705039544,
+                                "mean absolute error": 4.92023158028699
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.224626598780622,
+                                "normalized rmse": 0.15644137339357334,
+                                "mean absolute error": 5.032638716698389
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.8601452518131465,
+                                "normalized rmse": 0.14854892916599827,
+                                "mean absolute error": 4.736835346118174
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.153583362698555,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.069039532812814,
+                                "normalized rmse": 0.15321820917829077,
+                                "mean absolute error": 4.868808719410541
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.129743331442608,
+                                "normalized rmse": 0.1545339363394141,
+                                "mean absolute error": 4.920245214335272
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.236617688631149,
+                                "normalized rmse": 0.1568503893086612,
+                                "mean absolute error": 5.004810849282622
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.245225782904575,
+                                "normalized rmse": 0.15703696582770457,
+                                "mean absolute error": 5.169996671237491
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.23711824417114258,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.010983627872054,
+                                "normalized rmse": 0.182986086375136,
+                                "mean absolute error": 5.314273482158148
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.97069358317145,
+                                "normalized rmse": 0.18216791625030757,
+                                "mean absolute error": 5.5420697518974045
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 9.59795202704686,
+                                "normalized rmse": 0.19490565638286006,
+                                "mean absolute error": 5.798898253443325
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 10.156355622089492,
+                                "normalized rmse": 0.20624516078042687,
+                                "mean absolute error": 6.003494198113436
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.21228209137916565,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.03196215848103,
+                                "normalized rmse": 0.18676002789653273,
+                                "mean absolute error": 5.796962511613004
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.98495678983131,
+                                "normalized rmse": 0.18578806590131278,
+                                "mean absolute error": 5.422684363655028
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.91611585374533,
+                                "normalized rmse": 0.18436459501887903,
+                                "mean absolute error": 5.375723758007842
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.961331475751992,
+                                "normalized rmse": 0.185299549204819,
+                                "mean absolute error": 5.394186007282939
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Sequence": {
+                    "amhst": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "amhst",
+                        "Reconstruction MSE": 0.13258187472820282,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 19.41104062041363,
+                                "normalized rmse": 0.3041424538717774,
+                                "mean absolute error": 13.558929624116852
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 19.79355518647723,
+                                "normalized rmse": 0.3101358944625891,
+                                "mean absolute error": 13.476809336462539
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 19.536742794763203,
+                                "normalized rmse": 0.306112022042352,
+                                "mean absolute error": 13.567649945069627
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 19.70164129054183,
+                                "normalized rmse": 0.30869573891393143,
+                                "mean absolute error": 13.339116245404263
+                            }
+                        ]
+                    },
+                    "davis3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "davis3",
+                        "Reconstruction MSE": 0.17527510225772858,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 18.846128240823475,
+                                "normalized rmse": 0.11188626402589304,
+                                "mean absolute error": 11.56087028692293
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 18.9367735219732,
+                                "normalized rmse": 0.11242440967203432,
+                                "mean absolute error": 11.261668254956296
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 18.38148567298343,
+                                "normalized rmse": 0.10912775997887034,
+                                "mean absolute error": 11.265145012214118
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 18.49324997393579,
+                                "normalized rmse": 0.10979128566039137,
+                                "mean absolute error": 11.441670856761522
+                            }
+                        ]
+                    },
+                    "davis6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "davis6",
+                        "Reconstruction MSE": 0.151020810008049,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 22.245586818862794,
+                                "normalized rmse": 0.1478012869074782,
+                                "mean absolute error": 13.895610886358538
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 22.169892155724717,
+                                "normalized rmse": 0.14729836609379351,
+                                "mean absolute error": 13.714683078675543
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 21.71401953750225,
+                                "normalized rmse": 0.1442695154643271,
+                                "mean absolute error": 13.223944845264048
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 21.638103234620832,
+                                "normalized rmse": 0.14376512206016584,
+                                "mean absolute error": 13.202213950978406
+                            }
+                        ]
+                    },
+                    "huron3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "huron3",
+                        "Reconstruction MSE": 0.1459386646747589,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 4.268045921974963,
+                                "normalized rmse": 0.0843555700427468,
+                                "mean absolute error": 2.510109872115406
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 4.447518844711443,
+                                "normalized rmse": 0.08790275322246012,
+                                "mean absolute error": 2.727568634687079
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 4.309955897780369,
+                                "normalized rmse": 0.08518389756409334,
+                                "mean absolute error": 2.5320449339552544
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 4.3787893379288665,
+                                "normalized rmse": 0.08654435248605982,
+                                "mean absolute error": 2.7503457286709456
+                            }
+                        ]
+                    },
+                    "huron6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "huron6",
+                        "Reconstruction MSE": 0.13903959095478058,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 5.865883587378145,
+                                "normalized rmse": 0.1224094780187456,
+                                "mean absolute error": 3.396014599086596
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 5.60969023618585,
+                                "normalized rmse": 0.11706322558734693,
+                                "mean absolute error": 3.235835041445187
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 5.646773220348775,
+                                "normalized rmse": 0.11783707468734074,
+                                "mean absolute error": 3.2790116527788804
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 5.618134499638728,
+                                "normalized rmse": 0.117239440792801,
+                                "mean absolute error": 3.2845878043328307
+                            }
+                        ]
+                    },
+                    "lajolla3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "lajolla3",
+                        "Reconstruction MSE": 0.14314767718315125,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.599727749082401,
+                                "normalized rmse": 0.1645637778268521,
+                                "mean absolute error": 5.3652610021124945
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.135150743040606,
+                                "normalized rmse": 0.17615777612919453,
+                                "mean absolute error": 5.768998969575746
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.8052149706220355,
+                                "normalized rmse": 0.16901337846889988,
+                                "mean absolute error": 5.4171189534032
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 7.981341817133569,
+                                "normalized rmse": 0.17282721235816886,
+                                "mean absolute error": 5.561555406680131
+                            }
+                        ]
+                    },
+                    "lajolla6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "lajolla6",
+                        "Reconstruction MSE": 0.14272211492061615,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 7.282723720900088,
+                                "normalized rmse": 0.15784971653887012,
+                                "mean absolute error": 5.185295596165412
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 7.083403467910894,
+                                "normalized rmse": 0.15352954092318555,
+                                "mean absolute error": 4.94643452919685
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 7.11690327411568,
+                                "normalized rmse": 0.15425563395049033,
+                                "mean absolute error": 4.951786657209908
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 6.9428172940949615,
+                                "normalized rmse": 0.1504823996973769,
+                                "mean absolute error": 4.958948537013501
+                            }
+                        ]
+                    },
+                    "sntbarb3": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "sntbarb3",
+                        "Reconstruction MSE": 0.19394859671592712,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 8.178061165405438,
+                                "normalized rmse": 0.16607192606201826,
+                                "mean absolute error": 4.93755908608027
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.33722628282514,
+                                "normalized rmse": 0.16930409284056874,
+                                "mean absolute error": 4.882324612444471
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.078477578658658,
+                                "normalized rmse": 0.16404968170351913,
+                                "mean absolute error": 4.662255405214477
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 9.5813015504972,
+                                "normalized rmse": 0.19456753507824698,
+                                "mean absolute error": 5.735601846132295
+                            }
+                        ]
+                    },
+                    "sntbarb6": {
+                        "problem": "3.2.3",
+                        "part": "Sequence Variant Regression w/ VAE",
+                        "city": "sntbarb6",
+                        "Reconstruction MSE": 0.16841661930084229,
+                        "results": [
+                            {
+                                "model": "RNN",
+                                "rmse": 9.010248879428799,
+                                "normalized rmse": 0.18631104764945408,
+                                "mean absolute error": 5.603573326350462
+                            },
+                            {
+                                "model": "LSTM",
+                                "rmse": 8.69302273462561,
+                                "normalized rmse": 0.1797515467776173,
+                                "mean absolute error": 5.166543085924844
+                            },
+                            {
+                                "model": "GRU",
+                                "rmse": 8.664283151903334,
+                                "normalized rmse": 0.17915727886807928,
+                                "mean absolute error": 5.203238496160061
+                            },
+                            {
+                                "model": "Transformer",
+                                "rmse": 8.861630818466443,
+                                "normalized rmse": 0.18323797086677565,
+                                "mean absolute error": 5.485009876816679
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

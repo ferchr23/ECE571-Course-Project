@@ -1,0 +1,181 @@
+{
+    "problem": "2.1",
+    "seed": 256,
+    "results": {
+        "problem": "2.1",
+        "part": "Same-city Regression",
+        "results": [
+            {
+                "city": "amhst",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 21.36243026778119,
+                        "normalized rmse": 0.33471785925144554,
+                        "mean absolute error": 15.022066681653687,
+                        "prediction plot": "results/Problem2_1\\2.1_amhst_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 24.210066047114257,
+                        "normalized rmse": 0.3793361231866933,
+                        "mean absolute error": 17.112079196371024,
+                        "prediction plot": "results/Problem2_1\\2.1_amhst_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "davis3",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 13.228984207666798,
+                        "normalized rmse": 0.07853823347371547,
+                        "mean absolute error": 7.560168377687087,
+                        "prediction plot": "results/Problem2_1\\2.1_davis3_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 12.026390421875535,
+                        "normalized rmse": 0.07139863832114315,
+                        "mean absolute error": 7.073544280237851,
+                        "prediction plot": "results/Problem2_1\\2.1_davis3_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "davis6",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 16.931831887265197,
+                        "normalized rmse": 0.11249631502266673,
+                        "mean absolute error": 10.031438458788681,
+                        "prediction plot": "results/Problem2_1\\2.1_davis6_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 15.520127153717697,
+                        "normalized rmse": 0.10311684672404778,
+                        "mean absolute error": 9.007716722607773,
+                        "prediction plot": "results/Problem2_1\\2.1_davis6_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "huron3",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 3.5022186298892586,
+                        "normalized rmse": 0.0692194166462788,
+                        "mean absolute error": 2.0107597092296214,
+                        "prediction plot": "results/Problem2_1\\2.1_huron3_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 3.2613186102898797,
+                        "normalized rmse": 0.06445816082848498,
+                        "mean absolute error": 1.9643157215017963,
+                        "prediction plot": "results/Problem2_1\\2.1_huron3_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "huron6",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 4.531579880595647,
+                        "normalized rmse": 0.0945651783778237,
+                        "mean absolute error": 2.7414113307756853,
+                        "prediction plot": "results/Problem2_1\\2.1_huron6_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 3.975028124459202,
+                        "normalized rmse": 0.08295103552206187,
+                        "mean absolute error": 2.372834105398209,
+                        "prediction plot": "results/Problem2_1\\2.1_huron6_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "lajolla3",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 6.312622985399556,
+                        "normalized rmse": 0.13669293437510333,
+                        "mean absolute error": 4.508133397625307,
+                        "prediction plot": "results/Problem2_1\\2.1_lajolla3_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 6.068776285745981,
+                        "normalized rmse": 0.13141270126274648,
+                        "mean absolute error": 4.232770686343208,
+                        "prediction plot": "results/Problem2_1\\2.1_lajolla3_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "lajolla6",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 6.295801195563173,
+                        "normalized rmse": 0.13645862072904527,
+                        "mean absolute error": 4.559703933883092,
+                        "prediction plot": "results/Problem2_1\\2.1_lajolla6_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 6.088764366492618,
+                        "normalized rmse": 0.13197119184469724,
+                        "mean absolute error": 4.367938216795547,
+                        "prediction plot": "results/Problem2_1\\2.1_lajolla6_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "sntbarb3",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 8.979856949644207,
+                        "normalized rmse": 0.1823539967758214,
+                        "mean absolute error": 6.647326448478603,
+                        "prediction plot": "results/Problem2_1\\2.1_sntbarb3_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 9.844917606300758,
+                        "normalized rmse": 0.199920787547593,
+                        "mean absolute error": 6.835462418089866,
+                        "prediction plot": "results/Problem2_1\\2.1_sntbarb3_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            },
+            {
+                "city": "sntbarb6",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 10.615851750893363,
+                        "normalized rmse": 0.21951119085243503,
+                        "mean absolute error": 8.332003878141984,
+                        "prediction plot": "results/Problem2_1\\2.1_sntbarb6_LinearRegression_prediction_seed(256).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 10.621260390942473,
+                        "normalized rmse": 0.21962302898336714,
+                        "mean absolute error": 7.336572474804487,
+                        "prediction plot": "results/Problem2_1\\2.1_sntbarb6_MLPRegressor_prediction_seed(256).png"
+                    }
+                ]
+            }
+        ]
+    }
+}

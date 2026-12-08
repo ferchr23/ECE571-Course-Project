@@ -4,6 +4,7 @@ import torch
 import json
 import os
 import matplotlib
+matplotlib.use("Agg")
 from time import perf_counter
 import matplotlib.pyplot as plt
 from torch import nn
@@ -35,18 +36,23 @@ def _fit_and_scale(x_tr):
     return X_tr, scaler
 
 def _save_confusion_matrix(y, y_hat, classes, out_dir, problem, city, model, seed):
-    """Plot a confusion matrix and save it as a PNG, returning its path"""
+    """Plot a confusion matrix and save it as a PNG. Returns the PNG path together with the class
+    labels and the matrix of counts (rows = true class, columns = predicted class, in label order),
+    so the counts are stored in the result JSON and can be summed across cities and seeds later."""
     os.makedirs(out_dir, exist_ok=True)
     file_name = f"{problem}_{city}_{model}_seed({seed}).png".replace(" ", "-")
     path = os.path.join(out_dir,file_name)
 
-    confmat = ConfusionMatrixDisplay.from_predictions(y, y_hat, labels=classes, cmap="Blues", colorbar=False)
+    labels = [str(c) for c in classes]
+    counts = confusion_matrix(np.asarray(y).astype(str), np.asarray(y_hat).astype(str), labels=labels)
+    confmat = ConfusionMatrixDisplay(counts, display_labels=labels)
+    confmat.plot(cmap="Blues", colorbar=False)
     confmat.ax_.set_title(f"Problem {problem}: {model} - {city} (seed {seed})")
     confmat.figure_.tight_layout()
     confmat.figure_.savefig(path, dpi=150)
     plt.close(confmat.figure_)
 
-    return path
+    return {"plot": path, "labels": labels, "counts": counts.tolist()}
 
 def _save_prediction_plot(y, y_hat, out_dir, problem, city, model, seed, n_rows=100):
     """Plot prediction-vs-truth figure for regression, returning its path.
@@ -537,6 +543,81 @@ def problem2_sequence_variant(preprocessed_data:dict, seed:int):
     }
     _save_json(data, save_dir, "2.3", seed)
 
+def problem2_best_prediction_plots(preprocessed_data:dict, seed:int, city:str="davis6", target_city:str="huron6", n_rows:int=100):
+    """One prediction-vs-truth figure comparing the best model of each Problem 2 setting:
+         Same-city  - MLP Regressor trained and tested on `city` (80/20 chronological split)
+         Cross-city - MLP Regressor trained on all of Davis6, tested on `target_city`
+         Sequence   - GRU on K=12 windows, trained and tested on `city` (same test rows as same-city)
+    Each model is trained exactly as in problem2_same_city / problem2_cross_city / problem2_sequence_variant.
+    Top row: the first n_rows test samples in time order; bottom row: every test sample, predicted vs. true.
+    Saves results/Problem2_Best/2_best_<city>_seed<seed>_results.json with the metrics and plot path."""
+    save_dir = "results/Problem2_Best"
+    os.makedirs(save_dir, exist_ok=True)
+    panels = []   # (title, true values, predictions)
+
+    # Same-city: MLP Regressor
+    X_tr, Y_tr, X_te, Y_te, y_scaler = _problem2_1_preprocess(preprocessed_data[city])
+    pred = y_scaler.inverse_transform(train_and_predict_mlpr(X_tr, Y_tr, X_te, seed=seed).reshape(-1, 1)).ravel()
+    panels.append((f"Same-city: MLP Regressor\n{city}", Y_te, pred))
+
+    # Cross-city: MLP Regressor trained on Davis6, Output Power rescaled by the target city's maximum
+    X_tr, Y_tr, x_scaler, y_scaler = _problem2_2_preprocess(preprocessed_data["davis6"])
+    mlpr_model = train_mlpr(X_tr, Y_tr, seed=seed)
+    test_df = preprocessed_data[target_city]
+    Y_te_cross = test_df["Output Power"].to_numpy()
+    X_te = x_scaler.transform(test_df.drop(columns=["Year", "Output Power"]))
+    pred = y_scaler.inverse_transform(predict_model(mlpr_model, X_te).reshape(-1, 1)).ravel() * np.max(Y_te_cross)
+    panels.append((f"Cross-city: MLP Regressor\ndavis6 to {target_city}", Y_te_cross, pred))
+
+    # Sequence: GRU on sliding windows of the last K steps
+    K = 12
+    X_tr, Y_tr, X_te, Y_te, y_scaler = _problem2_3_preprocess(preprocessed_data[city])
+    X_train = np.ascontiguousarray(sliding_window_view(X_tr, K, axis=0).transpose(0, 2, 1)[:-1])
+    y_train = Y_tr[K:]
+    te_ctx = np.concatenate([X_tr[-K:], X_te])
+    X_test = np.ascontiguousarray(sliding_window_view(te_ctx, K, axis=0).transpose(0, 2, 1)[:-1])
+    torch.manual_seed(seed)
+    model = RecurrentRegressionModel(X_tr.shape[1], rnn_type="gru")
+    scaled_pred = train_and_predict_sequence_reg(model, X_train, y_train, X_test, seed=seed)
+    pred = y_scaler.inverse_transform(scaled_pred.reshape(-1, 1)).ravel()
+    panels.append((f"Sequence: GRU (K={K})\n{city}", Y_te, pred))
+
+    fig, axes = plt.subplots(2, len(panels), figsize=(5.0 * len(panels), 7.6), gridspec_kw={"height_ratios": [1, 1.15]})
+    results = []
+    for col, (title, y, y_hat) in enumerate(panels):
+        y, y_hat = np.asarray(y, dtype=float), np.asarray(y_hat, dtype=float)
+        rmse = root_mean_squared_error(y, y_hat)
+        metrics = {"rmse": rmse, "normalized rmse": rmse / np.mean(y), "mean absolute error": mean_absolute_error(y, y_hat)}
+        results.append({"setting": title.split(":")[0], "model": title.split(": ")[1].split("\n")[0],
+                        "test city": title.split("\n")[1], **metrics})
+
+        ax_t, ax_s = axes[0, col], axes[1, col]
+        n = min(n_rows, len(y))
+        ax_t.plot(np.arange(n), y[:n], label="True", color="black", linewidth=1.4)
+        ax_t.plot(np.arange(n), y_hat[:n], label="Predicted", color="tab:orange", linewidth=1.1, linestyle="--")
+        ax_t.set_title(title, fontsize=10)
+        ax_t.set_xlabel(f"First {n} test samples (time order)")
+        ax_t.set_ylabel("Output Power (kW)")
+
+        lo, hi = min(y.min(), y_hat.min()), max(y.max(), y_hat.max())
+        ax_s.scatter(y, y_hat, s=3, alpha=0.25, color="tab:blue")
+        ax_s.plot([lo, hi], [lo, hi], color="black", linewidth=1, label="y = x")
+        ax_s.set_xlim(lo, hi); ax_s.set_ylim(lo, hi); ax_s.set_aspect("equal")
+        ax_s.set_xlabel("True Output Power (kW)")
+        ax_s.set_ylabel("Predicted Output Power (kW)")
+        ax_s.set_title(f"RMSE {rmse:.2f} kW, nRMSE {metrics['normalized rmse']:.3f}", fontsize=10)
+    axes[0, 0].legend(fontsize=8, loc="upper right")
+    axes[1, 0].legend(fontsize=8, loc="upper left")
+    fig.suptitle(f"Problem 2: prediction vs. truth for the best model of each setting (seed {seed})")
+    fig.tight_layout()
+    plot_path = os.path.join(save_dir, f"2_best_{city}_prediction_seed({seed}).png")
+    fig.savefig(plot_path, dpi=150)
+    plt.close(fig)
+
+    _save_json({"problem": "2", "part": "Best model per setting, prediction vs. truth", "plot": plot_path,
+                "results": results}, save_dir, "2_best", seed, city=city)
+    return plot_path
+
 # -------------- Problem 3: Dimension Reduction ----------------
 # Reduce feature vector to d = 2, 5, and 10 components, then use as inputs to Problem 1 and Problem 2 models
 # Choose d based on explained-variance curve / reconstruction error curve
@@ -730,9 +811,9 @@ def problem3_1_KPCA(preprocessed_data:dict, d, seed:int):
         print("Reconstruction Error from KPCA: ", reconstruction_mse)
 
         # Explained variance stand in for KPCA 
-        K = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
+        kernel_matrix = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
         n = len(fit_idx)
-        total_kernel_variance = n - K.sum() / n          # trace of the centered kernel matrix
+        total_kernel_variance = n - kernel_matrix.sum() / n          # trace of the centered kernel matrix
         exp_var = dimension_reduction.eigenvalues_ / total_kernel_variance
         cum_exp_var = np.cumsum(exp_var)                  # the cumulative curve; stays below 1
         print("Explained Variance in Kernel's Feature Space: ", exp_var)
@@ -812,9 +893,9 @@ def problem3_1_KPCA(preprocessed_data:dict, d, seed:int):
         print("Reconstruction Error from KPCA: ", reconstruction_mse)
 
         # Explained variance stand in for KPCA 
-        K = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
+        kernel_matrix = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
         n = len(fit_idx)
-        total_kernel_variance = n - K.sum() / n          # trace of the centered kernel matrix
+        total_kernel_variance = n - kernel_matrix.sum() / n          # trace of the centered kernel matrix
         exp_var = dimension_reduction.eigenvalues_ / total_kernel_variance
         cum_exp_var = np.cumsum(exp_var)                  # the cumulative curve; stays below 1
         print("Explained Variance in Kernel's Feature Space: ", exp_var)
@@ -1384,9 +1465,9 @@ def problem3_2_KPCA(preprocessed_data:dict, d, seed:int):
         print("Reconstruction Error from KPCA: ", reconstruction_mse)
 
         # Explained variance stand in for KPCA 
-        K = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
+        kernel_matrix = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
         n = len(fit_idx)
-        total_kernel_variance = n - K.sum() / n          # trace of the centered kernel matrix
+        total_kernel_variance = n - kernel_matrix.sum() / n          # trace of the centered kernel matrix
         exp_var = dimension_reduction.eigenvalues_ / total_kernel_variance
         cum_exp_var = np.cumsum(exp_var)                  # the cumulative curve; stays below 1
         print("Explained Variance in Kernel's Feature Space: ", exp_var)
@@ -1468,9 +1549,9 @@ def problem3_2_KPCA(preprocessed_data:dict, d, seed:int):
         print("Reconstruction Error from KPCA: ", reconstruction_mse)
 
         # Explained variance stand in for KPCA 
-        K = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
+        kernel_matrix = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
         n = len(fit_idx)
-        total_kernel_variance = n - K.sum() / n          # trace of the centered kernel matrix
+        total_kernel_variance = n - kernel_matrix.sum() / n          # trace of the centered kernel matrix
         exp_var = dimension_reduction.eigenvalues_ / total_kernel_variance
         cum_exp_var = np.cumsum(exp_var)                  # the cumulative curve; stays below 1
         print("Explained Variance in Kernel's Feature Space: ", exp_var)
@@ -1543,13 +1624,13 @@ def problem3_2_KPCA(preprocessed_data:dict, d, seed:int):
         Z_te = dimension_reduction.transform(X_te)
 
         X_hat = dimension_reduction.inverse_transform(Z_te)
-        reconstruction_mse = np.mean((X_te.to_numpy() - X_hat) **2)
+        reconstruction_mse = np.mean((X_te - X_hat) **2)
         print("Reconstruction Error from KPCA: ", reconstruction_mse)
 
         # Explained variance stand in for KPCA 
-        K = rbf_kernel(X_tr.iloc[fit_idx], gamma=dimension_reduction.gamma_)
+        kernel_matrix = rbf_kernel(X_tr[fit_idx], gamma=dimension_reduction.gamma_)
         n = len(fit_idx)
-        total_kernel_variance = n - K.sum() / n          # trace of the centered kernel matrix
+        total_kernel_variance = n - kernel_matrix.sum() / n          # trace of the centered kernel matrix
         exp_var = dimension_reduction.eigenvalues_ / total_kernel_variance
         cum_exp_var = np.cumsum(exp_var)                  # the cumulative curve; stays below 1
         print("Explained Variance in Kernel's Feature Space: ", exp_var)
@@ -2074,15 +2155,57 @@ def _find_knee(ds, errors):
     line = y[0] + (y[-1] - y[0]) * x
     return int(ds[int(np.argmax(line - y))])
 
+def _cumulative_explained_variance(method, X_tr, max_d, seed):
+    """Cumulative explained-variance ratio for d = 1..max_d of PCA or KPCA, fitted once on the
+    TRAINING features (a component's ratio does not depend on how many components are kept).
+    KPCA uses the same 3000-row subsample and kernel-variance definition as the problem3_*_KPCA
+    functions: eigenvalues divided by the trace of the centered RBF kernel matrix."""
+    if method == "PCA":
+        reducer = PCA(n_components=max_d, random_state=seed).fit(X_tr)
+        ratios = reducer.explained_variance_ratio_
+    elif method == "KPCA":
+        reducer = KernelPCA(n_components=max_d, kernel="rbf", eigen_solver="randomized", random_state=seed)
+        rng = np.random.default_rng(seed=seed)
+        fit_idx = rng.choice(len(X_tr), size=min(3000, len(X_tr)), replace=False)
+        reducer.fit(X_tr.iloc[fit_idx])
+        n = len(fit_idx)
+        kernel_matrix = rbf_kernel(X_tr.iloc[fit_idx], gamma=reducer.gamma_)
+        total_kernel_variance = n - kernel_matrix.sum() / n          # trace of the centered kernel matrix
+        ratios = reducer.eigenvalues_ / total_kernel_variance
+    else:
+        raise ValueError(f"Explained variance is only defined here for PCA and KPCA, not {method}")
+    return np.cumsum(ratios)
+
 def problem3_reconstruction_curve(preprocessed_data:dict, seed:int, cities=("amhst", "davis6"), ds=(1, 2, 3, 5, 8, 12, 15)):
-    """Held-out reconstruction MSE vs d for PCA, KPCA, AE and VAE, used to choose d at the knee.
+    """Curves vs d used to choose d at the knee, as two plots per feature set and city:
+         PCA / KPCA - cumulative explained-variance ratio of the first d components (higher keeps more)
+         AE / VAE   - held-out reconstruction MSE on the test features (lower keeps more)
     Runs for both feature sets used in Problem 3.1: the sky-condition features (GHI and Clearsky GHI
     removed) and the output-power features (Output Power removed). AE/VAE retrain once per d, so
-    only a few cities are run by default."""
+    only a few cities are run by default. For the variance curves the knee is found on 1 - ratio."""
     feature_sets = {
         "Sky-Condition": _problem1_1_preprocess,
         "Output-Power": _problem1_2_preprocess,
     }
+    variance_methods, mse_methods = ["PCA", "KPCA"], ["AE", "VAE"]
+
+    def plot_curves(ds_, curves, knees, ylabel, title, path, ref_line=None):
+        fig, ax = plt.subplots(figsize=(6.5, 4.3))
+        for method, values in curves.items():
+            line, = ax.plot(ds_, values, marker="o", label=f"{method} (knee d={knees[method]})")
+            ax.scatter([knees[method]], [values[ds_.index(knees[method])]], s=120,
+                       facecolors="none", edgecolors=line.get_color(), linewidths=2)
+        if ref_line is not None:
+            ax.axhline(ref_line, color="grey", linestyle=":", linewidth=1, label=f"{ref_line:.0%} of variance")
+        ax.set_xlabel("Number of components d")
+        ax.set_ylabel(ylabel)
+        ax.set_title(title, fontsize=10)
+        ax.set_xticks(ds_)
+        ax.legend()
+        fig.tight_layout()
+        fig.savefig(path, dpi=150)
+        plt.close(fig)
+
     for task, preprocess in feature_sets.items():
         save_dir = f"results/Problem3_Curves/{task}"
         os.makedirs(save_dir, exist_ok=True)
@@ -2090,35 +2213,62 @@ def problem3_reconstruction_curve(preprocessed_data:dict, seed:int, cities=("amh
         for city in cities:
             X_tr, _, X_te, _ = preprocess(preprocessed_data[city].copy())
             valid_ds = [d for d in ds if d < X_tr.shape[1]]
-            curves, knees = {}, {}
-            for method in REDUCTION_METHODS:
-                curves[method] = [_reduce_features(method, X_tr, X_te, d, seed)[2] for d in valid_ds]
-                knees[method] = _find_knee(valid_ds, curves[method])
-                print(f"{task} {city} {method}: knee at d={knees[method]}")
+            evr, mse, knees = {}, {}, {}
+            for method in variance_methods:
+                cumulative = _cumulative_explained_variance(method, X_tr, max(valid_ds), seed)
+                evr[method] = [float(cumulative[d - 1]) for d in valid_ds]
+                knees[method] = _find_knee(valid_ds, [1 - v for v in evr[method]])
+            for method in mse_methods:
+                mse[method] = [_reduce_features(method, X_tr, X_te, d, seed)[2] for d in valid_ds]
+                knees[method] = _find_knee(valid_ds, mse[method])
+            print(f"{task} {city}: knees " + ", ".join(f"{m} d={k}" for m, k in knees.items()))
 
-            fig, ax = plt.subplots(figsize=(7, 4.5))
-            for method in REDUCTION_METHODS:
-                line, = ax.plot(valid_ds, curves[method], marker="o", label=f"{method} (knee d={knees[method]})")
-                ax.scatter([knees[method]], [curves[method][valid_ds.index(knees[method])]], s=120,
-                           facecolors="none", edgecolors=line.get_color(), linewidths=2)
-            ax.set_xlabel("Number of components d")
-            ax.set_ylabel("Held-out reconstruction MSE (standardized features)")
-            ax.set_title(f"Problem 3: reconstruction error vs d - {task}, {city} (seed {seed})")
-            ax.set_xticks(valid_ds)
-            ax.legend()
-            fig.tight_layout()
-            plot_path = os.path.join(save_dir, f"3_recon-vs-d_{task}_{city}_seed({seed}).png")
-            fig.savefig(plot_path, dpi=150)
-            plt.close(fig)
+            evr_path = os.path.join(save_dir, f"3_explained-variance-vs-d_{task}_{city}_seed({seed}).png")
+            plot_curves(valid_ds, evr, knees, "Cumulative explained-variance ratio",
+                        f"Problem 3: PCA / KPCA explained variance vs d - {task}, {city} (seed {seed})",
+                        evr_path, ref_line=0.9)
+            mse_path = os.path.join(save_dir, f"3_recon-vs-d_{task}_{city}_seed({seed}).png")
+            plot_curves(valid_ds, mse, knees, "Held-out reconstruction MSE (standardized features)",
+                        f"Problem 3: AE / VAE reconstruction error vs d - {task}, {city} (seed {seed})", mse_path)
 
             task_results.append({
                 "city": city,
                 "d values": valid_ds,
-                "reconstruction mse": curves,
+                "explained variance ratio": evr,
+                "reconstruction mse": mse,
                 "knee d": knees,
-                "plot": plot_path,
+                "explained variance plot": evr_path,
+                "reconstruction plot": mse_path,
             })
-        _save_json({"problem": "3", "part": f"Reconstruction error vs d ({task})", "results": task_results}, save_dir, "3_recon-vs-d", seed, city=task)
+        _save_json({"problem": "3", "part": f"Explained variance (PCA/KPCA) and reconstruction error (AE/VAE) vs d ({task})",
+                    "results": task_results}, save_dir, "3_recon-vs-d", seed, city=task)
+
+def _plot_tsne_grid(embeddings, trust, labels, classes, colors, plot_path, title, n_cols=3):
+    """Draw the t-SNE maps on a grid of n_cols columns (2 rows for raw + 4 methods) so the figure
+    fits a report page. A spare grid slot, if any, holds the class legend."""
+    n = len(embeddings)
+    n_rows = int(np.ceil(n / n_cols))
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=(3.4 * n_cols, 3.4 * n_rows + 0.7))
+    axes = np.atleast_1d(axes).ravel()
+    for ax, (name, emb) in zip(axes, embeddings.items()):
+        for cls, color in zip(classes, colors):
+            mask = labels == cls
+            ax.scatter(emb[mask, 0], emb[mask, 1], s=3, alpha=0.5, color=color, label=cls)
+        ax.set_title(f"{name}\ntrustworthiness {trust[name]:.3f}", fontsize=10)
+        ax.set_xticks([]); ax.set_yticks([])
+    handles, names = axes[0].get_legend_handles_labels()
+    spare = axes[n:]
+    for ax in spare:
+        ax.axis("off")
+    if len(spare):
+        spare[0].legend(handles, names, markerscale=5, loc="center", title="Class", fontsize=10, frameon=False)
+    else:
+        axes[0].legend(markerscale=4, loc="best", fontsize=8)
+    fig.suptitle(title, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(plot_path, dpi=150)
+    plt.close(fig)
+
 
 def problem3_tsne(preprocessed_data:dict, d:int, seed:int, cities=("amhst", "davis6"), n_points=3000, n_neighbors=10):
     """2-D t-SNE maps of the TEST features: raw, and after each d-dimensional reduction.
@@ -2148,22 +2298,13 @@ def problem3_tsne(preprocessed_data:dict, d:int, seed:int, cities=("amhst", "dav
                 _, Z_te, _ = _reduce_features(method, X_tr, X_te, d, seed)
                 representations[f"{method} (d={d})"] = Z_te[sub]
 
-            fig, axes = plt.subplots(1, len(representations), figsize=(4.2 * len(representations), 4.4))
-            trust = {}
-            for ax, (name, Z) in zip(axes, representations.items()):
-                emb = TSNE(n_components=2, perplexity=30, init="pca", random_state=seed).fit_transform(Z)
-                trust[name] = float(trustworthiness(X_sub, emb, n_neighbors=n_neighbors))
-                for cls, color in zip(classes, colors):
-                    mask = Y_te[sub] == cls
-                    ax.scatter(emb[mask, 0], emb[mask, 1], s=3, alpha=0.5, color=color, label=cls)
-                ax.set_title(f"{name}\ntrustworthiness {trust[name]:.3f}")
-                ax.set_xticks([]); ax.set_yticks([])
-            axes[0].legend(markerscale=4, loc="best")
-            fig.suptitle(f"Problem 3: t-SNE of test features colored by {task} - {city} (seed {seed}, {len(sub)} points)")
-            fig.tight_layout()
+            embeddings, trust = {}, {}
+            for name, Z in representations.items():
+                embeddings[name] = TSNE(n_components=2, perplexity=30, init="pca", random_state=seed).fit_transform(Z)
+                trust[name] = float(trustworthiness(X_sub, embeddings[name], n_neighbors=n_neighbors))
             plot_path = os.path.join(save_dir, f"3_tsne_{task}_{city}_d{d}_seed({seed}).png")
-            fig.savefig(plot_path, dpi=150)
-            plt.close(fig)
+            _plot_tsne_grid(embeddings, trust, Y_te[sub], classes, colors, plot_path,
+                            f"Problem 3: t-SNE of test features colored by {task}\n{city}, seed {seed}, {len(sub)} points")
             print(f"t-SNE {task} {city}: " + ", ".join(f"{k}={v:.3f}" for k, v in trust.items()))
 
             task_results.append({"city": city, "points": int(len(sub)), "trustworthiness": trust, "plot": plot_path})
@@ -2786,8 +2927,8 @@ def problem5_1(preprocessed_data:dict, seed:int):
             "Few-shot Results": {
                 "mean balanced accuracy RF": np.mean(fewshot_rfmetrics),
                 "std balanced accuracy RF": np.std(fewshot_rfmetrics),
-                "mean balanced accuracy MLP": np.mean(fewshot_rfmetrics),
-                "std balanced accuracy MLP": np.std(fewshot_rfmetrics),
+                "mean balanced accuracy MLP": np.mean(fewshot_mlpmetrics),
+                "std balanced accuracy MLP": np.std(fewshot_mlpmetrics),
             },
             "Output Recalibrate Results": {
                 "mean balanced accuracy": np.mean(or_metrics),
@@ -2969,8 +3110,8 @@ def problem5_2(preprocessed_data:dict, seed:int):
             "Few-shot Results": {
                 "mean balanced accuracy RF": np.mean(fewshot_rfmetrics),
                 "std balanced accuracy RF": np.std(fewshot_rfmetrics),
-                "mean balanced accuracy MLP": np.mean(fewshot_rfmetrics),
-                "std balanced accuracy MLP": np.std(fewshot_rfmetrics),
+                "mean balanced accuracy MLP": np.mean(fewshot_mlpmetrics),
+                "std balanced accuracy MLP": np.std(fewshot_mlpmetrics),
             },
             "Output Recalibrate Results": {
                 "mean balanced accuracy": np.mean(or_metrics),

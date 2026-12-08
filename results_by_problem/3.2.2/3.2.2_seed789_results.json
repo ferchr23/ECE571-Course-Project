@@ -1,0 +1,956 @@
+{
+    "problem": "3.2.2",
+    "seed": 789,
+    "results": {
+        "AE": {
+            "d2": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.40334081649780273,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 11.816092149064877,
+                                "normalized rmse": 0.23578017624092154,
+                                "mean absolute error": 8.806905695671741
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.920623672601174,
+                                "normalized rmse": 0.1979576977258829,
+                                "mean absolute error": 7.755329772241572
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.15009343624115,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 15.931544689947117,
+                                "normalized rmse": 0.33710751420109025,
+                                "mean absolute error": 14.2633899567864
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 14.645050448950746,
+                                "normalized rmse": 0.30988561676072696,
+                                "mean absolute error": 13.086536353159861
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.6151450276374817,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.69655369089877,
+                                "normalized rmse": 0.2790443376911056,
+                                "mean absolute error": 11.155563081859146
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 14.070397324986688,
+                                "normalized rmse": 0.2866607754920553,
+                                "mean absolute error": 11.051261024815329
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.27208900451660156,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.818272157914823,
+                                "normalized rmse": 0.19591535937350443,
+                                "mean absolute error": 7.9435622495291325
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 6.67963930137127,
+                                "normalized rmse": 0.13328658170863567,
+                                "mean absolute error": 5.212172983034138
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 0.9449852705001831,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 16.696248561195386,
+                                "normalized rmse": 0.3532884574902316,
+                                "mean absolute error": 14.995290283999786
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 14.33386070218942,
+                                "normalized rmse": 0.3033009192930814,
+                                "mean absolute error": 12.361921447236117
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.38978198170661926,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.0671384608967,
+                                "normalized rmse": 0.26622105674377283,
+                                "mean absolute error": 10.405798367253498
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.513545692362243,
+                                "normalized rmse": 0.25494253143496237,
+                                "mean absolute error": 9.419245653902676
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.04339589923620224,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 6.417036659982339,
+                                "normalized rmse": 0.12804656696544378,
+                                "mean absolute error": 5.0346037153819045
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 5.885790926446807,
+                                "normalized rmse": 0.11744600536689886,
+                                "mean absolute error": 4.470939714903012
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 0.11678135395050049,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.47665748427148,
+                                "normalized rmse": 0.20052371001248595,
+                                "mean absolute error": 7.0744059466616145
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 8.319304928808203,
+                                "normalized rmse": 0.17603441844537931,
+                                "mean absolute error": 6.429721746097558
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ AE",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.03963226452469826,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.025386419423384,
+                                "normalized rmse": 0.2653704288396224,
+                                "mean absolute error": 9.64128354263993
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.920432824734185,
+                                "normalized rmse": 0.26323217516068353,
+                                "mean absolute error": 9.298897744268123
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "KPCA": {
+            "d2": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.5694425521208214,
+                        "Explained Variance Ratio": [
+                            0.21060666019589203,
+                            0.10159578160349116
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 9.532248189279048,
+                                "normalized rmse": 0.1902079917528645,
+                                "mean absolute error": 7.24320915569811
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.453668090147684,
+                                "normalized rmse": 0.188639991995543,
+                                "mean absolute error": 6.97544177736661
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.2785305227523973,
+                        "Explained Variance Ratio": [
+                            0.21060666019589203,
+                            0.10159578160349116
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 17.800287707135027,
+                                "normalized rmse": 0.3766496506018609,
+                                "mean absolute error": 16.21735230533586
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 15.26784401680415,
+                                "normalized rmse": 0.3230637734056358,
+                                "mean absolute error": 13.869301460600925
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.7050827502723561,
+                        "Explained Variance Ratio": [
+                            0.21060666019589203,
+                            0.10159578160349116
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 14.32596631599043,
+                                "normalized rmse": 0.29186756556775234,
+                                "mean absolute error": 12.242872253246754
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 13.181177803388232,
+                                "normalized rmse": 0.26854441731420775,
+                                "mean absolute error": 10.795815361533297
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.4234543222253307,
+                        "Explained Variance Ratio": [
+                            0.21060666019589214,
+                            0.10159578160349106,
+                            0.087057219613096,
+                            0.048948609818145035,
+                            0.0426398468288522
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.532089072577305,
+                                "normalized rmse": 0.17025065815813928,
+                                "mean absolute error": 6.669979004813397
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.417962025190831,
+                                "normalized rmse": 0.14801919040436506,
+                                "mean absolute error": 5.688076839555769
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.2427824175426097,
+                        "Explained Variance Ratio": [
+                            0.21060666019589214,
+                            0.10159578160349106,
+                            0.087057219613096,
+                            0.048948609818145035,
+                            0.0426398468288522
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 17.8426427583265,
+                                "normalized rmse": 0.3775458729267449,
+                                "mean absolute error": 16.239506617544638
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 18.881914904335236,
+                                "normalized rmse": 0.39953661246504635,
+                                "mean absolute error": 17.151812092197428
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.5529299153576471,
+                        "Explained Variance Ratio": [
+                            0.21060666019589214,
+                            0.10159578160349106,
+                            0.087057219613096,
+                            0.048948609818145035,
+                            0.0426398468288522
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 15.596120144500913,
+                                "normalized rmse": 0.31774482212741123,
+                                "mean absolute error": 13.596631338252074
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 15.184382572627591,
+                                "normalized rmse": 0.30935635882205575,
+                                "mean absolute error": 13.024810381408349
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.3121361970007619,
+                        "Explained Variance Ratio": [
+                            0.2106066601958921,
+                            0.10159578160349095,
+                            0.08705721961309597,
+                            0.048948609818145035,
+                            0.04263984682885207,
+                            0.04017247117686495,
+                            0.033317361488143196,
+                            0.025751425823796695,
+                            0.02377441395809107,
+                            0.022330199279349296
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 8.868649516971866,
+                                "normalized rmse": 0.17696643862887235,
+                                "mean absolute error": 7.247100581495127
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 7.492609978262058,
+                                "normalized rmse": 0.14950872749574184,
+                                "mean absolute error": 5.800451042876984
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.1805596661778923,
+                        "Explained Variance Ratio": [
+                            0.2106066601958921,
+                            0.10159578160349095,
+                            0.08705721961309597,
+                            0.048948609818145035,
+                            0.04263984682885207,
+                            0.04017247117686495,
+                            0.033317361488143196,
+                            0.025751425823796695,
+                            0.02377441395809107,
+                            0.022330199279349296
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 16.06121466001996,
+                                "normalized rmse": 0.33985129844351647,
+                                "mean absolute error": 14.493118574128474
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 17.537429540191553,
+                                "normalized rmse": 0.3710876373149959,
+                                "mean absolute error": 15.855339593861197
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ KPCA",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.47570723610039567,
+                        "Explained Variance Ratio": [
+                            0.2106066601958921,
+                            0.10159578160349095,
+                            0.08705721961309597,
+                            0.048948609818145035,
+                            0.04263984682885207,
+                            0.04017247117686495,
+                            0.033317361488143196,
+                            0.025751425823796695,
+                            0.02377441395809107,
+                            0.022330199279349296
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 15.7324541589839,
+                                "normalized rmse": 0.32052239929278636,
+                                "mean absolute error": 13.643807162670871
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 15.730251638506207,
+                                "normalized rmse": 0.32047752662760215,
+                                "mean absolute error": 13.16033144932034
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "PCA": {
+            "d2": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.49430722801543364,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.017352590971699,
+                                "normalized rmse": 0.2597503175643753,
+                                "mean absolute error": 10.680037323134039
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.73489111262751,
+                                "normalized rmse": 0.23415987788503378,
+                                "mean absolute error": 9.40622691253577
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.1518770266308163,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 17.136908369910994,
+                                "normalized rmse": 0.362612709194348,
+                                "mean absolute error": 15.400598558473494
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 16.08225154182702,
+                                "normalized rmse": 0.34029643361844997,
+                                "mean absolute error": 14.259814244444167
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.6557966576480031,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.55607076905293,
+                                "normalized rmse": 0.25580890863671796,
+                                "mean absolute error": 9.849083239012286
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.948438629266027,
+                                "normalized rmse": 0.2638027465141392,
+                                "mean absolute error": 10.011909385784511
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.30322676197494725,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066,
+                            0.13597903072217396,
+                            0.0672270735365929,
+                            0.060564025397806885
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 10.180325504887865,
+                                "normalized rmse": 0.20313982926431137,
+                                "mean absolute error": 8.288159743266394
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.973230038109804,
+                                "normalized rmse": 0.19900741348423545,
+                                "mean absolute error": 7.711576390954377
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.0567576595182462,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066,
+                            0.13597903072217396,
+                            0.0672270735365929,
+                            0.060564025397806885
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 17.804421942485554,
+                                "normalized rmse": 0.37673712999128994,
+                                "mean absolute error": 15.892641028982025
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 16.26506356056689,
+                                "normalized rmse": 0.34416469036334474,
+                                "mean absolute error": 14.364266175456338
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.46141156166579833,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066,
+                            0.13597903072217396,
+                            0.0672270735365929,
+                            0.060564025397806885
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.752675162302582,
+                                "normalized rmse": 0.2801877186591613,
+                                "mean absolute error": 11.202378176878426
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 13.719219269433562,
+                                "normalized rmse": 0.2795061108855428,
+                                "mean absolute error": 11.05173866909844
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.08874276946947521,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066,
+                            0.13597903072217396,
+                            0.0672270735365929,
+                            0.060564025397806885,
+                            0.05036321039654949,
+                            0.03850711089240341,
+                            0.029194814062272936,
+                            0.022759773007720967,
+                            0.018331056266338373
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 7.045934341129274,
+                                "normalized rmse": 0.1405956910098146,
+                                "mean absolute error": 5.472487761222799
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 5.535006656984603,
+                                "normalized rmse": 0.11044640043550985,
+                                "mean absolute error": 4.1247899370647625
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 0.4692294491687895,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066,
+                            0.13597903072217396,
+                            0.0672270735365929,
+                            0.060564025397806885,
+                            0.05036321039654949,
+                            0.03850711089240341,
+                            0.029194814062272936,
+                            0.022759773007720967,
+                            0.018331056266338373
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 10.636337102859622,
+                                "normalized rmse": 0.22506224165522115,
+                                "mean absolute error": 8.05401200887309
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 11.078557896983305,
+                                "normalized rmse": 0.23441952342144778,
+                                "mean absolute error": 9.177875712507333
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ PCA",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.1174931388413622,
+                        "Explained Variance Ratio": [
+                            0.3394810670126789,
+                            0.1614672508617066,
+                            0.13597903072217396,
+                            0.0672270735365929,
+                            0.060564025397806885,
+                            0.05036321039654949,
+                            0.03850711089240341,
+                            0.029194814062272936,
+                            0.022759773007720967,
+                            0.018331056266338373
+                        ],
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.71914585081147,
+                                "normalized rmse": 0.2591312902525746,
+                                "mean absolute error": 9.441196390880283
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.187052919057454,
+                                "normalized rmse": 0.24829078810274688,
+                                "mean absolute error": 8.929899419668628
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "VAE": {
+            "d2": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.409820020198822,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 14.306062922431007,
+                                "normalized rmse": 0.28546544784956174,
+                                "mean absolute error": 11.553073006909973
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 10.645745831614642,
+                                "normalized rmse": 0.21242690025845823,
+                                "mean absolute error": 8.283021848607364
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.09588623046875,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 18.466194743717406,
+                                "normalized rmse": 0.39074007749768785,
+                                "mean absolute error": 16.692898229332272
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 16.122288396418988,
+                                "normalized rmse": 0.3411436034811718,
+                                "mean absolute error": 14.378316785746206
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.6089881062507629,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.158123205208025,
+                                "normalized rmse": 0.2680747184961609,
+                                "mean absolute error": 10.67021274592684
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 13.63306261353316,
+                                "normalized rmse": 0.2777508133467624,
+                                "mean absolute error": 10.573606265023919
+                            }
+                        ]
+                    }
+                }
+            },
+            "d5": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.3687886595726013,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 14.193954552680824,
+                                "normalized rmse": 0.2832284196642431,
+                                "mean absolute error": 11.647251853316542
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 9.095560147391064,
+                                "normalized rmse": 0.18149424932603345,
+                                "mean absolute error": 7.005960196905249
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.0674387216567993,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 17.88362065423084,
+                                "normalized rmse": 0.3784129549890523,
+                                "mean absolute error": 16.0121730270816
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 15.277412410243175,
+                                "normalized rmse": 0.3232662382255828,
+                                "mean absolute error": 13.192436321797354
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.5690184235572815,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.58348660608406,
+                                "normalized rmse": 0.2563674603906298,
+                                "mean absolute error": 9.861447130755307
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.812880751899293,
+                                "normalized rmse": 0.2610409818423628,
+                                "mean absolute error": 9.713449482559614
+                            }
+                        ]
+                    }
+                }
+            },
+            "d10": {
+                "Cross-City": {
+                    "davis6-huron6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "huron6",
+                        "Reconstruction MSE": 0.36977624893188477,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 12.342115288183471,
+                                "normalized rmse": 0.24627652536240333,
+                                "mean absolute error": 10.021995626674281
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 8.24365430898875,
+                                "normalized rmse": 0.16449518515276837,
+                                "mean absolute error": 6.402554379744191
+                            }
+                        ]
+                    },
+                    "davis6-lajolla6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "lajolla6",
+                        "Reconstruction MSE": 1.0494943857192993,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 16.51785643385907,
+                                "normalized rmse": 0.34951372454563917,
+                                "mean absolute error": 14.885201358297357
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 15.491420571265365,
+                                "normalized rmse": 0.32779459756455265,
+                                "mean absolute error": 13.792513091910783
+                            }
+                        ]
+                    },
+                    "davis6-sntbarb6": {
+                        "problem": "3.2.2",
+                        "part": "Cross-city Regression w/ VAE",
+                        "training city": "davis6",
+                        "target city": "sntbarb6",
+                        "Reconstruction MSE": 0.5766935348510742,
+                        "results": [
+                            {
+                                "model": "Linear Regression",
+                                "rmse": 13.432052700733417,
+                                "normalized rmse": 0.27365557309491545,
+                                "mean absolute error": 10.638043830104603
+                            },
+                            {
+                                "model": "Multi Layer Perceptron Regressor",
+                                "rmse": 12.316444828488873,
+                                "normalized rmse": 0.250926931506753,
+                                "mean absolute error": 9.389155896224063
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "problem": "3_tsne",
+    "seed": 42,
+    "results": {
+        "d5": {
+            "Output-Power": {
+                "problem": "3",
+                "part": "t-SNE (Output-Power)",
+                "d": 5,
+                "n_neighbors": 10,
+                "results": [
+                    {
+                        "city": "amhst",
+                        "points": 3000,
+                        "trustworthiness": {
+                            "Raw features": 0.9968503378567041,
+                            "PCA (d=5)": 0.9883237504886357,
+                            "KPCA (d=5)": 0.9892625118668678,
+                            "AE (d=5)": 0.9904745071759647,
+                            "VAE (d=5)": 0.9672413916345564
+                        },
+                        "plot": "results/Problem3_TSNE/d5/Output-Power\\3_tsne_Output-Power_amhst_d5_seed(42).png"
+                    },
+                    {
+                        "city": "davis6",
+                        "points": 3000,
+                        "trustworthiness": {
+                            "Raw features": 0.9944537108393365,
+                            "PCA (d=5)": 0.9777903613112191,
+                            "KPCA (d=5)": 0.9727577483665606,
+                            "AE (d=5)": 0.9759483777293796,
+                            "VAE (d=5)": 0.9539286200927012
+                        },
+                        "plot": "results/Problem3_TSNE/d5/Output-Power\\3_tsne_Output-Power_davis6_d5_seed(42).png"
+                    }
+                ]
+            },
+            "Sky-Condition": {
+                "problem": "3",
+                "part": "t-SNE (Sky-Condition)",
+                "d": 5,
+                "n_neighbors": 10,
+                "results": [
+                    {
+                        "city": "amhst",
+                        "points": 3000,
+                        "trustworthiness": {
+                            "Raw features": 0.996620930362428,
+                            "PCA (d=5)": 0.9872251968503937,
+                            "KPCA (d=5)": 0.9885539621377115,
+                            "AE (d=5)": 0.9845434076059641,
+                            "VAE (d=5)": 0.9346614284916513
+                        },
+                        "plot": "results/Problem3_TSNE/d5/Sky-Condition\\3_tsne_Sky-Condition_amhst_d5_seed(42).png"
+                    },
+                    {
+                        "city": "davis6",
+                        "points": 3000,
+                        "trustworthiness": {
+                            "Raw features": 0.994535868654716,
+                            "PCA (d=5)": 0.9770406879991065,
+                            "KPCA (d=5)": 0.9719302507399341,
+                            "AE (d=5)": 0.9814237560730441,
+                            "VAE (d=5)": 0.9586176690679622
+                        },
+                        "plot": "results/Problem3_TSNE/d5/Sky-Condition\\3_tsne_Sky-Condition_davis6_d5_seed(42).png"
+                    }
+                ]
+            }
+        }
+    }
+}

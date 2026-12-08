@@ -1,0 +1,2287 @@
+{
+    "problem": "1.2",
+    "seed": 42,
+    "results": {
+        "problem": "1.2",
+        "part": "Output Power Classifier",
+        "results": [
+            {
+                "city": "amhst",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.6998084225337835,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_amhst_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    509,
+                                    188,
+                                    31
+                                ],
+                                [
+                                    138,
+                                    554,
+                                    450
+                                ],
+                                [
+                                    2,
+                                    95,
+                                    1046
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.685003274394237,
+                                "recall": 0.9151356080489939,
+                                "f1-score": 0.7835205992509363,
+                                "support": 1143.0
+                            },
+                            "Low": {
+                                "precision": 0.7842835130970724,
+                                "recall": 0.6991758241758241,
+                                "f1-score": 0.739288307915759,
+                                "support": 728.0
+                            },
+                            "Medium": {
+                                "precision": 0.6618876941457587,
+                                "recall": 0.4851138353765324,
+                                "f1-score": 0.5598787266296109,
+                                "support": 1142.0
+                            },
+                            "accuracy": 0.6999668104878858,
+                            "macro avg": {
+                                "precision": 0.7103914938790227,
+                                "recall": 0.6998084225337835,
+                                "f1-score": 0.6942292112654354,
+                                "support": 3013.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.700229965775552,
+                                "recall": 0.6999668104878858,
+                                "f1-score": 0.6880675203841715,
+                                "support": 3013.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7100096261654931,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_amhst_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    537,
+                                    156,
+                                    35
+                                ],
+                                [
+                                    136,
+                                    575,
+                                    431
+                                ],
+                                [
+                                    13,
+                                    114,
+                                    1016
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.6855600539811066,
+                                "recall": 0.8888888888888888,
+                                "f1-score": 0.7740952380952381,
+                                "support": 1143.0
+                            },
+                            "Low": {
+                                "precision": 0.782798833819242,
+                                "recall": 0.7376373626373627,
+                                "f1-score": 0.7595473833097596,
+                                "support": 728.0
+                            },
+                            "Medium": {
+                                "precision": 0.6804733727810651,
+                                "recall": 0.5035026269702276,
+                                "f1-score": 0.5787619526925013,
+                                "support": 1142.0
+                            },
+                            "accuracy": 0.7062728177895785,
+                            "macro avg": {
+                                "precision": 0.7162774201938046,
+                                "recall": 0.7100096261654931,
+                                "f1-score": 0.7041348580324996,
+                                "support": 3013.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7071268783394589,
+                                "recall": 0.7062728177895785,
+                                "f1-score": 0.6965441427703944,
+                                "support": 3013.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.7511427800497951,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_amhst_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    558,
+                                    144,
+                                    26
+                                ],
+                                [
+                                    94,
+                                    660,
+                                    388
+                                ],
+                                [
+                                    2,
+                                    102,
+                                    1039
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7150722642807984,
+                                "recall": 0.9090113735783028,
+                                "f1-score": 0.800462249614792,
+                                "support": 1143.0
+                            },
+                            "Low": {
+                                "precision": 0.8532110091743119,
+                                "recall": 0.7664835164835165,
+                                "f1-score": 0.8075253256150506,
+                                "support": 728.0
+                            },
+                            "Medium": {
+                                "precision": 0.7284768211920529,
+                                "recall": 0.5779334500875657,
+                                "f1-score": 0.64453125,
+                                "support": 1142.0
+                            },
+                            "accuracy": 0.7490872884168602,
+                            "macro avg": {
+                                "precision": 0.765586698215721,
+                                "recall": 0.7511427800497951,
+                                "f1-score": 0.7508396084099475,
+                                "support": 3013.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7535299510631185,
+                                "recall": 0.7490872884168602,
+                                "f1-score": 0.7430672007492413,
+                                "support": 3013.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.6632787890096521,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_amhst_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    491,
+                                    194,
+                                    43
+                                ],
+                                [
+                                    163,
+                                    555,
+                                    424
+                                ],
+                                [
+                                    46,
+                                    149,
+                                    948
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.669964664310954,
+                                "recall": 0.8293963254593176,
+                                "f1-score": 0.7412040656763096,
+                                "support": 1143.0
+                            },
+                            "Low": {
+                                "precision": 0.7014285714285714,
+                                "recall": 0.6744505494505495,
+                                "f1-score": 0.6876750700280112,
+                                "support": 728.0
+                            },
+                            "Medium": {
+                                "precision": 0.6180400890868597,
+                                "recall": 0.4859894921190893,
+                                "f1-score": 0.5441176470588235,
+                                "support": 1142.0
+                            },
+                            "accuracy": 0.6617988715565881,
+                            "macro avg": {
+                                "precision": 0.6631444416087952,
+                                "recall": 0.6632787890096521,
+                                "f1-score": 0.6576655942543814,
+                                "support": 3013.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.6578862904230383,
+                                "recall": 0.6617988715565881,
+                                "f1-score": 0.6535698808461966,
+                                "support": 3013.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "davis3",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8759468570632266,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis3_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    743,
+                                    79,
+                                    3
+                                ],
+                                [
+                                    94,
+                                    645,
+                                    104
+                                ],
+                                [
+                                    3,
+                                    48,
+                                    1295
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9236804564907275,
+                                "recall": 0.962109955423477,
+                                "f1-score": 0.9425036390101892,
+                                "support": 1346.0
+                            },
+                            "Low": {
+                                "precision": 0.8845238095238095,
+                                "recall": 0.9006060606060606,
+                                "f1-score": 0.8924924924924925,
+                                "support": 825.0
+                            },
+                            "Medium": {
+                                "precision": 0.8354922279792746,
+                                "recall": 0.7651245551601423,
+                                "f1-score": 0.7987616099071208,
+                                "support": 843.0
+                            },
+                            "accuracy": 0.8901791639017916,
+                            "macro avg": {
+                                "precision": 0.8812321646646039,
+                                "recall": 0.8759468570632266,
+                                "f1-score": 0.8779192471366009,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.888296610975511,
+                                "recall": 0.8901791639017916,
+                                "f1-score": 0.8886105645539892,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8835291272328387,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis3_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    752,
+                                    71,
+                                    2
+                                ],
+                                [
+                                    80,
+                                    665,
+                                    98
+                                ],
+                                [
+                                    9,
+                                    58,
+                                    1279
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9274836838288615,
+                                "recall": 0.950222882615156,
+                                "f1-score": 0.9387155963302752,
+                                "support": 1346.0
+                            },
+                            "Low": {
+                                "precision": 0.8941736028537456,
+                                "recall": 0.9115151515151515,
+                                "f1-score": 0.9027611044417767,
+                                "support": 825.0
+                            },
+                            "Medium": {
+                                "precision": 0.8375314861460957,
+                                "recall": 0.7888493475682088,
+                                "f1-score": 0.8124618204031765,
+                                "support": 843.0
+                            },
+                            "accuracy": 0.8944923689449237,
+                            "macro avg": {
+                                "precision": 0.8863962576095675,
+                                "recall": 0.8835291272328387,
+                                "f1-score": 0.8846461737250761,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8932068027900286,
+                                "recall": 0.8944923689449237,
+                                "f1-score": 0.8935615190527187,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9433200170471537,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis3_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    788,
+                                    36,
+                                    1
+                                ],
+                                [
+                                    31,
+                                    755,
+                                    57
+                                ],
+                                [
+                                    7,
+                                    21,
+                                    1318
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9578488372093024,
+                                "recall": 0.9791976225854383,
+                                "f1-score": 0.9684055841293167,
+                                "support": 1346.0
+                            },
+                            "Low": {
+                                "precision": 0.9539951573849879,
+                                "recall": 0.9551515151515152,
+                                "f1-score": 0.9545729860690491,
+                                "support": 825.0
+                            },
+                            "Medium": {
+                                "precision": 0.9298029556650246,
+                                "recall": 0.8956109134045077,
+                                "f1-score": 0.9123867069486404,
+                                "support": 843.0
+                            },
+                            "accuracy": 0.9492368944923689,
+                            "macro avg": {
+                                "precision": 0.9472156500864383,
+                                "recall": 0.9433200170471537,
+                                "f1-score": 0.9451217590490021,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.9489497117956043,
+                                "recall": 0.9492368944923689,
+                                "f1-score": 0.9489511027547212,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.9129954860508551,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis3_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    786,
+                                    36,
+                                    3
+                                ],
+                                [
+                                    83,
+                                    691,
+                                    69
+                                ],
+                                [
+                                    8,
+                                    37,
+                                    1301
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9475600873998543,
+                                "recall": 0.9665676077265973,
+                                "f1-score": 0.9569694740713498,
+                                "support": 1346.0
+                            },
+                            "Low": {
+                                "precision": 0.8962371721778791,
+                                "recall": 0.9527272727272728,
+                                "f1-score": 0.9236192714453584,
+                                "support": 825.0
+                            },
+                            "Medium": {
+                                "precision": 0.9044502617801047,
+                                "recall": 0.8196915776986952,
+                                "f1-score": 0.8599875544492844,
+                                "support": 843.0
+                            },
+                            "accuracy": 0.9216987392169874,
+                            "macro avg": {
+                                "precision": 0.9160825071192793,
+                                "recall": 0.9129954860508551,
+                                "f1-score": 0.9135254333219976,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.9214542519467759,
+                                "recall": 0.9216987392169874,
+                                "f1-score": 0.9207154344536179,
+                                "support": 3014.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "davis6",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8662434679682708,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis6_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    2056,
+                                    143,
+                                    2
+                                ],
+                                [
+                                    325,
+                                    1451,
+                                    204
+                                ],
+                                [
+                                    6,
+                                    120,
+                                    1721
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8930980799169694,
+                                "recall": 0.9317812669193286,
+                                "f1-score": 0.9120296767355591,
+                                "support": 1847.0
+                            },
+                            "Low": {
+                                "precision": 0.8613322161709258,
+                                "recall": 0.9341208541572013,
+                                "f1-score": 0.8962510897994769,
+                                "support": 2201.0
+                            },
+                            "Medium": {
+                                "precision": 0.8465577596266044,
+                                "recall": 0.7328282828282828,
+                                "f1-score": 0.7855982674607471,
+                                "support": 1980.0
+                            },
+                            "accuracy": 0.8672859986728599,
+                            "macro avg": {
+                                "precision": 0.8669960185714999,
+                                "recall": 0.8662434679682708,
+                                "f1-score": 0.8646263446652611,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8662124627504192,
+                                "recall": 0.8672859986728599,
+                                "f1-score": 0.8647398857251999,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8997818684606719,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis6_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    2041,
+                                    157,
+                                    3
+                                ],
+                                [
+                                    163,
+                                    1668,
+                                    149
+                                ],
+                                [
+                                    4,
+                                    126,
+                                    1717
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.918673087212413,
+                                "recall": 0.9296155928532756,
+                                "f1-score": 0.9241119483315393,
+                                "support": 1847.0
+                            },
+                            "Low": {
+                                "precision": 0.9243659420289855,
+                                "recall": 0.927305770104498,
+                                "f1-score": 0.9258335223406668,
+                                "support": 2201.0
+                            },
+                            "Medium": {
+                                "precision": 0.8549461814454126,
+                                "recall": 0.8424242424242424,
+                                "f1-score": 0.8486390231493258,
+                                "support": 1980.0
+                            },
+                            "accuracy": 0.9001327140013271,
+                            "macro avg": {
+                                "precision": 0.8993284035622704,
+                                "recall": 0.8997818684606719,
+                                "f1-score": 0.8995281646071773,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8998195205290379,
+                                "recall": 0.9001327140013271,
+                                "f1-score": 0.899950168725253,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9462136967538607,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis6_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    2118,
+                                    81,
+                                    2
+                                ],
+                                [
+                                    84,
+                                    1807,
+                                    89
+                                ],
+                                [
+                                    4,
+                                    63,
+                                    1780
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.951362907536077,
+                                "recall": 0.9637249593936112,
+                                "f1-score": 0.9575040344271114,
+                                "support": 1847.0
+                            },
+                            "Low": {
+                                "precision": 0.9601087941976428,
+                                "recall": 0.9622898682417084,
+                                "f1-score": 0.9611980939414567,
+                                "support": 2201.0
+                            },
+                            "Medium": {
+                                "precision": 0.9261916965658636,
+                                "recall": 0.9126262626262627,
+                                "f1-score": 0.919358941745103,
+                                "support": 1980.0
+                            },
+                            "accuracy": 0.9464167219641673,
+                            "macro avg": {
+                                "precision": 0.9458877994331946,
+                                "recall": 0.9462136967538607,
+                                "f1-score": 0.946020356704557,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.9462883718395084,
+                                "recall": 0.9464167219641673,
+                                "f1-score": 0.946323434141892,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.9251293003339311,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_davis6_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    2091,
+                                    108,
+                                    2
+                                ],
+                                [
+                                    155,
+                                    1750,
+                                    75
+                                ],
+                                [
+                                    6,
+                                    102,
+                                    1739
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9575991189427313,
+                                "recall": 0.9415268002165674,
+                                "f1-score": 0.9494949494949495,
+                                "support": 1847.0
+                            },
+                            "Low": {
+                                "precision": 0.9285079928952042,
+                                "recall": 0.9500227169468424,
+                                "f1-score": 0.9391421513586347,
+                                "support": 2201.0
+                            },
+                            "Medium": {
+                                "precision": 0.8928571428571429,
+                                "recall": 0.8838383838383839,
+                                "f1-score": 0.8883248730964467,
+                                "support": 1980.0
+                            },
+                            "accuracy": 0.9256801592568016,
+                            "macro avg": {
+                                "precision": 0.9263214182316929,
+                                "recall": 0.9251293003339311,
+                                "f1-score": 0.9256539913166769,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.925711481072779,
+                                "recall": 0.9256801592568016,
+                                "f1-score": 0.9256224777021386,
+                                "support": 6028.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "huron3",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7969847323827333,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron3_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    663,
+                                    157,
+                                    6
+                                ],
+                                [
+                                    122,
+                                    624,
+                                    224
+                                ],
+                                [
+                                    2,
+                                    65,
+                                    1151
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.833454018826937,
+                                "recall": 0.944991789819376,
+                                "f1-score": 0.8857252789534437,
+                                "support": 1218.0
+                            },
+                            "Low": {
+                                "precision": 0.8424396442185514,
+                                "recall": 0.8026634382566586,
+                                "f1-score": 0.8220706757594545,
+                                "support": 826.0
+                            },
+                            "Medium": {
+                                "precision": 0.7375886524822695,
+                                "recall": 0.643298969072165,
+                                "f1-score": 0.6872246696035242,
+                                "support": 970.0
+                            },
+                            "accuracy": 0.8088918380889184,
+                            "macro avg": {
+                                "precision": 0.8044941051759192,
+                                "recall": 0.7969847323827333,
+                                "f1-score": 0.7983402081054741,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.805064078952732,
+                                "recall": 0.8088918380889184,
+                                "f1-score": 0.8043967144850771,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8364518917080571,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron3_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    653,
+                                    163,
+                                    10
+                                ],
+                                [
+                                    50,
+                                    749,
+                                    171
+                                ],
+                                [
+                                    2,
+                                    63,
+                                    1153
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8643178410794603,
+                                "recall": 0.9466338259441708,
+                                "f1-score": 0.9036050156739812,
+                                "support": 1218.0
+                            },
+                            "Low": {
+                                "precision": 0.926241134751773,
+                                "recall": 0.7905569007263923,
+                                "f1-score": 0.8530372305682561,
+                                "support": 826.0
+                            },
+                            "Medium": {
+                                "precision": 0.7682051282051282,
+                                "recall": 0.7721649484536083,
+                                "f1-score": 0.7701799485861183,
+                                "support": 970.0
+                            },
+                            "accuracy": 0.8477106834771069,
+                            "macro avg": {
+                                "precision": 0.8529213680121206,
+                                "recall": 0.8364518917080571,
+                                "f1-score": 0.8422740649427851,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8503560989046853,
+                                "recall": 0.8477106834771069,
+                                "f1-score": 0.8468063077866036,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8912962617066444,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron3_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    704,
+                                    116,
+                                    6
+                                ],
+                                [
+                                    38,
+                                    828,
+                                    104
+                                ],
+                                [
+                                    2,
+                                    37,
+                                    1179
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9146625290923196,
+                                "recall": 0.9679802955665024,
+                                "f1-score": 0.9405664140406861,
+                                "support": 1218.0
+                            },
+                            "Low": {
+                                "precision": 0.946236559139785,
+                                "recall": 0.8523002421307506,
+                                "f1-score": 0.8968152866242038,
+                                "support": 826.0
+                            },
+                            "Medium": {
+                                "precision": 0.8440366972477065,
+                                "recall": 0.8536082474226804,
+                                "f1-score": 0.8487954894925679,
+                                "support": 970.0
+                            },
+                            "accuracy": 0.8994691439946915,
+                            "macro avg": {
+                                "precision": 0.9016452618266037,
+                                "recall": 0.8912962617066444,
+                                "f1-score": 0.8953923967191525,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.9005859172575259,
+                                "recall": 0.8994691439946915,
+                                "f1-score": 0.899041454499316,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8848934684950279,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron3_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    716,
+                                    103,
+                                    7
+                                ],
+                                [
+                                    71,
+                                    812,
+                                    87
+                                ],
+                                [
+                                    2,
+                                    58,
+                                    1158
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9249201277955271,
+                                "recall": 0.9507389162561576,
+                                "f1-score": 0.9376518218623482,
+                                "support": 1218.0
+                            },
+                            "Low": {
+                                "precision": 0.9074778200253485,
+                                "recall": 0.8668280871670703,
+                                "f1-score": 0.886687306501548,
+                                "support": 826.0
+                            },
+                            "Medium": {
+                                "precision": 0.8345323741007195,
+                                "recall": 0.8371134020618557,
+                                "f1-score": 0.835820895522388,
+                                "support": 970.0
+                            },
+                            "accuracy": 0.8911745189117452,
+                            "macro avg": {
+                                "precision": 0.888976773973865,
+                                "recall": 0.8848934684950279,
+                                "f1-score": 0.8867200079620948,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8910503642579919,
+                                "recall": 0.8911745189117452,
+                                "f1-score": 0.8909123765279812,
+                                "support": 3014.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "huron6",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.8049689999754687,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron6_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1849,
+                                    341,
+                                    5
+                                ],
+                                [
+                                    328,
+                                    1413,
+                                    368
+                                ],
+                                [
+                                    3,
+                                    165,
+                                    1556
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8066355624675998,
+                                "recall": 0.9025522041763341,
+                                "f1-score": 0.8519025458527237,
+                                "support": 1724.0
+                            },
+                            "Low": {
+                                "precision": 0.8481651376146789,
+                                "recall": 0.8423690205011389,
+                                "f1-score": 0.8452571428571428,
+                                "support": 2195.0
+                            },
+                            "Medium": {
+                                "precision": 0.7363210005211047,
+                                "recall": 0.6699857752489331,
+                                "f1-score": 0.7015888778550149,
+                                "support": 2109.0
+                            },
+                            "accuracy": 0.7992700729927007,
+                            "macro avg": {
+                                "precision": 0.7970405668677945,
+                                "recall": 0.8049689999754687,
+                                "f1-score": 0.7995828555216272,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7971571295383829,
+                                "recall": 0.7992700729927007,
+                                "f1-score": 0.796892893334066,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.8691347707522384,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron6_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1891,
+                                    293,
+                                    11
+                                ],
+                                [
+                                    183,
+                                    1704,
+                                    222
+                                ],
+                                [
+                                    2,
+                                    105,
+                                    1617
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.874054054054054,
+                                "recall": 0.9379350348027842,
+                                "f1-score": 0.9048684946838277,
+                                "support": 1724.0
+                            },
+                            "Low": {
+                                "precision": 0.9108863198458574,
+                                "recall": 0.861503416856492,
+                                "f1-score": 0.8855069070475299,
+                                "support": 2195.0
+                            },
+                            "Medium": {
+                                "precision": 0.8106565176022835,
+                                "recall": 0.8079658605974396,
+                                "f1-score": 0.8093089527428164,
+                                "support": 2109.0
+                            },
+                            "accuracy": 0.8646317186463172,
+                            "macro avg": {
+                                "precision": 0.865198963834065,
+                                "recall": 0.8691347707522384,
+                                "f1-score": 0.8665614514913913,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8652852118238324,
+                                "recall": 0.8646317186463172,
+                                "f1-score": 0.8643851239447324,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.9139465391386338,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron6_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1978,
+                                    211,
+                                    6
+                                ],
+                                [
+                                    108,
+                                    1855,
+                                    146
+                                ],
+                                [
+                                    2,
+                                    65,
+                                    1657
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9159756771697071,
+                                "recall": 0.9611368909512761,
+                                "f1-score": 0.9380130200962354,
+                                "support": 1724.0
+                            },
+                            "Low": {
+                                "precision": 0.9473180076628352,
+                                "recall": 0.9011389521640091,
+                                "f1-score": 0.9236516460424936,
+                                "support": 2195.0
+                            },
+                            "Medium": {
+                                "precision": 0.8704833411543876,
+                                "recall": 0.8795637743006164,
+                                "f1-score": 0.875,
+                                "support": 2109.0
+                            },
+                            "accuracy": 0.9107498341074983,
+                            "macro avg": {
+                                "precision": 0.9112590086623099,
+                                "recall": 0.9139465391386338,
+                                "f1-score": 0.9122215553795764,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.9114722064955378,
+                                "recall": 0.9107498341074983,
+                                "f1-score": 0.9107373606020542,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.8977438447312197,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_huron6_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1976,
+                                    216,
+                                    3
+                                ],
+                                [
+                                    165,
+                                    1796,
+                                    148
+                                ],
+                                [
+                                    4,
+                                    97,
+                                    1623
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.9148816234498309,
+                                "recall": 0.941415313225058,
+                                "f1-score": 0.9279588336192109,
+                                "support": 1724.0
+                            },
+                            "Low": {
+                                "precision": 0.9212121212121213,
+                                "recall": 0.9002277904328019,
+                                "f1-score": 0.9105990783410138,
+                                "support": 2195.0
+                            },
+                            "Medium": {
+                                "precision": 0.8515884305357989,
+                                "recall": 0.8515884305357989,
+                                "f1-score": 0.8515884305357989,
+                                "support": 2109.0
+                            },
+                            "accuracy": 0.8949900464499004,
+                            "macro avg": {
+                                "precision": 0.8958940583992504,
+                                "recall": 0.8977438447312197,
+                                "f1-score": 0.8967154474986746,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8950425555554272,
+                                "recall": 0.8949900464499004,
+                                "f1-score": 0.8949180501191183,
+                                "support": 6028.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "lajolla3",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.754241108193412,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla3_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    966,
+                                    140,
+                                    26
+                                ],
+                                [
+                                    172,
+                                    495,
+                                    266
+                                ],
+                                [
+                                    73,
+                                    42,
+                                    834
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7406749555950266,
+                                "recall": 0.8788198103266597,
+                                "f1-score": 0.803855421686747,
+                                "support": 949.0
+                            },
+                            "Low": {
+                                "precision": 0.7976878612716763,
+                                "recall": 0.8533568904593639,
+                                "f1-score": 0.8245838668373879,
+                                "support": 1132.0
+                            },
+                            "Medium": {
+                                "precision": 0.7311669128508124,
+                                "recall": 0.5305466237942122,
+                                "f1-score": 0.6149068322981367,
+                                "support": 933.0
+                            },
+                            "accuracy": 0.7614465826144659,
+                            "macro avg": {
+                                "precision": 0.7565099099058384,
+                                "recall": 0.754241108193412,
+                                "f1-score": 0.7477820402740906,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7591446322193184,
+                                "recall": 0.7614465826144659,
+                                "f1-score": 0.7531505663486421,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7686420742123207,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla3_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    987,
+                                    103,
+                                    42
+                                ],
+                                [
+                                    186,
+                                    518,
+                                    229
+                                ],
+                                [
+                                    42,
+                                    73,
+                                    834
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7547511312217194,
+                                "recall": 0.8788198103266597,
+                                "f1-score": 0.8120740019474196,
+                                "support": 949.0
+                            },
+                            "Low": {
+                                "precision": 0.8123456790123457,
+                                "recall": 0.8719081272084805,
+                                "f1-score": 0.8410737111205795,
+                                "support": 1132.0
+                            },
+                            "Medium": {
+                                "precision": 0.7463976945244957,
+                                "recall": 0.5551982851018221,
+                                "f1-score": 0.6367547633681623,
+                                "support": 933.0
+                            },
+                            "accuracy": 0.7760451227604512,
+                            "macro avg": {
+                                "precision": 0.7711648349195203,
+                                "recall": 0.7686420742123207,
+                                "f1-score": 0.7633008254787205,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.773796675900047,
+                                "recall": 0.7760451227604512,
+                                "f1-score": 0.7686947123620081,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8242801157064757,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla3_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1014,
+                                    90,
+                                    28
+                                ],
+                                [
+                                    132,
+                                    621,
+                                    180
+                                ],
+                                [
+                                    34,
+                                    50,
+                                    865
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8061509785647717,
+                                "recall": 0.9114857744994731,
+                                "f1-score": 0.8555885262116716,
+                                "support": 949.0
+                            },
+                            "Low": {
+                                "precision": 0.8593220338983051,
+                                "recall": 0.8957597173144877,
+                                "f1-score": 0.8771626297577855,
+                                "support": 1132.0
+                            },
+                            "Medium": {
+                                "precision": 0.8160315374507228,
+                                "recall": 0.6655948553054662,
+                                "f1-score": 0.7331759149940968,
+                                "support": 933.0
+                            },
+                            "accuracy": 0.8294625082946251,
+                            "macro avg": {
+                                "precision": 0.8271681833045998,
+                                "recall": 0.8242801157064757,
+                                "f1-score": 0.8219756903211847,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8291795771308476,
+                                "recall": 0.8294625082946251,
+                                "f1-score": 0.8257978556569947,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.765876414891839,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla3_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    956,
+                                    146,
+                                    30
+                                ],
+                                [
+                                    185,
+                                    583,
+                                    165
+                                ],
+                                [
+                                    40,
+                                    123,
+                                    786
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8012232415902141,
+                                "recall": 0.8282402528977871,
+                                "f1-score": 0.8145077720207254,
+                                "support": 949.0
+                            },
+                            "Low": {
+                                "precision": 0.8094834885690093,
+                                "recall": 0.8445229681978799,
+                                "f1-score": 0.8266320795503674,
+                                "support": 1132.0
+                            },
+                            "Medium": {
+                                "precision": 0.6842723004694836,
+                                "recall": 0.62486602357985,
+                                "f1-score": 0.6532212885154062,
+                                "support": 933.0
+                            },
+                            "accuracy": 0.7714001327140013,
+                            "macro avg": {
+                                "precision": 0.7649930102095689,
+                                "recall": 0.765876414891839,
+                                "f1-score": 0.7647870466954997,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7681228339971002,
+                                "recall": 0.7714001327140013,
+                                "f1-score": 0.7691343237835295,
+                                "support": 3014.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "lajolla6",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7587138417400473,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla6_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1598,
+                                    394,
+                                    63
+                                ],
+                                [
+                                    319,
+                                    1429,
+                                    509
+                                ],
+                                [
+                                    92,
+                                    139,
+                                    1485
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7219251336898396,
+                                "recall": 0.8653846153846154,
+                                "f1-score": 0.7871720116618076,
+                                "support": 1716.0
+                            },
+                            "Low": {
+                                "precision": 0.7954206072672971,
+                                "recall": 0.7776155717761557,
+                                "f1-score": 0.7864173228346457,
+                                "support": 2055.0
+                            },
+                            "Medium": {
+                                "precision": 0.7283384301732926,
+                                "recall": 0.6331413380593709,
+                                "f1-score": 0.6774117089357667,
+                                "support": 2257.0
+                            },
+                            "accuracy": 0.7485069674850697,
+                            "macro avg": {
+                                "precision": 0.7485613903768097,
+                                "recall": 0.7587138417400473,
+                                "f1-score": 0.7503336811440734,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7493816712420672,
+                                "recall": 0.7485069674850697,
+                                "f1-score": 0.7458183472967626,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.776920476483717,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla6_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1680,
+                                    329,
+                                    46
+                                ],
+                                [
+                                    312,
+                                    1478,
+                                    467
+                                ],
+                                [
+                                    58,
+                                    185,
+                                    1473
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7416918429003021,
+                                "recall": 0.8583916083916084,
+                                "f1-score": 0.7957860615883307,
+                                "support": 1716.0
+                            },
+                            "Low": {
+                                "precision": 0.8195121951219512,
+                                "recall": 0.8175182481751825,
+                                "f1-score": 0.8185140073081608,
+                                "support": 2055.0
+                            },
+                            "Medium": {
+                                "precision": 0.7419678714859438,
+                                "recall": 0.6548515728843598,
+                                "f1-score": 0.6956931042598259,
+                                "support": 2257.0
+                            },
+                            "accuracy": 0.7682481751824818,
+                            "macro avg": {
+                                "precision": 0.7677239698360657,
+                                "recall": 0.776920476483717,
+                                "f1-score": 0.7699977243854391,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7683248588812712,
+                                "recall": 0.7682481751824818,
+                                "f1-score": 0.7660574822525337,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8356150239361918,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla6_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1779,
+                                    247,
+                                    29
+                                ],
+                                [
+                                    233,
+                                    1647,
+                                    377
+                                ],
+                                [
+                                    30,
+                                    122,
+                                    1564
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7939086294416243,
+                                "recall": 0.9114219114219114,
+                                "f1-score": 0.8486163863266414,
+                                "support": 1716.0
+                            },
+                            "Low": {
+                                "precision": 0.8712047012732616,
+                                "recall": 0.8656934306569343,
+                                "f1-score": 0.8684403221869661,
+                                "support": 2055.0
+                            },
+                            "Medium": {
+                                "precision": 0.8169642857142857,
+                                "recall": 0.7297297297297297,
+                                "f1-score": 0.77088696466183,
+                                "support": 2257.0
+                            },
+                            "accuracy": 0.8278035832780358,
+                            "macro avg": {
+                                "precision": 0.8273592054763905,
+                                "recall": 0.8356150239361918,
+                                "f1-score": 0.8293145577251458,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8288920474611019,
+                                "recall": 0.8278035832780358,
+                                "f1-score": 0.8262711447034643,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.7911885577914056,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_lajolla6_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1775,
+                                    247,
+                                    33
+                                ],
+                                [
+                                    403,
+                                    1490,
+                                    364
+                                ],
+                                [
+                                    87,
+                                    171,
+                                    1458
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7859838274932615,
+                                "recall": 0.8496503496503497,
+                                "f1-score": 0.816577989358723,
+                                "support": 1716.0
+                            },
+                            "Low": {
+                                "precision": 0.7836644591611479,
+                                "recall": 0.8637469586374696,
+                                "f1-score": 0.8217592592592593,
+                                "support": 2055.0
+                            },
+                            "Medium": {
+                                "precision": 0.7809224318658281,
+                                "recall": 0.6601683650863979,
+                                "f1-score": 0.7154861944777912,
+                                "support": 2257.0
+                            },
+                            "accuracy": 0.7835102853351028,
+                            "macro avg": {
+                                "precision": 0.7835235728400791,
+                                "recall": 0.7911885577914056,
+                                "f1-score": 0.7846078143652578,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7832980491499285,
+                                "recall": 0.7835102853351028,
+                                "f1-score": 0.7804936045875449,
+                                "support": 6028.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "sntbarb3",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.679739654501887,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb3_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    701,
+                                    167,
+                                    122
+                                ],
+                                [
+                                    159,
+                                    502,
+                                    315
+                                ],
+                                [
+                                    121,
+                                    71,
+                                    856
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.6620262954369683,
+                                "recall": 0.816793893129771,
+                                "f1-score": 0.7313114053823152,
+                                "support": 1048.0
+                            },
+                            "Low": {
+                                "precision": 0.7145769622833843,
+                                "recall": 0.7080808080808081,
+                                "f1-score": 0.7113140537798072,
+                                "support": 990.0
+                            },
+                            "Medium": {
+                                "precision": 0.6783783783783783,
+                                "recall": 0.514344262295082,
+                                "f1-score": 0.585081585081585,
+                                "support": 976.0
+                            },
+                            "accuracy": 0.6831453218314533,
+                            "macro avg": {
+                                "precision": 0.684993878699577,
+                                "recall": 0.679739654501887,
+                                "f1-score": 0.6759023480812357,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.6845826302507599,
+                                "recall": 0.6831453218314533,
+                                "f1-score": 0.6773904754884879,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.7549572446190517,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb3_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    776,
+                                    136,
+                                    78
+                                ],
+                                [
+                                    133,
+                                    693,
+                                    150
+                                ],
+                                [
+                                    150,
+                                    90,
+                                    808
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7799227799227799,
+                                "recall": 0.7709923664122137,
+                                "f1-score": 0.7754318618042226,
+                                "support": 1048.0
+                            },
+                            "Low": {
+                                "precision": 0.732766761095373,
+                                "recall": 0.7838383838383839,
+                                "f1-score": 0.7574426549536359,
+                                "support": 990.0
+                            },
+                            "Medium": {
+                                "precision": 0.7540805223068553,
+                                "recall": 0.7100409836065574,
+                                "f1-score": 0.7313984168865435,
+                                "support": 976.0
+                            },
+                            "accuracy": 0.7554744525547445,
+                            "macro avg": {
+                                "precision": 0.7555900211083361,
+                                "recall": 0.7549572446190517,
+                                "f1-score": 0.754757644548134,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7560652808941551,
+                                "recall": 0.7554744525547445,
+                                "f1-score": 0.7552639928520873,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8412118884165561,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb3_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    827,
+                                    79,
+                                    84
+                                ],
+                                [
+                                    89,
+                                    777,
+                                    110
+                                ],
+                                [
+                                    62,
+                                    51,
+                                    935
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8281665190434012,
+                                "recall": 0.892175572519084,
+                                "f1-score": 0.8589802480477722,
+                                "support": 1048.0
+                            },
+                            "Low": {
+                                "precision": 0.84560327198364,
+                                "recall": 0.8353535353535354,
+                                "f1-score": 0.8404471544715447,
+                                "support": 990.0
+                            },
+                            "Medium": {
+                                "precision": 0.856670341786108,
+                                "recall": 0.7961065573770492,
+                                "f1-score": 0.8252788104089219,
+                                "support": 976.0
+                            },
+                            "accuracy": 0.8424021234240212,
+                            "macro avg": {
+                                "precision": 0.8434800442710498,
+                                "recall": 0.8412118884165561,
+                                "f1-score": 0.8415687376427462,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8431240891853117,
+                                "recall": 0.8424021234240212,
+                                "f1-score": 0.8419794631187798,
+                                "support": 3014.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.779595105309972,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb3_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    778,
+                                    143,
+                                    69
+                                ],
+                                [
+                                    101,
+                                    779,
+                                    96
+                                ],
+                                [
+                                    117,
+                                    140,
+                                    791
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8274058577405857,
+                                "recall": 0.7547709923664122,
+                                "f1-score": 0.7894211576846307,
+                                "support": 1048.0
+                            },
+                            "Low": {
+                                "precision": 0.7811244979919679,
+                                "recall": 0.7858585858585858,
+                                "f1-score": 0.783484390735146,
+                                "support": 990.0
+                            },
+                            "Medium": {
+                                "precision": 0.7335216572504708,
+                                "recall": 0.798155737704918,
+                                "f1-score": 0.7644749754661433,
+                                "support": 976.0
+                            },
+                            "accuracy": 0.7790311877903119,
+                            "macro avg": {
+                                "precision": 0.7806840043276747,
+                                "recall": 0.779595105309972,
+                                "f1-score": 0.7791268412953066,
+                                "support": 3014.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7818021663572134,
+                                "recall": 0.7790311877903119,
+                                "f1-score": 0.7793929980544934,
+                                "support": 3014.0
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                "city": "sntbarb6",
+                "results": [
+                    {
+                        "model": "Naive Bayes",
+                        "balanced accuracy": 0.7129144044421806,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb6_NaiveBayes_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1522,
+                                    309,
+                                    154
+                                ],
+                                [
+                                    365,
+                                    1355,
+                                    494
+                                ],
+                                [
+                                    165,
+                                    274,
+                                    1390
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.6820412168792934,
+                                "recall": 0.7599781301257518,
+                                "f1-score": 0.7189035427980347,
+                                "support": 1829.0
+                            },
+                            "Low": {
+                                "precision": 0.7417153996101364,
+                                "recall": 0.766750629722922,
+                                "f1-score": 0.7540252662868466,
+                                "support": 1985.0
+                            },
+                            "Medium": {
+                                "precision": 0.6991744066047472,
+                                "recall": 0.6120144534778681,
+                                "f1-score": 0.6526974951830443,
+                                "support": 2214.0
+                            },
+                            "accuracy": 0.707863304578633,
+                            "macro avg": {
+                                "precision": 0.7076436743647255,
+                                "recall": 0.7129144044421806,
+                                "f1-score": 0.7085421014226418,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7079845040015359,
+                                "recall": 0.707863304578633,
+                                "f1-score": 0.7061524531672622,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "KNN",
+                        "balanced accuracy": 0.760374244031976,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb6_KNN_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1680,
+                                    211,
+                                    94
+                                ],
+                                [
+                                    381,
+                                    1517,
+                                    316
+                                ],
+                                [
+                                    268,
+                                    190,
+                                    1371
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.7697922515440764,
+                                "recall": 0.7495899398578458,
+                                "f1-score": 0.7595567867036012,
+                                "support": 1829.0
+                            },
+                            "Low": {
+                                "precision": 0.721339630742808,
+                                "recall": 0.8463476070528967,
+                                "f1-score": 0.7788595271210014,
+                                "support": 1985.0
+                            },
+                            "Medium": {
+                                "precision": 0.7909280500521376,
+                                "recall": 0.6851851851851852,
+                                "f1-score": 0.7342691190706679,
+                                "support": 2214.0
+                            },
+                            "accuracy": 0.7577969475779694,
+                            "macro avg": {
+                                "precision": 0.7606866441130075,
+                                "recall": 0.760374244031976,
+                                "f1-score": 0.7575618109650901,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7615998503507005,
+                                "recall": 0.7577969475779694,
+                                "f1-score": 0.756625307537912,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Random Forest",
+                        "balanced accuracy": 0.8414644367284719,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb6_RandomForest_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1792,
+                                    135,
+                                    58
+                                ],
+                                [
+                                    267,
+                                    1760,
+                                    187
+                                ],
+                                [
+                                    212,
+                                    105,
+                                    1512
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8605577689243028,
+                                "recall": 0.8266812465828322,
+                                "f1-score": 0.8432794199665365,
+                                "support": 1829.0
+                            },
+                            "Low": {
+                                "precision": 0.789079700572435,
+                                "recall": 0.9027707808564231,
+                                "f1-score": 0.8421052631578947,
+                                "support": 1985.0
+                            },
+                            "Medium": {
+                                "precision": 0.88,
+                                "recall": 0.7949412827461608,
+                                "f1-score": 0.8353108685334599,
+                                "support": 2214.0
+                            },
+                            "accuracy": 0.8400796284007963,
+                            "macro avg": {
+                                "precision": 0.8432124898322458,
+                                "recall": 0.8414644367284719,
+                                "f1-score": 0.8402318505526304,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8441611421696803,
+                                "recall": 0.8400796284007963,
+                                "f1-score": 0.8399660367319669,
+                                "support": 6028.0
+                            }
+                        }
+                    },
+                    {
+                        "model": "Multi Layer Perceptron",
+                        "balanced accuracy": 0.7987159385070249,
+                        "confusion matrix": {
+                            "plot": "results/Problem1_2\\1.2_sntbarb6_MLPClassifier_seed(42).png",
+                            "labels": [
+                                "Low",
+                                "Medium",
+                                "High"
+                            ],
+                            "counts": [
+                                [
+                                    1767,
+                                    146,
+                                    72
+                                ],
+                                [
+                                    456,
+                                    1556,
+                                    202
+                                ],
+                                [
+                                    220,
+                                    140,
+                                    1469
+                                ]
+                            ]
+                        },
+                        "class report": {
+                            "High": {
+                                "precision": 0.8427997705106138,
+                                "recall": 0.8031711317659923,
+                                "f1-score": 0.8225083986562151,
+                                "support": 1829.0
+                            },
+                            "Low": {
+                                "precision": 0.7232910356119525,
+                                "recall": 0.890176322418136,
+                                "f1-score": 0.7981029810298103,
+                                "support": 1985.0
+                            },
+                            "Medium": {
+                                "precision": 0.8447339847991314,
+                                "recall": 0.7028003613369467,
+                                "f1-score": 0.7672583826429981,
+                                "support": 2214.0
+                            },
+                            "accuracy": 0.7949568679495687,
+                            "macro avg": {
+                                "precision": 0.8036082636405659,
+                                "recall": 0.7987159385070249,
+                                "f1-score": 0.7959565874430078,
+                                "support": 6028.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8041563583773913,
+                                "recall": 0.7949568679495687,
+                                "f1-score": 0.7941792199167201,
+                                "support": 6028.0
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

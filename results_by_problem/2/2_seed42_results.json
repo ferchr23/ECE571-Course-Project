@@ -1,0 +1,37 @@
+{
+    "problem": "2",
+    "seed": 42,
+    "results": {
+        "best_davis6": {
+            "problem": "2",
+            "part": "Best model per setting, prediction vs. truth",
+            "plot": "results/Problem2_Best\\2_best_davis6_prediction_seed(42).png",
+            "results": [
+                {
+                    "setting": "Same-city",
+                    "model": "MLP Regressor",
+                    "test city": "davis6",
+                    "rmse": 15.220155199780105,
+                    "normalized rmse": 0.10112381137779507,
+                    "mean absolute error": 9.000516730061822
+                },
+                {
+                    "setting": "Cross-city",
+                    "model": "MLP Regressor",
+                    "test city": "davis6 to huron6",
+                    "rmse": 6.373519442018622,
+                    "normalized rmse": 0.12717821749833066,
+                    "mean absolute error": 5.042728935628442
+                },
+                {
+                    "setting": "Sequence",
+                    "model": "GRU (K=12)",
+                    "test city": "davis6",
+                    "rmse": 17.333316084795126,
+                    "normalized rmse": 0.11516380505343649,
+                    "mean absolute error": 9.850397028322641
+                }
+            ]
+        }
+    }
+}

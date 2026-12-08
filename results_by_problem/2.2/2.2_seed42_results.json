@@ -1,0 +1,70 @@
+{
+    "problem": "2.2",
+    "seed": 42,
+    "results": {
+        "problem": "2.2",
+        "part": "Cross-city Regression",
+        "results": [
+            {
+                "training city": "davis6",
+                "target city": "huron6",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 6.21088764004343,
+                        "normalized rmse": 0.12393303673566,
+                        "mean absolute error": 4.879078234100883,
+                        "prediction plot": "results/Problem2_2\\2.2_davis6-to-huron6_LinearRegression_prediction_seed(42).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 6.373519442018622,
+                        "normalized rmse": 0.12717821749833066,
+                        "mean absolute error": 5.042728935628442,
+                        "prediction plot": "results/Problem2_2\\2.2_davis6-to-huron6_MLPRegressor_prediction_seed(42).png"
+                    }
+                ]
+            },
+            {
+                "training city": "davis6",
+                "target city": "sntbarb6",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 12.55179666431665,
+                        "normalized rmse": 0.25572183091247624,
+                        "mean absolute error": 9.070359927246678,
+                        "prediction plot": "results/Problem2_2\\2.2_davis6-to-sntbarb6_LinearRegression_prediction_seed(42).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 12.383964330894957,
+                        "normalized rmse": 0.2523025282630858,
+                        "mean absolute error": 9.06603033621332,
+                        "prediction plot": "results/Problem2_2\\2.2_davis6-to-sntbarb6_MLPRegressor_prediction_seed(42).png"
+                    }
+                ]
+            },
+            {
+                "training city": "davis6",
+                "target city": "lajolla6",
+                "results": [
+                    {
+                        "model": "Linear Regression",
+                        "rmse": 8.856063598302395,
+                        "normalized rmse": 0.18739209808790946,
+                        "mean absolute error": 6.6725820893455055,
+                        "prediction plot": "results/Problem2_2\\2.2_davis6-to-lajolla6_LinearRegression_prediction_seed(42).png"
+                    },
+                    {
+                        "model": "Multi Layer Perceptron Regressor",
+                        "rmse": 7.919482520623606,
+                        "normalized rmse": 0.1675742759564936,
+                        "mean absolute error": 5.865358447066627,
+                        "prediction plot": "results/Problem2_2\\2.2_davis6-to-lajolla6_MLPRegressor_prediction_seed(42).png"
+                    }
+                ]
+            }
+        ]
+    }
+}

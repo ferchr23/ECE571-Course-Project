@@ -1,0 +1,160 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton KPCA",
+    "city": "amhst",
+    "d": 2,
+    "Reconstruction MSE": {
+        "mean": 0.24040575345884418,
+        "std": 0.0012473790038381267,
+        "n": 3,
+        "mean ± std": "0.2404 ± 0.0012",
+        "values": [
+            0.2402126087810357,
+            0.23926621264382933,
+            0.24173843895166758
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "Explained Variance Ratio": [
+        {
+            "mean": 0.20470263135990252,
+            "std": 0.003508635845658187,
+            "n": 3,
+            "mean ± std": "0.2047 ± 0.0035",
+            "values": [
+                0.20206130095015873,
+                0.20868375813137513,
+                0.20336283499817367
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.13367733865263817,
+            "std": 0.0008768528685179153,
+            "n": 3,
+            "mean ± std": "0.1337 ± 0.0009",
+            "values": [
+                0.13302673983228885,
+                0.13467450995108332,
+                0.13333076617454234
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        }
+    ],
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.7064132927166193,
+                "std": 0.0015148492296628143,
+                "n": 3,
+                "mean ± std": "0.7064 ± 0.0015",
+                "values": [
+                    0.7080369212851941,
+                    0.7061650748234584,
+                    0.7050378820412054
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(42).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(256).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.6949083659492943,
+                "std": 0.006423482964245652,
+                "n": 3,
+                "mean ± std": "0.6949 ± 0.0064",
+                "values": [
+                    0.6874917934979714,
+                    0.6985331465005197,
+                    0.6987001578493918
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_KNN_seed(42).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_KNN_seed(256).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.6861696628222638,
+                "std": 0.0065082227031240825,
+                "n": 3,
+                "mean ± std": "0.6862 ± 0.0065",
+                "values": [
+                    0.6791708732925965,
+                    0.6872984729349444,
+                    0.6920396422392506
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(42).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(256).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7270254127341661,
+                "std": 0.000837205578859463,
+                "n": 3,
+                "mean ± std": "0.7270 ± 0.0008",
+                "values": [
+                    0.727956656440667,
+                    0.7263350642678938,
+                    0.7267845174939374
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(42).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(256).png",
+                "results/Problem3_1/KPCA/d2/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

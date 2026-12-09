@@ -1,0 +1,31 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Mean difference 6-year $-$ 3-year over Davis, Huron, La Jolla and Santa Barbara (balanced accuracy: positive = 6-year better; nRMSE: negative = 6-year better)}
+\label{tab:P_3yr-vs-6yr_difference}
+\begin{tabular}{lc}
+\toprule
+Problem / model & Mean difference (6-yr $-$ 3-yr) \\
+\midrule
+\multicolumn{2}{l}{\textbf{Problem 1: Random Forest}} \\
+Sky Condition & +0.009 $\pm$ 0.002 \\
+Output Power & +0.009 $\pm$ 0.001 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Problem 2: MLP Regressor}} \\
+Same-city (nRMSE) & +0.018 $\pm$ 0.001 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Problem 3: Autoencoder}} \\
+Sky Condition, d = 5, MLP & +0.062 $\pm$ 0.045 \\
+Output Power, d = 5, MLP & +0.015 $\pm$ 0.008 \\
+Same-city (nRMSE), d = 5, MLP & +0.016 $\pm$ 0.004 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Problem 4: Self-training}} \\
+Sky Condition, RF, p = 0.1 & +0.033 $\pm$ 0.011 \\
+Sky Condition, RF, p = 0.3 & +0.013 $\pm$ 0.002 \\
+Sky Condition, RF, p = 0.5 & +0.012 $\pm$ 0.005 \\
+Output Power, RF, p = 0.1 & +0.015 $\pm$ 0.001 \\
+Output Power, RF, p = 0.3 & +0.014 $\pm$ 0.003 \\
+Output Power, RF, p = 0.5 & +0.008 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

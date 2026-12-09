@@ -1,0 +1,366 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "2.2",
+    "part": "Cross-city Regression",
+    "results": [
+        {
+            "training city": "davis6",
+            "target city": "huron6",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 6.21088764004343,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "6.2109 ± 0.0000",
+                        "values": [
+                            6.21088764004343,
+                            6.21088764004343,
+                            6.21088764004343
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.12393303673565999,
+                        "std": 1.6996749443881478e-17,
+                        "n": 3,
+                        "mean ± std": "0.1239 ± 0.0000",
+                        "values": [
+                            0.12393303673566,
+                            0.12393303673566,
+                            0.12393303673566
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 4.879078234100883,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "4.8791 ± 0.0000",
+                        "values": [
+                            4.879078234100883,
+                            4.879078234100883,
+                            4.879078234100883
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_2\\2.2_davis6-to-huron6_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_2\\2.2_davis6-to-huron6_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_2\\2.2_davis6-to-huron6_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 5.971481725813104,
+                        "std": 0.40997732625161953,
+                        "n": 3,
+                        "mean ± std": "5.9715 ± 0.4100",
+                        "values": [
+                            6.373519442018622,
+                            5.986924559705987,
+                            5.5540011757147045
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.11915589316414406,
+                        "std": 0.008180752571910043,
+                        "n": 3,
+                        "mean ± std": "0.1192 ± 0.0082",
+                        "values": [
+                            0.12717821749833066,
+                            0.11946404192017854,
+                            0.11082542007392299
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 4.654094186987953,
+                        "std": 0.42359259611675265,
+                        "n": 3,
+                        "mean ± std": "4.6541 ± 0.4236",
+                        "values": [
+                            5.042728935628442,
+                            4.7169789930565775,
+                            4.202574632278839
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_2\\2.2_davis6-to-huron6_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_2\\2.2_davis6-to-huron6_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_2\\2.2_davis6-to-huron6_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "training city": "davis6",
+            "target city": "sntbarb6",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 12.55179666431665,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "12.5518 ± 0.0000",
+                        "values": [
+                            12.55179666431665,
+                            12.55179666431665,
+                            12.55179666431665
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.25572183091247624,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.2557 ± 0.0000",
+                        "values": [
+                            0.25572183091247624,
+                            0.25572183091247624,
+                            0.25572183091247624
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 9.070359927246678,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "9.0704 ± 0.0000",
+                        "values": [
+                            9.070359927246678,
+                            9.070359927246678,
+                            9.070359927246678
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_2\\2.2_davis6-to-sntbarb6_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_2\\2.2_davis6-to-sntbarb6_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_2\\2.2_davis6-to-sntbarb6_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 12.20474175873422,
+                        "std": 0.23011314501213737,
+                        "n": 3,
+                        "mean ± std": "12.2047 ± 0.2301",
+                        "values": [
+                            12.383964330894957,
+                            12.285017234140565,
+                            11.945243711167135
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.24865116857972827,
+                        "std": 0.004688169855939567,
+                        "n": 3,
+                        "mean ± std": "0.2487 ± 0.0047",
+                        "values": [
+                            0.2523025282630858,
+                            0.2502866469177928,
+                            0.24336433055830622
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 8.938691460365709,
+                        "std": 0.24872323867779159,
+                        "n": 3,
+                        "mean ± std": "8.9387 ± 0.2487",
+                        "values": [
+                            9.06603033621332,
+                            9.097961156471284,
+                            8.652082888412524
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_2\\2.2_davis6-to-sntbarb6_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_2\\2.2_davis6-to-sntbarb6_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_2\\2.2_davis6-to-sntbarb6_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "training city": "davis6",
+            "target city": "lajolla6",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 8.856063598302395,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "8.8561 ± 0.0000",
+                        "values": [
+                            8.856063598302395,
+                            8.856063598302395,
+                            8.856063598302395
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.18739209808790946,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.1874 ± 0.0000",
+                        "values": [
+                            0.18739209808790946,
+                            0.18739209808790946,
+                            0.18739209808790946
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 6.672582089345506,
+                        "std": 1.0877919644084146e-15,
+                        "n": 3,
+                        "mean ± std": "6.6726 ± 0.0000",
+                        "values": [
+                            6.6725820893455055,
+                            6.6725820893455055,
+                            6.6725820893455055
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_2\\2.2_davis6-to-lajolla6_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_2\\2.2_davis6-to-lajolla6_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_2\\2.2_davis6-to-lajolla6_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 8.229114137045729,
+                        "std": 0.3044721087226837,
+                        "n": 3,
+                        "mean ± std": "8.2291 ± 0.3045",
+                        "values": [
+                            7.919482520623606,
+                            8.528150129606642,
+                            8.23970976090694
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.17412600377457463,
+                        "std": 0.0064425539213303195,
+                        "n": 3,
+                        "mean ± std": "0.1741 ± 0.0064",
+                        "values": [
+                            0.1675742759564936,
+                            0.18045353083304466,
+                            0.17435020453418562
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 6.351312795310179,
+                        "std": 0.4315638768841875,
+                        "n": 3,
+                        "mean ± std": "6.3513 ± 0.4316",
+                        "values": [
+                            5.865358447066627,
+                            6.68986014468919,
+                            6.49871979417472
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_2\\2.2_davis6-to-lajolla6_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_2\\2.2_davis6-to-lajolla6_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_2\\2.2_davis6-to-lajolla6_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        }
+    ]
+}

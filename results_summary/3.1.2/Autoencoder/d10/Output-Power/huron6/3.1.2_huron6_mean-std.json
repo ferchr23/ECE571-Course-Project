@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "huron6",
+    "d": 10,
+    "Reconstruction MSE": {
+        "mean": 0.017697672670086224,
+        "std": 0.0018878762303537004,
+        "n": 3,
+        "mean ± std": "0.0177 ± 0.0019",
+        "values": [
+            0.01651010848581791,
+            0.01987459883093834,
+            0.016708310693502426
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.6942905309317583,
+                "std": 0.0057062091848335255,
+                "n": 3,
+                "mean ± std": "0.6943 ± 0.0057",
+                "values": [
+                    0.7003254527625518,
+                    0.6935634001526605,
+                    0.6889827398800629
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.8314021058751128,
+                "std": 0.014937572636896585,
+                "n": 3,
+                "mean ± std": "0.8314 ± 0.0149",
+                "values": [
+                    0.8486425057664158,
+                    0.8232374659952378,
+                    0.8223263458636846
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.8519886441554237,
+                "std": 0.0187472997254822,
+                "n": 3,
+                "mean ± std": "0.8520 ± 0.0187",
+                "values": [
+                    0.8706118165021589,
+                    0.8522344810555064,
+                    0.8331196349086062
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.902295337715526,
+                "std": 0.004677351604851732,
+                "n": 3,
+                "mean ± std": "0.9023 ± 0.0047",
+                "values": [
+                    0.9069550613882543,
+                    0.8976005552661664,
+                    0.9023303964921574
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/huron6\\3.1.2_huron6_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

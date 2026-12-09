@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "amhst",
+    "d": 10,
+    "Reconstruction MSE": {
+        "mean": 0.018915638327598572,
+        "std": 0.00136761225279382,
+        "n": 3,
+        "mean ± std": "0.0189 ± 0.0014",
+        "values": [
+            0.017793815582990646,
+            0.018514001742005348,
+            0.02043909765779972
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.6499023139437341,
+                "std": 0.042546233945666305,
+                "n": 3,
+                "mean ± std": "0.6499 ± 0.0425",
+                "values": [
+                    0.6985992783840186,
+                    0.6311784440378424,
+                    0.6199292194093413
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.701948160511325,
+                "std": 0.011707881749874102,
+                "n": 3,
+                "mean ± std": "0.7019 ± 0.0117",
+                "values": [
+                    0.7045917387768265,
+                    0.7121082316605435,
+                    0.6891445110966051
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.720195396639081,
+                "std": 0.010679400133839048,
+                "n": 3,
+                "mean ± std": "0.7202 ± 0.0107",
+                "values": [
+                    0.7263143633270638,
+                    0.726407820985644,
+                    0.7078640056045354
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7281373561671054,
+                "std": 0.004181868326187036,
+                "n": 3,
+                "mean ± std": "0.7281 ± 0.0042",
+                "values": [
+                    0.723335759834098,
+                    0.7300948404620646,
+                    0.7309814682051536
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

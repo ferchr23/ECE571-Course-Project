@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "lajolla6",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.07603628933429718,
+        "std": 0.006312184668307029,
+        "n": 3,
+        "mean ± std": "0.0760 ± 0.0063",
+        "values": [
+            0.07313144207000732,
+            0.08327793329954147,
+            0.07169949263334274
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.6845483648463185,
+                "std": 0.05018898547170916,
+                "n": 3,
+                "mean ± std": "0.6845 ± 0.0502",
+                "values": [
+                    0.6268939154903018,
+                    0.7082856371895501,
+                    0.718465541859104
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.7293696625035624,
+                "std": 0.0045292990635236365,
+                "n": 3,
+                "mean ± std": "0.7294 ± 0.0045",
+                "values": [
+                    0.7330835467906187,
+                    0.7307017402147234,
+                    0.7243237005053448
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.7556704627603273,
+                "std": 0.002035764116969025,
+                "n": 3,
+                "mean ± std": "0.7557 ± 0.0020",
+                "values": [
+                    0.753757437112708,
+                    0.7554439349281995,
+                    0.7578100162400748
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7666630085620154,
+                "std": 0.005151512199527552,
+                "n": 3,
+                "mean ± std": "0.7667 ± 0.0052",
+                "values": [
+                    0.7710391272255578,
+                    0.760985641702406,
+                    0.7679642567580823
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/lajolla6\\3.1.2_lajolla6_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

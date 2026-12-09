@@ -1,0 +1,25 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P3.1_explained-variance-reconstruction,Sky Condition,PCA  (explained variance),method,d = 2,explained variance,,0.4982536540216316,0.0,3,0.498 ± 0.000,True
+P3.1_explained-variance-reconstruction,Sky Condition,PCA  (explained variance),method,d = 5,explained variance,,0.7592996565596084,0.0,3,0.759 ± 0.000,True
+P3.1_explained-variance-reconstruction,Sky Condition,PCA  (explained variance),method,d = 10,explained variance,,0.9307054905822145,0.0,3,0.931 ± 0.000,True
+P3.1_explained-variance-reconstruction,Sky Condition,KPCA  (explained variance),method,d = 2,explained variance,,0.3013071323606703,0.0007294720061234575,3,0.301 ± 0.001,False
+P3.1_explained-variance-reconstruction,Sky Condition,KPCA  (explained variance),method,d = 5,explained variance,,0.49150101206713503,0.0002760004449390235,3,0.492 ± 0.000,False
+P3.1_explained-variance-reconstruction,Sky Condition,KPCA  (explained variance),method,d = 10,explained variance,,0.6388747904438058,0.0007199611356336966,3,0.639 ± 0.001,False
+P3.1_explained-variance-reconstruction,Sky Condition,AE  (reconstruction MSE),method,d = 2,reconstruction mse,,0.187921193462831,0.0026140113183498485,3,0.1879 ± 0.0026,True
+P3.1_explained-variance-reconstruction,Sky Condition,AE  (reconstruction MSE),method,d = 5,reconstruction mse,,0.09453792345744592,0.004772539167365241,3,0.0945 ± 0.0048,True
+P3.1_explained-variance-reconstruction,Sky Condition,AE  (reconstruction MSE),method,d = 10,reconstruction mse,,0.03389765004868861,0.0008101830589921851,3,0.0339 ± 0.0008,True
+P3.1_explained-variance-reconstruction,Sky Condition,VAE  (reconstruction MSE),method,d = 2,reconstruction mse,,0.21427442685321527,0.004678590578729131,3,0.2143 ± 0.0047,False
+P3.1_explained-variance-reconstruction,Sky Condition,VAE  (reconstruction MSE),method,d = 5,reconstruction mse,,0.17426628039942846,0.006665791126269407,3,0.1743 ± 0.0067,False
+P3.1_explained-variance-reconstruction,Sky Condition,VAE  (reconstruction MSE),method,d = 10,reconstruction mse,,0.16006946591315444,0.002273180682255767,3,0.1601 ± 0.0023,False
+P3.1_explained-variance-reconstruction,Output Power,PCA  (explained variance),method,d = 2,explained variance,,0.5274947451539966,0.0,3,0.527 ± 0.000,True
+P3.1_explained-variance-reconstruction,Output Power,PCA  (explained variance),method,d = 5,explained variance,,0.7783378814948535,0.0,3,0.778 ± 0.000,True
+P3.1_explained-variance-reconstruction,Output Power,PCA  (explained variance),method,d = 10,explained variance,,0.9375527643895492,0.0,3,0.938 ± 0.000,True
+P3.1_explained-variance-reconstruction,Output Power,KPCA  (explained variance),method,d = 2,explained variance,,0.3143933892307851,0.0011760964265764796,3,0.314 ± 0.001,False
+P3.1_explained-variance-reconstruction,Output Power,KPCA  (explained variance),method,d = 5,explained variance,,0.5012468952706446,0.000294335749008879,3,0.501 ± 0.000,False
+P3.1_explained-variance-reconstruction,Output Power,KPCA  (explained variance),method,d = 10,explained variance,,0.6488918206103638,0.0004066409116999403,3,0.649 ± 0.000,False
+P3.1_explained-variance-reconstruction,Output Power,AE  (reconstruction MSE),method,d = 2,reconstruction mse,,0.18321317103173995,0.0018501197222216721,3,0.1832 ± 0.0019,True
+P3.1_explained-variance-reconstruction,Output Power,AE  (reconstruction MSE),method,d = 5,reconstruction mse,,0.08241011160943244,0.003442676618575473,3,0.0824 ± 0.0034,True
+P3.1_explained-variance-reconstruction,Output Power,AE  (reconstruction MSE),method,d = 10,reconstruction mse,,0.029623425876100857,0.0004806675399955549,3,0.0296 ± 0.0005,True
+P3.1_explained-variance-reconstruction,Output Power,VAE  (reconstruction MSE),method,d = 2,reconstruction mse,,0.20333095170833446,0.0021822897757124067,3,0.2033 ± 0.0022,False
+P3.1_explained-variance-reconstruction,Output Power,VAE  (reconstruction MSE),method,d = 5,reconstruction mse,,0.15707967733895337,0.009364071781838096,3,0.1571 ± 0.0094,False
+P3.1_explained-variance-reconstruction,Output Power,VAE  (reconstruction MSE),method,d = 10,reconstruction mse,,0.14814393360305714,0.006518788735553385,3,0.1481 ± 0.0065,False

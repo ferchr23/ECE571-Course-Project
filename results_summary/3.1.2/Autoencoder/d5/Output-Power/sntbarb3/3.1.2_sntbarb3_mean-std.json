@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "sntbarb3",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.11393201102813084,
+        "std": 0.008821631425817949,
+        "n": 3,
+        "mean ± std": "0.1139 ± 0.0088",
+        "values": [
+            0.10416340827941895,
+            0.11631591618061066,
+            0.12131670862436295
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.5620259134118476,
+                "std": 0.04959761929785756,
+                "n": 3,
+                "mean ± std": "0.5620 ± 0.0496",
+                "values": [
+                    0.5246361542256924,
+                    0.5431518128348938,
+                    0.6182897731749565
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.6579198841963202,
+                "std": 0.024525567276333232,
+                "n": 3,
+                "mean ± std": "0.6579 ± 0.0245",
+                "values": [
+                    0.6853361968241206,
+                    0.6380665833237477,
+                    0.6503568724410922
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.6807281982213156,
+                "std": 0.01626009535709628,
+                "n": 3,
+                "mean ± std": "0.6807 ± 0.0163",
+                "values": [
+                    0.6995017226871814,
+                    0.6715797327970398,
+                    0.6711031391797254
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.6861172891472603,
+                "std": 0.010769476207878057,
+                "n": 3,
+                "mean ± std": "0.6861 ± 0.0108",
+                "values": [
+                    0.6984799081626764,
+                    0.6811003919813832,
+                    0.6787715672977216
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/sntbarb3\\3.1.2_sntbarb3_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 4: area under the macro-F1 label-efficiency curve (trapezoid rule over the labeled fractions; per seed, then mean ± std)}
+\label{tab:P4_label-efficiency-auc}
+\begin{tabular}{lccc}
+\toprule
+Method & AUC (p = 0.1 to 0.5) & Mean macro F1 over p (AUC / range) & AUC gain over supervised-only \\
+\midrule
+\multicolumn{4}{l}{\textbf{Sky Condition}} \\
+Supervised, labeled part only (RF) & \textbf{0.388 $\pm$ 0.001} & \textbf{0.970 $\pm$ 0.002} & n/a \\
+\midrule
+Self-training (RF) & 0.387 $\pm$ 0.001 & 0.968 $\pm$ 0.002 & \textbf{-0.001 $\pm$ 0.000} \\
+Label spreading & 0.345 $\pm$ 0.001 & 0.862 $\pm$ 0.004 & -0.043 $\pm$ 0.002 \\
+Label spreading pseudo-labels + classifier (RF) & 0.375 $\pm$ 0.000 & 0.939 $\pm$ 0.001 & -0.013 $\pm$ 0.001 \\
+Co-training (RF) & 0.376 $\pm$ 0.001 & 0.939 $\pm$ 0.002 & -0.012 $\pm$ 0.001 \\
+\midrule
+\multicolumn{4}{l}{\textbf{Output Power}} \\
+Supervised, labeled part only (RF) & \textbf{0.342 $\pm$ 0.000} & \textbf{0.855 $\pm$ 0.001} & n/a \\
+\midrule
+Self-training (RF) & 0.340 $\pm$ 0.000 & 0.850 $\pm$ 0.001 & \textbf{-0.002 $\pm$ 0.000} \\
+Label spreading & 0.306 $\pm$ 0.001 & 0.764 $\pm$ 0.002 & -0.037 $\pm$ 0.000 \\
+Label spreading pseudo-labels + classifier (RF) & 0.331 $\pm$ 0.000 & 0.826 $\pm$ 0.001 & -0.012 $\pm$ 0.001 \\
+Co-training (RF) & 0.322 $\pm$ 0.000 & 0.805 $\pm$ 0.001 & -0.020 $\pm$ 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

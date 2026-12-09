@@ -1,0 +1,757 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "4.2",
+    "part": "Output-Power Classifier",
+    "city": "davis3",
+    "p": {
+        "mean": 0.5,
+        "std": 0.0,
+        "n": 3,
+        "mean ± std": "0.5000 ± 0.0000",
+        "values": [
+            0.5,
+            0.5,
+            0.5
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "supervised results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.8742116869145682,
+                "std": 0.004789673569565448,
+                "n": 3,
+                "mean ± std": "0.8742 ± 0.0048",
+                "values": [
+                    0.8755514438564255,
+                    0.8688947920453951,
+                    0.878188824841884
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8763929740429314,
+                "std": 0.00451089761636241,
+                "n": 3,
+                "mean ± std": "0.8764 ± 0.0045",
+                "values": [
+                    0.8774925899754988,
+                    0.8714339336144229,
+                    0.8802523985388725
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_NaiveBayes_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_NaiveBayes_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.8693239007458549,
+                "std": 0.003784467039308709,
+                "n": 3,
+                "mean ± std": "0.8693 ± 0.0038",
+                "values": [
+                    0.8729317189279223,
+                    0.8653845931567717,
+                    0.8696553901528706
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8715453857539527,
+                "std": 0.003148835314112395,
+                "n": 3,
+                "mean ± std": "0.8715 ± 0.0031",
+                "values": [
+                    0.8743620303035294,
+                    0.8681458204135377,
+                    0.8721283065447909
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_KNN_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_KNN_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.9370487803232247,
+                "std": 0.0012892639923189645,
+                "n": 3,
+                "mean ± std": "0.9370 ± 0.0013",
+                "values": [
+                    0.9367850155540056,
+                    0.935911795988364,
+                    0.9384495294273046
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9391636539108897,
+                "std": 0.0015918010523423808,
+                "n": 3,
+                "mean ± std": "0.9392 ± 0.0016",
+                "values": [
+                    0.9386396470776383,
+                    0.937899913830309,
+                    0.9409514008247218
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_RandomForest_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_RandomForest_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.9162259031668327,
+                "std": 0.012385883620965496,
+                "n": 3,
+                "mean ± std": "0.9162 ± 0.0124",
+                "values": [
+                    0.9218553163687554,
+                    0.902025135204557,
+                    0.9247972579271856
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9187415905831418,
+                "std": 0.010999944839051885,
+                "n": 3,
+                "mean ± std": "0.9187 ± 0.0110",
+                "values": [
+                    0.9246364596300571,
+                    0.9060506107269023,
+                    0.9255377013924658
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_MLPClassifier_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_MLPClassifier_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_MLPClassifier_seed(789).png"
+            ]
+        },
+        {
+            "model": "Label Spreading",
+            "balanced accuracy": {
+                "mean": 0.8692516396010074,
+                "std": 0.004390585346067037,
+                "n": 3,
+                "mean ± std": "0.8693 ± 0.0044",
+                "values": [
+                    0.8737225453415244,
+                    0.8649460439637742,
+                    0.8690863294977237
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8716653559237174,
+                "std": 0.0036113609168201602,
+                "n": 3,
+                "mean ± std": "0.8717 ± 0.0036",
+                "values": [
+                    0.8751643992176866,
+                    0.8679512860610524,
+                    0.8718803824924132
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Label-Spreading_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Label-Spreading_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Label-Spreading_seed(789).png"
+            ]
+        }
+    ],
+    "self training results": [
+        {
+            "model": "SelfTrained Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.8526848353774054,
+                "std": 0.0021908446329027597,
+                "n": 3,
+                "mean ± std": "0.8527 ± 0.0022",
+                "values": [
+                    0.8513596130622987,
+                    0.8552136296897365,
+                    0.8514812633801809
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8532333244151024,
+                "std": 0.00207478654953026,
+                "n": 3,
+                "mean ± std": "0.8532 ± 0.0021",
+                "values": [
+                    0.8522287685976168,
+                    0.8556191866551875,
+                    0.8518520179925028
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-NaiveBayes_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-NaiveBayes_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "SelfTrained KNN",
+            "balanced accuracy": {
+                "mean": 0.8629436536091287,
+                "std": 0.002247243384971261,
+                "n": 3,
+                "mean ± std": "0.8629 ± 0.0022",
+                "values": [
+                    0.8648066713573579,
+                    0.8635764261942261,
+                    0.8604478632758021
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8657232127754525,
+                "std": 0.00196513086343962,
+                "n": 3,
+                "mean ± std": "0.8657 ± 0.0020",
+                "values": [
+                    0.8671216979536908,
+                    0.866571522678215,
+                    0.8634764176944518
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-KNN_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-KNN_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "SelfTrained Random Forest",
+            "balanced accuracy": {
+                "mean": 0.9367748835468136,
+                "std": 0.0003508094973781143,
+                "n": 3,
+                "mean ± std": "0.9368 ± 0.0004",
+                "values": [
+                    0.9370154085097003,
+                    0.9363723479527258,
+                    0.9369368941780145
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9389500372765718,
+                "std": 0.0007289793982820913,
+                "n": 3,
+                "mean ± std": "0.9390 ± 0.0007",
+                "values": [
+                    0.9388507145982085,
+                    0.9382758117341955,
+                    0.9397235854973115
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-RandomForest_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-RandomForest_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "SelfTrained Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.9242005430953837,
+                "std": 0.005249959470352637,
+                "n": 3,
+                "mean ± std": "0.9242 ± 0.0052",
+                "values": [
+                    0.9191180538897511,
+                    0.9296033086305568,
+                    0.9238802667658431
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9265973599505801,
+                "std": 0.004804425008442376,
+                "n": 3,
+                "mean ± std": "0.9266 ± 0.0048",
+                "values": [
+                    0.9218796982191199,
+                    0.9314840852963832,
+                    0.9264282963362375
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-MLPClassifier_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-MLPClassifier_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_ST-MLPClassifier_seed(789).png"
+            ]
+        }
+    ],
+    "label spreading": [
+        {
+            "model": "Label Spreading",
+            "balanced accuracy": {
+                "mean": 0.8630226917400194,
+                "std": 0.0011005450164800284,
+                "n": 3,
+                "mean ± std": "0.8630 ± 0.0011",
+                "values": [
+                    0.8617794950985159,
+                    0.8634161543200055,
+                    0.863872425801537
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8660490332575123,
+                "std": 0.0021079718636422837,
+                "n": 3,
+                "mean ± std": "0.8660 ± 0.0021",
+                "values": [
+                    0.8636337340449313,
+                    0.8669953542140411,
+                    0.8675180115135648
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Semi-Label-Spreading_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Semi-Label-Spreading_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Semi-Label-Spreading_seed(789).png"
+            ]
+        }
+    ],
+    "label spreading stacked": [
+        {
+            "model": "Label Stacking w/ NB",
+            "balanced accuracy": {
+                "mean": 0.8579735960690206,
+                "std": 0.000946598829627408,
+                "n": 3,
+                "mean ± std": "0.8580 ± 0.0009",
+                "values": [
+                    0.8573061587302808,
+                    0.8590569445759729,
+                    0.8575576849008079
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8624625353556947,
+                "std": 0.0013800403607708987,
+                "n": 3,
+                "mean ± std": "0.8625 ± 0.0014",
+                "values": [
+                    0.8614176067754262,
+                    0.8640269231525991,
+                    0.8619430761390587
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-NB_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-NB_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-NB_seed(789).png"
+            ]
+        },
+        {
+            "model": "Label Stacking w/ KNN",
+            "balanced accuracy": {
+                "mean": 0.8594408890371622,
+                "std": 0.0020818054017608563,
+                "n": 3,
+                "mean ± std": "0.8594 ± 0.0021",
+                "values": [
+                    0.8602237238630295,
+                    0.861017793487481,
+                    0.857081149760976
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8627592592489656,
+                "std": 0.0019472278612557212,
+                "n": 3,
+                "mean ± std": "0.8628 ± 0.0019",
+                "values": [
+                    0.8624332414081284,
+                    0.8648489182723459,
+                    0.8609956180664224
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-KNN_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-KNN_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Label Stacking w/ RF",
+            "balanced accuracy": {
+                "mean": 0.9248872634377597,
+                "std": 0.005487265573268725,
+                "n": 3,
+                "mean ± std": "0.9249 ± 0.0055",
+                "values": [
+                    0.9234945842598411,
+                    0.9309366784980835,
+                    0.9202305275553545
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9276227472867699,
+                "std": 0.005702090418504811,
+                "n": 3,
+                "mean ± std": "0.9276 ± 0.0057",
+                "values": [
+                    0.925742399275118,
+                    0.934027539637651,
+                    0.9230983029475409
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-RF_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-RF_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-RF_seed(789).png"
+            ]
+        },
+        {
+            "model": "Label Stacking w/ MLP",
+            "balanced accuracy": {
+                "mean": 0.9165841657992911,
+                "std": 0.006331419078127461,
+                "n": 3,
+                "mean ± std": "0.9166 ± 0.0063",
+                "values": [
+                    0.9155170685988768,
+                    0.9233813271921706,
+                    0.9108541016068261
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9196194398514409,
+                "std": 0.005608494100210343,
+                "n": 3,
+                "mean ± std": "0.9196 ± 0.0056",
+                "values": [
+                    0.9179650330456602,
+                    0.9258690421388504,
+                    0.9150242443698121
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-MLP_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-MLP_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_LS-MLP_seed(789).png"
+            ]
+        }
+    ],
+    "co training results": [
+        {
+            "model": "Co-Training w/ NB",
+            "balanced accuracy": {
+                "mean": 0.8609350438956018,
+                "std": 0.001242418068625921,
+                "n": 3,
+                "mean ± std": "0.8609 ± 0.0012",
+                "values": [
+                    0.862345713137039,
+                    0.8600036299178081,
+                    0.8604557886319585
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8625786852812537,
+                "std": 0.0016133172313575474,
+                "n": 3,
+                "mean ± std": "0.8626 ± 0.0016",
+                "values": [
+                    0.864340924990077,
+                    0.8611744250102423,
+                    0.8622207058434421
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-NB_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-NB_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-NB_seed(789).png"
+            ]
+        },
+        {
+            "model": "Co-Training w/ KNN",
+            "balanced accuracy": {
+                "mean": 0.8852062802990556,
+                "std": 0.0018193446104094457,
+                "n": 3,
+                "mean ± std": "0.8852 ± 0.0018",
+                "values": [
+                    0.8832392123847498,
+                    0.8868285612145632,
+                    0.8855510672978536
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.8892913069282486,
+                "std": 0.001981843414964214,
+                "n": 3,
+                "mean ± std": "0.8893 ± 0.0020",
+                "values": [
+                    0.887152621309996,
+                    0.8910657888663037,
+                    0.8896555106084462
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-KNN_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-KNN_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Co-Training w/ RF",
+            "balanced accuracy": {
+                "mean": 0.9313578953142599,
+                "std": 0.001707665264477605,
+                "n": 3,
+                "mean ± std": "0.9314 ± 0.0017",
+                "values": [
+                    0.9297023205675705,
+                    0.9331132735721527,
+                    0.931258091803057
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9346012405136003,
+                "std": 0.0017238988986081902,
+                "n": 3,
+                "mean ± std": "0.9346 ± 0.0017",
+                "values": [
+                    0.9329519697875043,
+                    0.9363911514676867,
+                    0.9344606002856096
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-RF_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-RF_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-RF_seed(789).png"
+            ]
+        },
+        {
+            "model": "Co-Training w/ MLP",
+            "balanced accuracy": {
+                "mean": 0.9088226640758724,
+                "std": 0.003733709430020634,
+                "n": 3,
+                "mean ± std": "0.9088 ± 0.0037",
+                "values": [
+                    0.9122957462181102,
+                    0.9092983303713397,
+                    0.9048739156381677
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "macro f1": {
+                "mean": 0.9132881216977592,
+                "std": 0.003467923396584154,
+                "n": 3,
+                "mean ± std": "0.9133 ± 0.0035",
+                "values": [
+                    0.9167076629044729,
+                    0.9133829413903604,
+                    0.9097737607984443
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-MLP_seed(42).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-MLP_seed(256).png",
+                "results/Problem4_2/0.5/davis3\\4.2_davis3_Co-MLP_seed(789).png"
+            ]
+        }
+    ]
+}

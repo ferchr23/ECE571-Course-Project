@@ -1,0 +1,19 @@
+﻿problem,task,model,true class,predicted class,count,row %,matrices summed
+1.1,Sky Condition,Random Forest,Clear,Clear,86057,99.00143802128271,27
+1.1,Sky Condition,Random Forest,Clear,Partly-Cloudy,868,0.998561978717285,27
+1.1,Sky Condition,Random Forest,Clear,Cloudy,0,0.0,27
+1.1,Sky Condition,Random Forest,Partly-Cloudy,Clear,372,1.759114768052206,27
+1.1,Sky Condition,Random Forest,Partly-Cloudy,Partly-Cloudy,20591,97.37078545420154,27
+1.1,Sky Condition,Random Forest,Partly-Cloudy,Cloudy,184,0.8700997777462525,27
+1.1,Sky Condition,Random Forest,Cloudy,Clear,0,0.0,27
+1.1,Sky Condition,Random Forest,Cloudy,Partly-Cloudy,140,1.4781966001478197,27
+1.1,Sky Condition,Random Forest,Cloudy,Cloudy,9331,98.52180339985217,27
+1.2,Output Power,Random Forest,Low,Low,34662,89.30973177707351,27
+1.2,Output Power,Random Forest,Low,Medium,3417,8.804204993429698,27
+1.2,Output Power,Random Forest,Low,High,732,1.886063229496792,27
+1.2,Output Power,Random Forest,Medium,Low,3248,8.065156932856576,27
+1.2,Output Power,Random Forest,Medium,Medium,32036,79.54906634882796,27
+1.2,Output Power,Random Forest,Medium,High,4988,12.385776718315455,27
+1.2,Output Power,Random Forest,High,Low,1079,2.8055122204888194,27
+1.2,Output Power,Random Forest,High,Medium,1826,4.747789911596464,27
+1.2,Output Power,Random Forest,High,High,35555,92.44669786791472,27

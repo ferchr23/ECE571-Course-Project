@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton VAE",
+    "city": "davis6",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.13940838476022085,
+        "std": 0.004564019960828377,
+        "n": 3,
+        "mean ± std": "0.1394 ± 0.0046",
+        "values": [
+            0.1441507786512375,
+            0.13902780413627625,
+            0.1350465714931488
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.806012380443315,
+                "std": 0.0063536425440555025,
+                "n": 3,
+                "mean ± std": "0.8060 ± 0.0064",
+                "values": [
+                    0.8039995444791636,
+                    0.8009089586473199,
+                    0.8131286382034615
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_NaiveBayes_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_NaiveBayes_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.8404309428794945,
+                "std": 0.007779006154459315,
+                "n": 3,
+                "mean ± std": "0.8404 ± 0.0078",
+                "values": [
+                    0.8484409055074011,
+                    0.8329055481273538,
+                    0.8399463750037283
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_KNN_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_KNN_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.8670437985159657,
+                "std": 0.016247283640177995,
+                "n": 3,
+                "mean ± std": "0.8670 ± 0.0162",
+                "values": [
+                    0.878712155010557,
+                    0.8484871473085596,
+                    0.8739320932287805
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_RandomForest_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_RandomForest_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.8697588110268036,
+                "std": 0.0185606460623338,
+                "n": 3,
+                "mean ± std": "0.8698 ± 0.0186",
+                "values": [
+                    0.8842344075424994,
+                    0.8488337774240328,
+                    0.8762082481138789
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_MLPClassifier_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_MLPClassifier_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/davis6\\3.1.2_davis6_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

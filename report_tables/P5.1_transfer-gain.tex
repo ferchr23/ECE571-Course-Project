@@ -1,0 +1,18 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 5.1: transfer gain, Davis6 to Amherst, sky-condition classification. Balanced accuracy of each method $-$ target-only baseline (better of few-shot RF / MLP on the same k Amherst samples); positive = transfer helped}
+\label{tab:P5.1_transfer-gain}
+\begin{tabular}{lcccc}
+\toprule
+Method & k = 10 & k = 50 & k = 100 & k = 500 \\
+\midrule
+\textit{Target-only baseline (few-shot), absolute} & \textit{0.668 $\pm$ 0.063} {\scriptsize(RF)} & \textit{0.914 $\pm$ 0.016} {\scriptsize(RF)} & \textit{0.947 $\pm$ 0.002} {\scriptsize(RF)} & \textit{0.974 $\pm$ 0.002} {\scriptsize(RF)} \\
+\midrule
+Output recalibration & +0.222 $\pm$ 0.072 & \textbf{+0.063 $\pm$ 0.016} & +0.031 $\pm$ 0.001 & +0.008 $\pm$ 0.002 \\
+Source prediction as a feature & +0.119 $\pm$ 0.029 & +0.063 $\pm$ 0.015 & \textbf{+0.031 $\pm$ 0.003} & \textbf{+0.009 $\pm$ 0.002} \\
+Fine-tuning, head only & +0.249 $\pm$ 0.061 & +0.047 $\pm$ 0.021 & +0.022 $\pm$ 0.002 & -0.005 $\pm$ 0.005 \\
+Fine-tuning, full network & \textbf{+0.275 $\pm$ 0.063} & +0.040 $\pm$ 0.010 & +0.019 $\pm$ 0.003 & -0.002 $\pm$ 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table}

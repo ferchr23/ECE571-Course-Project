@@ -1,0 +1,23 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 5.2: transfer Davis6 to Amherst, output-power classification, Balanced accuracy vs. number of labeled target samples k}
+\label{tab:P5.2_balanced-accuracy}
+\begin{tabular}{lcccc}
+\toprule
+Method & k = 10 & k = 50 & k = 100 & k = 500 \\
+\midrule
+\textit{In-domain, all Amherst labels (Problem 1.2)} & \textit{0.748 $\pm$ 0.004} {\scriptsize(RF)} & \textit{0.748 $\pm$ 0.004} {\scriptsize(RF)} & \textit{0.748 $\pm$ 0.004} {\scriptsize(RF)} & \textit{0.748 $\pm$ 0.004} {\scriptsize(RF)} \\
+\midrule
+Zero-shot, best scikit-learn model & \textbf{0.581 $\pm$ 0.000} {\scriptsize(NB)} & 0.581 $\pm$ 0.000 {\scriptsize(NB)} & 0.581 $\pm$ 0.000 {\scriptsize(NB)} & 0.581 $\pm$ 0.000 {\scriptsize(NB)} \\
+Zero-shot, PyTorch MLP & 0.518 $\pm$ 0.015 & 0.518 $\pm$ 0.015 & 0.518 $\pm$ 0.015 & 0.518 $\pm$ 0.015 \\
+Few-shot, Random Forest on k target samples & 0.538 $\pm$ 0.031 & 0.685 $\pm$ 0.010 & 0.702 $\pm$ 0.013 & 0.737 $\pm$ 0.002 \\
+Few-shot, MLP on k target samples & 0.497 $\pm$ 0.037 & 0.572 $\pm$ 0.049 & 0.603 $\pm$ 0.038 & 0.731 $\pm$ 0.005 \\
+\midrule
+Output recalibration & 0.514 $\pm$ 0.036 & 0.599 $\pm$ 0.010 & 0.623 $\pm$ 0.015 & 0.651 $\pm$ 0.009 \\
+Source prediction as a feature & 0.549 $\pm$ 0.028 & \textbf{0.688 $\pm$ 0.016} & \textbf{0.709 $\pm$ 0.011} & \textbf{0.739 $\pm$ 0.002} \\
+Fine-tuning, head only & 0.572 $\pm$ 0.017 & 0.616 $\pm$ 0.023 & 0.658 $\pm$ 0.028 & 0.706 $\pm$ 0.022 \\
+Fine-tuning, full network & 0.563 $\pm$ 0.007 & 0.628 $\pm$ 0.005 & 0.657 $\pm$ 0.005 & 0.734 $\pm$ 0.007 \\
+\bottomrule
+\end{tabular}
+\end{table}

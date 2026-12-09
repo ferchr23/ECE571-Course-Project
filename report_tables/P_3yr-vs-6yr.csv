@@ -1,0 +1,97 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,Davis 3-yr,balanced accuracy,,0.9677693028379745,0.0008616998658811766,3,0.968 ± 0.001,False
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,Davis 6-yr,balanced accuracy,,0.9851454651565726,0.0007910244613226768,3,0.985 ± 0.001,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,Huron 3-yr,balanced accuracy,,0.9761628176081568,0.001392098764712552,3,0.976 ± 0.001,False
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,Huron 6-yr,balanced accuracy,,0.9849997487360889,0.0008190876090527991,3,0.985 ± 0.001,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,La Jolla 3-yr,balanced accuracy,,0.9784247935483211,0.005013304263650712,3,0.978 ± 0.005,False
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,La Jolla 6-yr,balanced accuracy,,0.9812720714784268,0.0005959039415200912,3,0.981 ± 0.001,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,Santa Barbara 3-yr,balanced accuracy,,0.9773493439107858,0.0006917283060623139,3,0.977 ± 0.001,False
+P_3yr-vs-6yr,Problem 1: Random Forest,Sky Condition,method,Santa Barbara 6-yr,balanced accuracy,,0.9861021826065496,0.00031281334549500847,3,0.986 ± 0.000,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,Davis 3-yr,balanced accuracy,,0.9433504351459225,0.0003507766132085029,3,0.943 ± 0.000,False
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,Davis 6-yr,balanced accuracy,,0.9458372727191366,0.0009366771112862765,3,0.946 ± 0.001,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,Huron 3-yr,balanced accuracy,,0.8918921696775125,0.00170701937701787,3,0.892 ± 0.002,False
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,Huron 6-yr,balanced accuracy,,0.9141039221849748,0.001745148571638637,3,0.914 ± 0.002,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,La Jolla 3-yr,balanced accuracy,,0.8222031739261993,0.0018197963436856247,3,0.822 ± 0.002,False
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,La Jolla 6-yr,balanced accuracy,,0.8335203542215628,0.0020684086895174122,3,0.834 ± 0.002,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,Santa Barbara 3-yr,balanced accuracy,,0.8423160451551768,0.004724276307568997,3,0.842 ± 0.005,True
+P_3yr-vs-6yr,Problem 1: Random Forest,Output Power,method,Santa Barbara 6-yr,balanced accuracy,,0.8405199632518405,0.0024806756018808736,3,0.841 ± 0.002,False
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,Davis 3-yr,normalized rmse,,0.07233941827097405,0.0008338163120981184,3,0.072 ± 0.001,True
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,Davis 6-yr,normalized rmse,,0.10136898796963374,0.001639081368982269,3,0.101 ± 0.002,False
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,Huron 3-yr,normalized rmse,,0.06372936319716978,0.001639633750994511,3,0.064 ± 0.002,True
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,Huron 6-yr,normalized rmse,,0.08429936029530195,0.002062204299383141,3,0.084 ± 0.002,False
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,La Jolla 3-yr,normalized rmse,,0.1351332853025298,0.003590837517519563,3,0.135 ± 0.004,False
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,La Jolla 6-yr,normalized rmse,,0.13217146398594562,0.0010355898144386862,3,0.132 ± 0.001,True
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,Santa Barbara 3-yr,normalized rmse,,0.19356951754658705,0.005632092442087349,3,0.194 ± 0.006,True
+P_3yr-vs-6yr,Problem 2: MLP Regressor,Same-city (nRMSE),method,Santa Barbara 6-yr,normalized rmse,,0.22037076113355814,0.004470143396534547,3,0.220 ± 0.004,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,Davis 3-yr,balanced accuracy,,0.8408101625393996,0.030115273683877942,3,0.841 ± 0.030,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,Davis 6-yr,balanced accuracy,,0.8882503653037044,0.032075958347768385,3,0.888 ± 0.032,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,Huron 3-yr,balanced accuracy,,0.8024894586539276,0.014645466383319927,3,0.802 ± 0.015,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,Huron 6-yr,balanced accuracy,,0.8805172725441398,0.04932966403914647,3,0.881 ± 0.049,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,La Jolla 3-yr,balanced accuracy,,0.7860765183843546,0.048326942714733145,3,0.786 ± 0.048,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,La Jolla 6-yr,balanced accuracy,,0.8337105728634174,0.0857974122846622,3,0.834 ± 0.086,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,Santa Barbara 3-yr,balanced accuracy,,0.7543773973565453,0.014739135651134131,3,0.754 ± 0.015,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,Santa Barbara 6-yr,balanced accuracy,,0.8273156759829868,0.04490014467031554,3,0.827 ± 0.045,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,Davis 3-yr,balanced accuracy,,0.872889151607484,0.006798942081571999,3,0.873 ± 0.007,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,Davis 6-yr,balanced accuracy,,0.8878449740790822,0.01274690375877174,3,0.888 ± 0.013,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,Huron 3-yr,balanced accuracy,,0.8474688998383467,0.011605166294867944,3,0.847 ± 0.012,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,Huron 6-yr,balanced accuracy,,0.8554085604217301,0.008474745541186697,3,0.855 ± 0.008,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,La Jolla 3-yr,balanced accuracy,,0.7713305718352529,0.002452806885750625,3,0.771 ± 0.002,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,La Jolla 6-yr,balanced accuracy,,0.7666630085620154,0.005151512199527552,3,0.767 ± 0.005,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,Santa Barbara 3-yr,balanced accuracy,,0.6861172891472603,0.010769476207878057,3,0.686 ± 0.011,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,Santa Barbara 6-yr,balanced accuracy,,0.728134714090111,0.0129372849907725,3,0.728 ± 0.013,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,Davis 3-yr,normalized rmse,,0.093814409543789,0.005573851401838072,3,0.094 ± 0.006,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,Davis 6-yr,normalized rmse,,0.11991805956146835,0.009543621611606051,3,0.120 ± 0.010,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,Huron 3-yr,normalized rmse,,0.0867313608692132,0.0036347702595859012,3,0.087 ± 0.004,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,Huron 6-yr,normalized rmse,,0.109439350479225,0.010932938287579979,3,0.109 ± 0.011,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,La Jolla 3-yr,normalized rmse,,0.1456483575391467,0.01471894406355275,3,0.146 ± 0.015,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,La Jolla 6-yr,normalized rmse,,0.14954442559883163,0.016710073678403728,3,0.150 ± 0.017,False
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,Santa Barbara 3-yr,normalized rmse,,0.19986576609993997,0.004190383930961839,3,0.200 ± 0.004,True
+P_3yr-vs-6yr,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,Santa Barbara 6-yr,normalized rmse,,0.21123388907543658,0.003994726895319374,3,0.211 ± 0.004,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,Davis 3-yr,balanced accuracy,,0.9474667298452615,0.007065390202180289,3,0.947 ± 0.007,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,Davis 6-yr,balanced accuracy,,0.9656214834957174,0.003406531059622868,3,0.966 ± 0.003,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,Huron 3-yr,balanced accuracy,,0.9190224964454257,0.025846214930315,3,0.919 ± 0.026,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,Huron 6-yr,balanced accuracy,,0.9642724932172971,0.004583160662857527,3,0.964 ± 0.005,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,La Jolla 3-yr,balanced accuracy,,0.9435670587313248,0.020205581175538525,3,0.944 ± 0.020,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,La Jolla 6-yr,balanced accuracy,,0.9741072865877675,0.00320574248777289,3,0.974 ± 0.003,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,Santa Barbara 3-yr,balanced accuracy,,0.9423872404706333,0.006033321097246419,3,0.942 ± 0.006,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,Santa Barbara 6-yr,balanced accuracy,,0.9785962387595987,0.0023217282560398476,3,0.979 ± 0.002,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,Davis 3-yr,balanced accuracy,,0.9634725834052594,0.0029919871399906313,3,0.963 ± 0.003,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,Davis 6-yr,balanced accuracy,,0.9782577948663728,0.0030965371552170904,3,0.978 ± 0.003,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,Huron 3-yr,balanced accuracy,,0.9582480372816956,0.003922581435634633,3,0.958 ± 0.004,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,Huron 6-yr,balanced accuracy,,0.9759278895006603,0.0011093033073786293,3,0.976 ± 0.001,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,La Jolla 3-yr,balanced accuracy,,0.9700996969021464,0.005392176506089093,3,0.970 ± 0.005,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,La Jolla 6-yr,balanced accuracy,,0.979055013553065,0.0015552589101714479,3,0.979 ± 0.002,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,Santa Barbara 3-yr,balanced accuracy,,0.9743359339109522,0.00479692088503276,3,0.974 ± 0.005,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,Santa Barbara 6-yr,balanced accuracy,,0.9839277880717233,0.0026775174015830844,3,0.984 ± 0.003,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,Davis 3-yr,balanced accuracy,,0.9651489135150207,0.005845819014037778,3,0.965 ± 0.006,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,Davis 6-yr,balanced accuracy,,0.9804992225114303,0.0013964412530238373,3,0.980 ± 0.001,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,Huron 3-yr,balanced accuracy,,0.963079556747923,0.0054662127455702,3,0.963 ± 0.005,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,Huron 6-yr,balanced accuracy,,0.9820846956574667,0.0011975588915068454,3,0.982 ± 0.001,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,La Jolla 3-yr,balanced accuracy,,0.9732850162900132,0.007066880831794581,3,0.973 ± 0.007,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,La Jolla 6-yr,balanced accuracy,,0.9800584328989448,0.0012519572022212542,3,0.980 ± 0.001,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,Santa Barbara 3-yr,balanced accuracy,,0.9786347706962926,0.0031915669332035516,3,0.979 ± 0.003,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,Santa Barbara 6-yr,balanced accuracy,,0.9847170885234174,0.0014512699415208702,3,0.985 ± 0.001,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,Davis 3-yr,balanced accuracy,,0.9210746219623451,0.0014413775045906728,3,0.921 ± 0.001,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,Davis 6-yr,balanced accuracy,,0.9254507909258737,0.0022685414191558123,3,0.925 ± 0.002,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,Huron 3-yr,balanced accuracy,,0.849844517124157,0.005003828508395502,3,0.850 ± 0.005,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,Huron 6-yr,balanced accuracy,,0.8706543036710791,0.005860074407266924,3,0.871 ± 0.006,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,La Jolla 3-yr,balanced accuracy,,0.7981033911331957,0.004395303011633818,3,0.798 ± 0.004,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,La Jolla 6-yr,balanced accuracy,,0.81432893647205,0.0038509916321872732,3,0.814 ± 0.004,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,Santa Barbara 3-yr,balanced accuracy,,0.7862741750996246,0.012853099653600236,3,0.786 ± 0.013,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,Santa Barbara 6-yr,balanced accuracy,,0.8045426204686771,0.025564353786723986,3,0.805 ± 0.026,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,Davis 3-yr,balanced accuracy,,0.9341156336774828,0.0017242144729603458,3,0.934 ± 0.002,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,Davis 6-yr,balanced accuracy,,0.9383842194850317,0.0018066864442641585,3,0.938 ± 0.002,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,Huron 3-yr,balanced accuracy,,0.8752258329674322,0.003104461077412697,3,0.875 ± 0.003,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,Huron 6-yr,balanced accuracy,,0.9014891892847793,0.000624512345561859,3,0.901 ± 0.001,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,La Jolla 3-yr,balanced accuracy,,0.8120879907045446,0.003973928003848498,3,0.812 ± 0.004,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,La Jolla 6-yr,balanced accuracy,,0.8314033148902121,0.002656267583163254,3,0.831 ± 0.003,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,Santa Barbara 3-yr,balanced accuracy,,0.8251417454625228,0.0030740201663945234,3,0.825 ± 0.003,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,Santa Barbara 6-yr,balanced accuracy,,0.8318836632960785,0.009289688628723664,3,0.832 ± 0.009,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,Davis 3-yr,balanced accuracy,,0.9367748835468136,0.0003508094973781143,3,0.937 ± 0.000,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,Davis 6-yr,balanced accuracy,,0.9426766395410162,0.0017275220563727953,3,0.943 ± 0.002,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,Huron 3-yr,balanced accuracy,,0.8833322255080797,0.0015403042777928939,3,0.883 ± 0.002,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,Huron 6-yr,balanced accuracy,,0.9065598880790436,0.0018162289556435242,3,0.907 ± 0.002,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,La Jolla 3-yr,balanced accuracy,,0.8252983785809415,0.004078533486254878,3,0.825 ± 0.004,False
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,La Jolla 6-yr,balanced accuracy,,0.8296692731896752,0.002884940120188587,3,0.830 ± 0.003,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,Santa Barbara 3-yr,balanced accuracy,,0.8319944972465515,0.0019459636563168249,3,0.832 ± 0.002,True
+P_3yr-vs-6yr,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,Santa Barbara 6-yr,balanced accuracy,,0.8290315831098667,0.0010512396814157795,3,0.829 ± 0.001,False

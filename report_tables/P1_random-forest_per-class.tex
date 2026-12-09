@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 1: per-class metrics of the Random Forest classifier, mean over 9 cities}
+\label{tab:P1_random-forest_per-class}
+\begin{tabular}{lcccc}
+\toprule
+Class & Precision & Recall & F1 & Test samples per city \\
+\midrule
+\multicolumn{5}{l}{\textbf{Sky Condition}} \\
+Clear & 0.996 $\pm$ 0.000 & 0.989 $\pm$ 0.000 & 0.993 $\pm$ 0.000 & 3219 $\pm$ 0 \\
+Partly-Cloudy & 0.946 $\pm$ 0.003 & 0.973 $\pm$ 0.001 & 0.959 $\pm$ 0.001 & 783 $\pm$ 0 \\
+Cloudy & 0.984 $\pm$ 0.001 & 0.978 $\pm$ 0.003 & 0.981 $\pm$ 0.001 & 351 $\pm$ 0 \\
+\midrule
+\multicolumn{5}{l}{\textbf{Output Power}} \\
+Low & 0.892 $\pm$ 0.001 & 0.882 $\pm$ 0.002 & 0.885 $\pm$ 0.002 & 1437 $\pm$ 0 \\
+Medium & 0.852 $\pm$ 0.003 & 0.787 $\pm$ 0.002 & 0.817 $\pm$ 0.002 & 1492 $\pm$ 0 \\
+High & 0.859 $\pm$ 0.002 & 0.925 $\pm$ 0.002 & 0.889 $\pm$ 0.001 & 1424 $\pm$ 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

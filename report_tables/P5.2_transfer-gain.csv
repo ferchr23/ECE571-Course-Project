@@ -1,0 +1,21 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P5.2_transfer-gain,,"Target-only baseline (few-shot), absolute",reference,k = 10,balanced accuracy,RF,0.5379930698635278,0.03138986912731604,3,0.538 ± 0.031,False
+P5.2_transfer-gain,,"Target-only baseline (few-shot), absolute",reference,k = 50,balanced accuracy,RF,0.6850994436145733,0.010465939984755398,3,0.685 ± 0.010,False
+P5.2_transfer-gain,,"Target-only baseline (few-shot), absolute",reference,k = 100,balanced accuracy,RF,0.7019018670703794,0.012860920401942264,3,0.702 ± 0.013,False
+P5.2_transfer-gain,,"Target-only baseline (few-shot), absolute",reference,k = 500,balanced accuracy,RF,0.7370170008947813,0.0017272151282624769,3,0.737 ± 0.002,False
+P5.2_transfer-gain,,Output recalibration,method,k = 10,balanced accuracy,,-0.02360603141672864,0.007148228974385228,3,-0.024 ± 0.007,False
+P5.2_transfer-gain,,Output recalibration,method,k = 50,balanced accuracy,,-0.0858943096978086,0.020050207755839905,3,-0.086 ± 0.020,False
+P5.2_transfer-gain,,Output recalibration,method,k = 100,balanced accuracy,,-0.0791627092349682,0.0233817540317892,3,-0.079 ± 0.023,False
+P5.2_transfer-gain,,Output recalibration,method,k = 500,balanced accuracy,,-0.08582086877164812,0.006813903239099475,3,-0.086 ± 0.007,False
+P5.2_transfer-gain,,Source prediction as a feature,method,k = 10,balanced accuracy,,0.010959617902702537,0.006153920948555473,3,+0.011 ± 0.006,False
+P5.2_transfer-gain,,Source prediction as a feature,method,k = 50,balanced accuracy,,0.0027881290666798377,0.008849975995983113,3,+0.003 ± 0.009,True
+P5.2_transfer-gain,,Source prediction as a feature,method,k = 100,balanced accuracy,,0.00700377898000526,0.00296776343966826,3,+0.007 ± 0.003,True
+P5.2_transfer-gain,,Source prediction as a feature,method,k = 500,balanced accuracy,,0.002314992099111716,0.0013611610653492252,3,+0.002 ± 0.001,True
+P5.2_transfer-gain,,"Fine-tuning, head only",method,k = 10,balanced accuracy,,0.034231454131385654,0.028273927221891267,3,+0.034 ± 0.028,True
+P5.2_transfer-gain,,"Fine-tuning, head only",method,k = 50,balanced accuracy,,-0.06938512125077574,0.027876170064274286,3,-0.069 ± 0.028,False
+P5.2_transfer-gain,,"Fine-tuning, head only",method,k = 100,balanced accuracy,,-0.04346079282450525,0.03775369533604175,3,-0.043 ± 0.038,False
+P5.2_transfer-gain,,"Fine-tuning, head only",method,k = 500,balanced accuracy,,-0.030624559486757314,0.02221510163515611,3,-0.031 ± 0.022,False
+P5.2_transfer-gain,,"Fine-tuning, full network",method,k = 10,balanced accuracy,,0.025279368388110696,0.03404146566703691,3,+0.025 ± 0.034,False
+P5.2_transfer-gain,,"Fine-tuning, full network",method,k = 50,balanced accuracy,,-0.05736873693398825,0.010037615570267134,3,-0.057 ± 0.010,False
+P5.2_transfer-gain,,"Fine-tuning, full network",method,k = 100,balanced accuracy,,-0.04518193154478445,0.01319807530601959,3,-0.045 ± 0.013,False
+P5.2_transfer-gain,,"Fine-tuning, full network",method,k = 500,balanced accuracy,,-0.0032276464210814946,0.007553382184431707,3,-0.003 ± 0.008,False

@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.1",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "sntbarb3",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.14196877926588058,
+        "std": 0.02812716364511902,
+        "n": 3,
+        "mean ± std": "0.1420 ± 0.0281",
+        "values": [
+            0.15881788730621338,
+            0.10949806123971939,
+            0.15759038925170898
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.7095985559178337,
+                "std": 0.04095819518695993,
+                "n": 3,
+                "mean ± std": "0.7096 ± 0.0410",
+                "values": [
+                    0.6867789589374942,
+                    0.7568834606547349,
+                    0.6851332481612721
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.7591082954490007,
+                "std": 0.021464556307249874,
+                "n": 3,
+                "mean ± std": "0.7591 ± 0.0215",
+                "values": [
+                    0.751318193108609,
+                    0.742626572914516,
+                    0.7833801203238774
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.7484123981361829,
+                "std": 0.012948832238136204,
+                "n": 3,
+                "mean ± std": "0.7484 ± 0.0129",
+                "values": [
+                    0.7562589936351527,
+                    0.7334666024557362,
+                    0.7555115983176597
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7543773973565453,
+                "std": 0.014739135651134131,
+                "n": 3,
+                "mean ± std": "0.7544 ± 0.0147",
+                "values": [
+                    0.7382557841366862,
+                    0.7577146131570922,
+                    0.7671617947758573
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Sky-Condition/sntbarb3\\3.1.1_sntbarb3_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

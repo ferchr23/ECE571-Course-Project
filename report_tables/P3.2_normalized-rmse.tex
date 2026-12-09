@@ -1,0 +1,35 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 3.2: output-power regression after dimension reduction. Same-city and sequence: mean over 9 cities; cross-city: trained on Davis6, mean over 3 target cities. nRMSE, best base model per method and d}
+\label{tab:P3.2_normalized-rmse}
+\begin{tabular}{lccc}
+\toprule
+Features & d = 2 & d = 5 & d = 10 \\
+\midrule
+\multicolumn{4}{l}{\textbf{Same-city}} \\
+Raw features, no reduction (Problem 2.1) & \textbf{0.152 $\pm$ 0.000} {\scriptsize(LR)} & \textbf{0.152 $\pm$ 0.000} {\scriptsize(LR)} & 0.152 $\pm$ 0.000 {\scriptsize(LR)} \\
+\midrule
+PCA & 0.194 $\pm$ 0.001 {\scriptsize(MLP)} & 0.168 $\pm$ 0.001 {\scriptsize(MLP)} & 0.155 $\pm$ 0.001 {\scriptsize(MLP)} \\
+KPCA & 0.207 $\pm$ 0.002 {\scriptsize(MLP)} & 0.178 $\pm$ 0.002 {\scriptsize(MLP)} & 0.161 $\pm$ 0.003 {\scriptsize(MLP)} \\
+AE & 0.198 $\pm$ 0.006 {\scriptsize(MLP)} & 0.160 $\pm$ 0.005 {\scriptsize(MLP)} & \textbf{0.146 $\pm$ 0.002} {\scriptsize(MLP)} \\
+VAE & 0.195 $\pm$ 0.005 {\scriptsize(MLP)} & 0.170 $\pm$ 0.002 {\scriptsize(MLP)} & 0.163 $\pm$ 0.002 {\scriptsize(MLP)} \\
+\midrule
+\multicolumn{4}{l}{\textbf{Cross-city}} \\
+Raw features, no reduction (Problem 2.2) & \textbf{0.181 $\pm$ 0.004} {\scriptsize(MLP)} & \textbf{0.181 $\pm$ 0.004} {\scriptsize(MLP)} & \textbf{0.181 $\pm$ 0.004} {\scriptsize(MLP)} \\
+\midrule
+PCA & 0.281 $\pm$ 0.001 {\scriptsize(MLP)} & 0.275 $\pm$ 0.005 {\scriptsize(MLP)} & 0.200 $\pm$ 0.002 {\scriptsize(MLP)} \\
+KPCA & 0.257 $\pm$ 0.002 {\scriptsize(MLP)} & 0.276 $\pm$ 0.008 {\scriptsize(MLP)} & 0.280 $\pm$ 0.009 {\scriptsize(LR)} \\
+AE & 0.265 $\pm$ 0.000 {\scriptsize(MLP)} & 0.248 $\pm$ 0.019 {\scriptsize(MLP)} & 0.195 $\pm$ 0.012 {\scriptsize(MLP)} \\
+VAE & 0.276 $\pm$ 0.008 {\scriptsize(MLP)} & 0.260 $\pm$ 0.005 {\scriptsize(MLP)} & 0.252 $\pm$ 0.023 {\scriptsize(MLP)} \\
+\midrule
+\multicolumn{4}{l}{\textbf{Sequence}} \\
+Raw features, no reduction (Problem 2.3) & \textbf{0.125 $\pm$ 0.001} {\scriptsize(GRU)} & \textbf{0.125 $\pm$ 0.001} {\scriptsize(GRU)} & \textbf{0.125 $\pm$ 0.001} {\scriptsize(GRU)} \\
+\midrule
+PCA & 0.168 $\pm$ 0.002 {\scriptsize(GRU)} & 0.154 $\pm$ 0.001 {\scriptsize(GRU)} & 0.133 $\pm$ 0.001 {\scriptsize(GRU)} \\
+KPCA & 0.179 $\pm$ 0.001 {\scriptsize(Transformer)} & 0.162 $\pm$ 0.001 {\scriptsize(RNN)} & 0.149 $\pm$ 0.001 {\scriptsize(GRU)} \\
+AE & 0.180 $\pm$ 0.002 {\scriptsize(Transformer)} & 0.156 $\pm$ 0.002 {\scriptsize(GRU)} & 0.132 $\pm$ 0.001 {\scriptsize(GRU)} \\
+VAE & 0.177 $\pm$ 0.002 {\scriptsize(Transformer)} & 0.163 $\pm$ 0.003 {\scriptsize(Transformer)} & 0.159 $\pm$ 0.004 {\scriptsize(GRU)} \\
+\bottomrule
+\end{tabular}
+\end{table}

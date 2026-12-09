@@ -1,0 +1,25 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P1_random-forest_per-class,Sky Condition,Clear,method,Precision,precision,,0.9961308383312598,0.00018121342649203264,3,0.996 ± 0.000,False
+P1_random-forest_per-class,Sky Condition,Clear,method,Recall,recall,,0.9892248070064845,0.00041489063956716535,3,0.989 ± 0.000,False
+P1_random-forest_per-class,Sky Condition,Clear,method,F1,f1-score,,0.9926595672772923,0.0001547543795174388,3,0.993 ± 0.000,False
+P1_random-forest_per-class,Sky Condition,Clear,method,Test samples per city,support,,3219.444444444444,5.569494857771083e-13,3,3219 ± 0,False
+P1_random-forest_per-class,Sky Condition,Partly-Cloudy,method,Precision,precision,,0.9461442960352212,0.0029584401166497768,3,0.946 ± 0.003,False
+P1_random-forest_per-class,Sky Condition,Partly-Cloudy,method,Recall,recall,,0.9733662818242781,0.0014496914198963613,3,0.973 ± 0.001,False
+P1_random-forest_per-class,Sky Condition,Partly-Cloudy,method,F1,f1-score,,0.9594232836930034,0.0009759112373365713,3,0.959 ± 0.001,False
+P1_random-forest_per-class,Sky Condition,Partly-Cloudy,method,Test samples per city,support,,783.2222222222222,0.0,3,783 ± 0,False
+P1_random-forest_per-class,Sky Condition,Cloudy,method,Precision,precision,,0.9844460857870149,0.000934640068079224,3,0.984 ± 0.001,False
+P1_random-forest_per-class,Sky Condition,Cloudy,method,Recall,recall,,0.9780587041534227,0.00313883013943503,3,0.978 ± 0.003,False
+P1_random-forest_per-class,Sky Condition,Cloudy,method,F1,f1-score,,0.9811071702092575,0.0011309106489810275,3,0.981 ± 0.001,False
+P1_random-forest_per-class,Sky Condition,Cloudy,method,Test samples per city,support,,350.77777777777777,0.0,3,351 ± 0,False
+P1_random-forest_per-class,Output Power,Low,method,Precision,precision,,0.8915559350871692,0.0010991451418004817,3,0.892 ± 0.001,False
+P1_random-forest_per-class,Output Power,Low,method,Recall,recall,,0.881656098801192,0.0019928587282452004,3,0.882 ± 0.002,False
+P1_random-forest_per-class,Output Power,Low,method,F1,f1-score,,0.8854847401647247,0.0016173228245252675,3,0.885 ± 0.002,False
+P1_random-forest_per-class,Output Power,Low,method,Test samples per city,support,,1437.4444444444443,0.0,3,1437 ± 0,False
+P1_random-forest_per-class,Output Power,Medium,method,Precision,precision,,0.8521864648416001,0.0028998287815885705,3,0.852 ± 0.003,False
+P1_random-forest_per-class,Output Power,Medium,method,Recall,recall,,0.7871336862336485,0.0020932745762492623,3,0.787 ± 0.002,False
+P1_random-forest_per-class,Output Power,Medium,method,F1,f1-score,,0.8170098674460314,0.0018399967294120039,3,0.817 ± 0.002,False
+P1_random-forest_per-class,Output Power,Medium,method,Test samples per city,support,,1491.5555555555557,0.0,3,1492 ± 0,False
+P1_random-forest_per-class,Output Power,High,method,Precision,precision,,0.8586405563691747,0.001561002637193786,3,0.859 ± 0.002,False
+P1_random-forest_per-class,Output Power,High,method,Recall,recall,,0.9249732154914551,0.002137854044954465,3,0.925 ± 0.002,False
+P1_random-forest_per-class,Output Power,High,method,F1,f1-score,,0.8892998996531535,0.0013828107073114292,3,0.889 ± 0.001,False
+P1_random-forest_per-class,Output Power,High,method,Test samples per city,support,,1424.4444444444443,0.0,3,1424 ± 0,False

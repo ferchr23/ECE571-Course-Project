@@ -1,0 +1,22 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P4.1_macro-f1,,"Fully supervised, all labels (Problem 1.1)",reference,p = 0.1,macro f1,MLP,0.9817698009544934,0.0003952980733608305,3,0.982 ± 0.000,False
+P4.1_macro-f1,,"Fully supervised, all labels (Problem 1.1)",reference,p = 0.3,macro f1,MLP,0.9817698009544934,0.0003952980733608305,3,0.982 ± 0.000,False
+P4.1_macro-f1,,"Fully supervised, all labels (Problem 1.1)",reference,p = 0.5,macro f1,MLP,0.9817698009544934,0.0003952980733608305,3,0.982 ± 0.000,False
+P4.1_macro-f1,,"Supervised, labeled part only",baseline,p = 0.1,macro f1,RF,0.9604996115513899,0.003800757943102525,3,0.960 ± 0.004,True
+P4.1_macro-f1,,"Supervised, labeled part only",baseline,p = 0.3,macro f1,RF,0.9717068911407707,0.002104862105242309,3,0.972 ± 0.002,True
+P4.1_macro-f1,,"Supervised, labeled part only",baseline,p = 0.5,macro f1,RF,0.975645147674847,0.0017697301342572672,3,0.976 ± 0.002,True
+P4.1_macro-f1,,"Label spreading, labeled part only",baseline,p = 0.1,macro f1,,0.8576271900780889,0.005223380283132855,3,0.858 ± 0.005,False
+P4.1_macro-f1,,"Label spreading, labeled part only",baseline,p = 0.3,macro f1,,0.8833339076170829,0.0029314699893286263,3,0.883 ± 0.003,False
+P4.1_macro-f1,,"Label spreading, labeled part only",baseline,p = 0.5,macro f1,,0.8894177860505131,0.0012596516524011952,3,0.889 ± 0.001,False
+P4.1_macro-f1,,Self-training,method,p = 0.1,macro f1,RF,0.9563336507844893,0.0032582805179571087,3,0.956 ± 0.003,False
+P4.1_macro-f1,,Self-training,method,p = 0.3,macro f1,RF,0.9708804953184705,0.001983478621493098,3,0.971 ± 0.002,False
+P4.1_macro-f1,,Self-training,method,p = 0.5,macro f1,RF,0.9741128150517738,0.001906360829360732,3,0.974 ± 0.002,False
+P4.1_macro-f1,,Label spreading,method,p = 0.1,macro f1,,0.8230581725202798,0.006426500549600163,3,0.823 ± 0.006,False
+P4.1_macro-f1,,Label spreading,method,p = 0.3,macro f1,,0.8701312198865717,0.0026265548097029927,3,0.870 ± 0.003,False
+P4.1_macro-f1,,Label spreading,method,p = 0.5,macro f1,,0.8832159692529576,0.0033742846337803715,3,0.883 ± 0.003,False
+P4.1_macro-f1,,Label spreading pseudo-labels + classifier,method,p = 0.1,macro f1,RF,0.8964443401951024,0.0024553922426296085,3,0.896 ± 0.002,False
+P4.1_macro-f1,,Label spreading pseudo-labels + classifier,method,p = 0.3,macro f1,RF,0.9479781185819718,0.002368970518672582,3,0.948 ± 0.002,False
+P4.1_macro-f1,,Label spreading pseudo-labels + classifier,method,p = 0.5,macro f1,RF,0.961813680544874,0.000864477100755141,3,0.962 ± 0.001,False
+P4.1_macro-f1,,Co-training,method,p = 0.1,macro f1,RF,0.8994131173831792,0.0038144107341571264,3,0.899 ± 0.004,False
+P4.1_macro-f1,,Co-training,method,p = 0.3,macro f1,RF,0.9465035133417019,0.00155378257500567,3,0.947 ± 0.002,False
+P4.1_macro-f1,,Co-training,method,p = 0.5,macro f1,RF,0.9634823750227235,0.0005732563095205977,3,0.963 ± 0.001,False

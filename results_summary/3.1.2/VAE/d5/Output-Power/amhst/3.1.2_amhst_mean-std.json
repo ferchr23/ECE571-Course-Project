@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton VAE",
+    "city": "amhst",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.13070773084958395,
+        "std": 0.0023100456210994116,
+        "n": 3,
+        "mean ± std": "0.1307 ± 0.0023",
+        "values": [
+            0.1296190768480301,
+            0.13336095213890076,
+            0.12914316356182098
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.7114726184639677,
+                "std": 0.020286189273862686,
+                "n": 3,
+                "mean ± std": "0.7115 ± 0.0203",
+                "values": [
+                    0.7206106981418289,
+                    0.6882246841153029,
+                    0.7255824731347712
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.7202441922651207,
+                "std": 0.0021144107767086303,
+                "n": 3,
+                "mean ± std": "0.7202 ± 0.0021",
+                "values": [
+                    0.7178839120142539,
+                    0.7219652027869411,
+                    0.7208834619941671
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_KNN_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_KNN_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.7313761087560106,
+                "std": 0.0031349116129931577,
+                "n": 3,
+                "mean ± std": "0.7314 ± 0.0031",
+                "values": [
+                    0.7299314042646641,
+                    0.7349728813816546,
+                    0.7292240406217129
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7412954516363602,
+                "std": 0.002397612833364175,
+                "n": 3,
+                "mean ± std": "0.7413 ± 0.0024",
+                "values": [
+                    0.740386177057923,
+                    0.7394854781191778,
+                    0.7440146997319799
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/amhst\\3.1.2_amhst_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

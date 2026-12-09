@@ -1,0 +1,25 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 2: output-power regression. Same-city and sequence: mean over 9 cities; cross-city: trained on Davis6, mean over 3 target cities}
+\label{tab:P2_models}
+\begin{tabular}{lccc}
+\toprule
+Model & RMSE & nRMSE & MAE \\
+\midrule
+\multicolumn{4}{l}{\textbf{Same-city}} \\
+Linear Regression & 10.20 $\pm$ 0.00 & \textbf{0.152 $\pm$ 0.000} & 6.82 $\pm$ 0.00 \\
+Multi Layer Perceptron Regressor & \textbf{10.09 $\pm$ 0.10} & 0.153 $\pm$ 0.002 & \textbf{6.61 $\pm$ 0.10} \\
+\midrule
+\multicolumn{4}{l}{\textbf{Cross-city}} \\
+Linear Regression & 9.21 $\pm$ 0.00 & 0.189 $\pm$ 0.000 & 6.87 $\pm$ 0.00 \\
+Multi Layer Perceptron Regressor & \textbf{8.80 $\pm$ 0.19} & \textbf{0.181 $\pm$ 0.004} & \textbf{6.65 $\pm$ 0.19} \\
+\midrule
+\multicolumn{4}{l}{\textbf{Sequence}} \\
+RNN & 9.01 $\pm$ 0.04 & 0.127 $\pm$ 0.000 & 5.48 $\pm$ 0.03 \\
+LSTM & 9.04 $\pm$ 0.02 & 0.127 $\pm$ 0.000 & 5.41 $\pm$ 0.03 \\
+GRU & \textbf{8.89 $\pm$ 0.06} & \textbf{0.125 $\pm$ 0.001} & \textbf{5.28 $\pm$ 0.08} \\
+Transformer & 9.04 $\pm$ 0.03 & 0.127 $\pm$ 0.000 & 5.42 $\pm$ 0.05 \\
+\bottomrule
+\end{tabular}
+\end{table}

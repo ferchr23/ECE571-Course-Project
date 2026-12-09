@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton VAE",
+    "city": "sntbarb6",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.16963164508342743,
+        "std": 0.0300593296499437,
+        "n": 3,
+        "mean ± std": "0.1696 ± 0.0301",
+        "values": [
+            0.20334358513355255,
+            0.1599305421113968,
+            0.14562080800533295
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.630151302752759,
+                "std": 0.012145961572618722,
+                "n": 3,
+                "mean ± std": "0.6302 ± 0.0121",
+                "values": [
+                    0.6296427131585647,
+                    0.6425435704033453,
+                    0.6182676246963671
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_NaiveBayes_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_NaiveBayes_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.6683143327455142,
+                "std": 0.010229688628493768,
+                "n": 3,
+                "mean ± std": "0.6683 ± 0.0102",
+                "values": [
+                    0.6647946685008779,
+                    0.6798391790582832,
+                    0.6603091506773815
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_KNN_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_KNN_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.7019312117237564,
+                "std": 0.016902965651627327,
+                "n": 3,
+                "mean ± std": "0.7019 ± 0.0169",
+                "values": [
+                    0.718976294110183,
+                    0.701643300009156,
+                    0.6851740410519302
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_RandomForest_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_RandomForest_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7106346182728286,
+                "std": 0.00972496283194065,
+                "n": 3,
+                "mean ± std": "0.7106 ± 0.0097",
+                "values": [
+                    0.7209550046131653,
+                    0.709307455421125,
+                    0.7016413947841954
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_MLPClassifier_seed(42).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_MLPClassifier_seed(256).png",
+                "results/Problem3_1/VAE/d5/Output-Power/sntbarb6\\3.1.2_sntbarb6_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

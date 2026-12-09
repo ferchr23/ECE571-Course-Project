@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "davis3",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.08149220546086629,
+        "std": 0.003730888807844407,
+        "n": 3,
+        "mean ± std": "0.0815 ± 0.0037",
+        "values": [
+            0.08258993178606033,
+            0.08455108106136322,
+            0.07733560353517532
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.7379642129059674,
+                "std": 0.045728090454696196,
+                "n": 3,
+                "mean ± std": "0.7380 ± 0.0457",
+                "values": [
+                    0.6854265444523121,
+                    0.7688050600071455,
+                    0.7596610342584443
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.8549299021529911,
+                "std": 0.016220973594416918,
+                "n": 3,
+                "mean ± std": "0.8549 ± 0.0162",
+                "values": [
+                    0.8544434685969113,
+                    0.8389576164365841,
+                    0.8713886214254777
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.8658757423300316,
+                "std": 0.00877882504298653,
+                "n": 3,
+                "mean ± std": "0.8659 ± 0.0088",
+                "values": [
+                    0.8601256818981672,
+                    0.8615209473124054,
+                    0.8759805977795222
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.872889151607484,
+                "std": 0.006798942081571999,
+                "n": 3,
+                "mean ± std": "0.8729 ± 0.0068",
+                "values": [
+                    0.8761092024131583,
+                    0.8650783949546065,
+                    0.8774798574546874
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d5/Output-Power/davis3\\3.1.2_davis3_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

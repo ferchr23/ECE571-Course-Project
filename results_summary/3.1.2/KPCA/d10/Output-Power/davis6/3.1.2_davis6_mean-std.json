@@ -1,0 +1,288 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton KPCA",
+    "city": "davis6",
+    "d": 10,
+    "Reconstruction MSE": {
+        "mean": 0.08484655153272176,
+        "std": 0.001262351053616704,
+        "n": 3,
+        "mean ± std": "0.0848 ± 0.0013",
+        "values": [
+            0.08338938725878235,
+            0.08554297171028061,
+            0.08560729562910237
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "Explained Variance Ratio": [
+        {
+            "mean": 0.21199294741369937,
+            "std": 0.002348995807373024,
+            "n": 3,
+            "mean ± std": "0.2120 ± 0.0023",
+            "values": [
+                0.2092826611502529,
+                0.2134405166277049,
+                0.21325566446314032
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.10251611707421189,
+            "std": 0.001158545071254263,
+            "n": 3,
+            "mean ± std": "0.1025 ± 0.0012",
+            "values": [
+                0.10385387962243182,
+                0.10185173085990534,
+                0.10184274074029852
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.08844484284452826,
+            "std": 0.0007627797185911404,
+            "n": 3,
+            "mean ± std": "0.0884 ± 0.0008",
+            "values": [
+                0.08931957451403433,
+                0.08791822299660869,
+                0.08809673102294178
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.0521266152936973,
+            "std": 0.0020235782306599645,
+            "n": 3,
+            "mean ± std": "0.0521 ± 0.0020",
+            "values": [
+                0.052959941849750204,
+                0.04981943780153923,
+                0.053600466229802454
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.04348550335047339,
+            "std": 0.0008521738421191294,
+            "n": 3,
+            "mean ± std": "0.0435 ± 0.0009",
+            "values": [
+                0.04295642726830212,
+                0.04303152964381387,
+                0.04446855313930419
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.038552282415444665,
+            "std": 0.0010076988071033993,
+            "n": 3,
+            "mean ± std": "0.0386 ± 0.0010",
+            "values": [
+                0.038912110149718876,
+                0.03741406281052189,
+                0.03933067428609322
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.03442101114676804,
+            "std": 8.99384986109218e-05,
+            "n": 3,
+            "mean ± std": "0.0344 ± 0.0001",
+            "values": [
+                0.03434033237282217,
+                0.03440471896031827,
+                0.03451798210716367
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.026975120657784818,
+            "std": 0.0008137845720939524,
+            "n": 3,
+            "mean ± std": "0.0270 ± 0.0008",
+            "values": [
+                0.027340672833094836,
+                0.027542027193059485,
+                0.02604266194720013
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.02388289082783675,
+            "std": 0.0005218726340493994,
+            "n": 3,
+            "mean ± std": "0.0239 ± 0.0005",
+            "values": [
+                0.02378066522710336,
+                0.024448312378941444,
+                0.023419694877465445
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        },
+        {
+            "mean": 0.02272588470325276,
+            "std": 0.00041591883336964796,
+            "n": 3,
+            "mean ± std": "0.0227 ± 0.0004",
+            "values": [
+                0.02230386241704088,
+                0.022738372879407907,
+                0.023135418813309487
+            ],
+            "seeds": [
+                42,
+                256,
+                789
+            ]
+        }
+    ],
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.8408998589231795,
+                "std": 0.001793659716892936,
+                "n": 3,
+                "mean ± std": "0.8409 ± 0.0018",
+                "values": [
+                    0.8405933750051586,
+                    0.839279188289642,
+                    0.842827013474738
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_NaiveBayes_seed(42).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_NaiveBayes_seed(256).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.8912180803245069,
+                "std": 0.001986756307440112,
+                "n": 3,
+                "mean ± std": "0.8912 ± 0.0020",
+                "values": [
+                    0.8935090190315395,
+                    0.8901770164575229,
+                    0.8899682054844583
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_KNN_seed(42).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_KNN_seed(256).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.9004998657729516,
+                "std": 0.0017291589816960365,
+                "n": 3,
+                "mean ± std": "0.9005 ± 0.0017",
+                "values": [
+                    0.8993438918346556,
+                    0.899667964812346,
+                    0.9024877406718534
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_RandomForest_seed(42).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_RandomForest_seed(256).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.908117105581372,
+                "std": 0.011722676832826424,
+                "n": 3,
+                "mean ± std": "0.9081 ± 0.0117",
+                "values": [
+                    0.8956960202978096,
+                    0.909668395878545,
+                    0.9189869005677614
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_MLPClassifier_seed(42).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_MLPClassifier_seed(256).png",
+                "results/Problem3_1/KPCA/d10/Output-Power/davis6\\3.1.2_davis6_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

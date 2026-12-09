@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 4.1: semi-supervised sky-condition classification, Macro F1 vs. labeled fraction p (best base model per method)}
+\label{tab:P4.1_macro-f1}
+\begin{tabular}{lccc}
+\toprule
+Method & p = 0.1 & p = 0.3 & p = 0.5 \\
+\midrule
+\textit{Fully supervised, all labels (Problem 1.1)} & \textit{0.982 $\pm$ 0.000} {\scriptsize(MLP)} & \textit{0.982 $\pm$ 0.000} {\scriptsize(MLP)} & \textit{0.982 $\pm$ 0.000} {\scriptsize(MLP)} \\
+\midrule
+Supervised, labeled part only & \textbf{0.960 $\pm$ 0.004} {\scriptsize(RF)} & \textbf{0.972 $\pm$ 0.002} {\scriptsize(RF)} & \textbf{0.976 $\pm$ 0.002} {\scriptsize(RF)} \\
+Label spreading, labeled part only & 0.858 $\pm$ 0.005 & 0.883 $\pm$ 0.003 & 0.889 $\pm$ 0.001 \\
+\midrule
+Self-training & 0.956 $\pm$ 0.003 {\scriptsize(RF)} & 0.971 $\pm$ 0.002 {\scriptsize(RF)} & 0.974 $\pm$ 0.002 {\scriptsize(RF)} \\
+Label spreading & 0.823 $\pm$ 0.006 & 0.870 $\pm$ 0.003 & 0.883 $\pm$ 0.003 \\
+Label spreading pseudo-labels + classifier & 0.896 $\pm$ 0.002 {\scriptsize(RF)} & 0.948 $\pm$ 0.002 {\scriptsize(RF)} & 0.962 $\pm$ 0.001 {\scriptsize(RF)} \\
+Co-training & 0.899 $\pm$ 0.004 {\scriptsize(RF)} & 0.947 $\pm$ 0.002 {\scriptsize(RF)} & 0.963 $\pm$ 0.001 {\scriptsize(RF)} \\
+\bottomrule
+\end{tabular}
+\end{table}

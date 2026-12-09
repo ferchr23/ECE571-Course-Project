@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 4: gain over supervised-only (Balanced accuracy, method $-$ supervised classifier trained on the labeled part only; negative = the unlabeled data did not help)}
+\label{tab:P4_gain_balanced-accuracy}
+\begin{tabular}{lccc}
+\toprule
+Method & p = 0.1 & p = 0.3 & p = 0.5 \\
+\midrule
+\multicolumn{4}{l}{\textbf{Sky Condition}} \\
+\textit{Supervised, labeled part only (RF), absolute} & \textit{0.961 $\pm$ 0.006} & \textit{0.974 $\pm$ 0.003} & \textit{0.978 $\pm$ 0.002} \\
+\midrule
+Self-training (RF) & \textbf{-0.005 $\pm$ 0.001} & \textbf{-0.000 $\pm$ 0.001} & \textbf{-0.002 $\pm$ 0.000} \\
+Label spreading & -0.143 $\pm$ 0.013 & -0.111 $\pm$ 0.005 & -0.103 $\pm$ 0.005 \\
+Label spreading pseudo-labels + classifier (RF) & -0.072 $\pm$ 0.004 & -0.030 $\pm$ 0.001 & -0.018 $\pm$ 0.004 \\
+Co-training (RF) & -0.048 $\pm$ 0.006 & -0.019 $\pm$ 0.003 & -0.011 $\pm$ 0.003 \\
+\midrule
+\multicolumn{4}{l}{\textbf{Output Power}} \\
+\textit{Supervised, labeled part only (RF), absolute} & \textit{0.847 $\pm$ 0.006} & \textit{0.858 $\pm$ 0.001} & \textit{0.861 $\pm$ 0.000} \\
+\midrule
+Self-training (RF) & \textbf{-0.013 $\pm$ 0.003} & \textbf{-0.003 $\pm$ 0.001} & \textbf{-0.002 $\pm$ 0.001} \\
+Label spreading & -0.119 $\pm$ 0.002 & -0.086 $\pm$ 0.002 & -0.071 $\pm$ 0.001 \\
+Label spreading pseudo-labels + classifier (RF) & -0.051 $\pm$ 0.003 & -0.025 $\pm$ 0.001 & -0.013 $\pm$ 0.001 \\
+Co-training (RF) & -0.064 $\pm$ 0.003 & -0.046 $\pm$ 0.001 & -0.034 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

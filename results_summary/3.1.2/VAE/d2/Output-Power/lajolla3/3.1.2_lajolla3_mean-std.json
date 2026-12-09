@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton VAE",
+    "city": "lajolla3",
+    "d": 2,
+    "Reconstruction MSE": {
+        "mean": 0.19530962904294333,
+        "std": 0.00653888821491444,
+        "n": 3,
+        "mean ± std": "0.1953 ± 0.0065",
+        "values": [
+            0.19676345586776733,
+            0.18816618621349335,
+            0.20099924504756927
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.727866976086884,
+                "std": 0.009498451956834596,
+                "n": 3,
+                "mean ± std": "0.7279 ± 0.0095",
+                "values": [
+                    0.7171662813278802,
+                    0.7311335916380873,
+                    0.7353010552946847
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_NaiveBayes_seed(42).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_NaiveBayes_seed(256).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.6945072488273687,
+                "std": 0.009419681049094231,
+                "n": 3,
+                "mean ± std": "0.6945 ± 0.0094",
+                "values": [
+                    0.6872106253427801,
+                    0.6911698712436353,
+                    0.7051412498956907
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_KNN_seed(42).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_KNN_seed(256).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.6787962512362427,
+                "std": 0.015503592314231637,
+                "n": 3,
+                "mean ± std": "0.6788 ± 0.0155",
+                "values": [
+                    0.6652854950394743,
+                    0.6753802983062157,
+                    0.6957229603630378
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_RandomForest_seed(42).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_RandomForest_seed(256).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7377916027392466,
+                "std": 0.011062194391783192,
+                "n": 3,
+                "mean ± std": "0.7378 ± 0.0111",
+                "values": [
+                    0.7370312752211503,
+                    0.727129186577347,
+                    0.7492143464192426
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_MLPClassifier_seed(42).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_MLPClassifier_seed(256).png",
+                "results/Problem3_1/VAE/d2/Output-Power/lajolla3\\3.1.2_lajolla3_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P2_models,Same-city,Linear Regression,method,RMSE,rmse,,10.19568641718871,0.0,3,10.20 ± 0.00,False
+P2_models,Same-city,Linear Regression,method,nRMSE,normalized rmse,,0.15161708283381503,0.0,3,0.152 ± 0.000,True
+P2_models,Same-city,Linear Regression,method,MAE,mean absolute error,,6.823668024029306,0.0,3,6.82 ± 0.00,False
+P2_models,Same-city,Multi Layer Perceptron Regressor,method,RMSE,rmse,,10.094661210390226,0.10426996892272154,3,10.09 ± 0.10,True
+P2_models,Same-city,Multi Layer Perceptron Regressor,method,nRMSE,normalized rmse,,0.1525597746195385,0.0018728734413725435,3,0.153 ± 0.002,False
+P2_models,Same-city,Multi Layer Perceptron Regressor,method,MAE,mean absolute error,,6.614881954335755,0.09823178637644404,3,6.61 ± 0.10,True
+P2_models,Cross-city,Linear Regression,method,RMSE,rmse,,9.206249300887492,0.0,3,9.21 ± 0.00,False
+P2_models,Cross-city,Linear Regression,method,nRMSE,normalized rmse,,0.18901565524534858,0.0,3,0.189 ± 0.000,False
+P2_models,Cross-city,Linear Regression,method,MAE,mean absolute error,,6.874006750231023,0.0,3,6.87 ± 0.00,False
+P2_models,Cross-city,Multi Layer Perceptron Regressor,method,RMSE,rmse,,8.801779207197685,0.19345963719647447,3,8.80 ± 0.19,True
+P2_models,Cross-city,Multi Layer Perceptron Regressor,method,nRMSE,normalized rmse,,0.18064435517281566,0.0039017220644400417,3,0.181 ± 0.004,True
+P2_models,Cross-city,Multi Layer Perceptron Regressor,method,MAE,mean absolute error,,6.64803281422128,0.19209939182448987,3,6.65 ± 0.19,True
+P2_models,Sequence,RNN,method,RMSE,rmse,,9.0148982106259,0.03565625803817212,3,9.01 ± 0.04,False
+P2_models,Sequence,RNN,method,nRMSE,normalized rmse,,0.12685942559636806,0.0004261905382196383,3,0.127 ± 0.000,False
+P2_models,Sequence,RNN,method,MAE,mean absolute error,,5.480149665436368,0.030567216504429468,3,5.48 ± 0.03,False
+P2_models,Sequence,LSTM,method,RMSE,rmse,,9.041924828356665,0.01973681971874418,3,9.04 ± 0.02,False
+P2_models,Sequence,LSTM,method,nRMSE,normalized rmse,,0.12689682557925744,0.0003790131259860683,3,0.127 ± 0.000,False
+P2_models,Sequence,LSTM,method,MAE,mean absolute error,,5.407859191531803,0.029223301013423165,3,5.41 ± 0.03,False
+P2_models,Sequence,GRU,method,RMSE,rmse,,8.886692526605437,0.05707708288596597,3,8.89 ± 0.06,True
+P2_models,Sequence,GRU,method,nRMSE,normalized rmse,,0.12503030312602548,0.0006492900990887733,3,0.125 ± 0.001,True
+P2_models,Sequence,GRU,method,MAE,mean absolute error,,5.27585801510439,0.07589113425098719,3,5.28 ± 0.08,True
+P2_models,Sequence,Transformer,method,RMSE,rmse,,9.043510604655701,0.03192960056944551,3,9.04 ± 0.03,False
+P2_models,Sequence,Transformer,method,nRMSE,normalized rmse,,0.1271435681997817,0.0002034915926573544,3,0.127 ± 0.000,False
+P2_models,Sequence,Transformer,method,MAE,mean absolute error,,5.423394596408815,0.054898342030345104,3,5.42 ± 0.05,False

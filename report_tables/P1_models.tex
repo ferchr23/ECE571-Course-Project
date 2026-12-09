@@ -1,0 +1,23 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 1: supervised classification, mean over 9 cities}
+\label{tab:P1_models}
+\begin{tabular}{lcc}
+\toprule
+Model & Balanced accuracy & Macro F1 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Sky Condition}} \\
+Naive Bayes & 0.935 $\pm$ 0.000 & 0.913 $\pm$ 0.000 \\
+KNN & 0.888 $\pm$ 0.000 & 0.896 $\pm$ 0.000 \\
+Random Forest & \textbf{0.980 $\pm$ 0.001} & 0.978 $\pm$ 0.001 \\
+Multi Layer Perceptron & 0.980 $\pm$ 0.000 & \textbf{0.982 $\pm$ 0.000} \\
+\midrule
+\multicolumn{3}{l}{\textbf{Output Power}} \\
+Naive Bayes & 0.772 $\pm$ 0.000 & 0.769 $\pm$ 0.000 \\
+KNN & 0.807 $\pm$ 0.000 & 0.805 $\pm$ 0.000 \\
+Random Forest & \textbf{0.865 $\pm$ 0.002} & \textbf{0.864 $\pm$ 0.002} \\
+Multi Layer Perceptron & 0.825 $\pm$ 0.001 & 0.824 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

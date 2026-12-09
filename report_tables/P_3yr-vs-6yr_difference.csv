@@ -1,0 +1,13 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P_3yr-vs-6yr_difference,Problem 1: Random Forest,Sky Condition,method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.009453302518099874,0.0017863959200423063,3,+0.009 ± 0.002,False
+P_3yr-vs-6yr_difference,Problem 1: Random Forest,Output Power,method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.008554922118175943,0.0008019574080555098,3,+0.009 ± 0.001,False
+P_3yr-vs-6yr_difference,Problem 2: MLP Regressor,Same-city (nRMSE),method,Mean difference (6-yr − 3-yr),normalized rmse,,0.01835974726679469,0.0013622522650021257,3,+0.018 ± 0.001,False
+P_3yr-vs-6yr_difference,Problem 3: Autoencoder,"Sky Condition, d = 5, MLP",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.06151008744000528,0.04539079215294886,3,+0.062 ± 0.045,False
+P_3yr-vs-6yr_difference,Problem 3: Autoencoder,"Output Power, d = 5, MLP",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.015061336181148716,0.008284863501614673,3,+0.015 ± 0.008,False
+P_3yr-vs-6yr_difference,Problem 3: Autoencoder,"Same-city (nRMSE), d = 5, MLP",method,Mean difference (6-yr − 3-yr),normalized rmse,,0.01601895766571816,0.004135084162461791,3,+0.016 ± 0.004,False
+P_3yr-vs-6yr_difference,Problem 4: Self-training,"Sky Condition, RF, p = 0.1",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.03253849414193394,0.011170579909326035,3,+0.033 ± 0.011,False
+P_3yr-vs-6yr_difference,Problem 4: Self-training,"Sky Condition, RF, p = 0.3",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.012753058622941968,0.0019551712707497554,3,+0.013 ± 0.002,False
+P_3yr-vs-6yr_difference,Problem 4: Self-training,"Sky Condition, RF, p = 0.5",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.011802795585502382,0.004794923738753094,3,+0.012 ± 0.005,False
+P_3yr-vs-6yr_difference,Problem 4: Self-training,"Output Power, RF, p = 0.1",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.014919986554589362,0.0011663988728515295,3,+0.015 ± 0.001,False
+P_3yr-vs-6yr_difference,Problem 4: Self-training,"Output Power, RF, p = 0.3",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.014147296036029738,0.0033446118994888076,3,+0.014 ± 0.003,False
+P_3yr-vs-6yr_difference,Problem 4: Self-training,"Output Power, RF, p = 0.5",method,Mean difference (6-yr − 3-yr),balanced accuracy,,0.007634349759303799,0.0013657443317077046,3,+0.008 ± 0.001,False

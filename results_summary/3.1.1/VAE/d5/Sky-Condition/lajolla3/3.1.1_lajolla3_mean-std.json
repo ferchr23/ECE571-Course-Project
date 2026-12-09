@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.1",
+    "part": "Dimension Reduciton Variational Autoencoder",
+    "city": "lajolla3",
+    "d": 5,
+    "Reconstruction MSE": {
+        "mean": 0.17476886014143625,
+        "std": 0.014882162077561769,
+        "n": 3,
+        "mean ± std": "0.1748 ± 0.0149",
+        "values": [
+            0.19125238060951233,
+            0.17073410749435425,
+            0.1623200923204422
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.7041754569083315,
+                "std": 0.018531367489436377,
+                "n": 3,
+                "mean ± std": "0.7042 ± 0.0185",
+                "values": [
+                    0.6981777019632632,
+                    0.6893858048535911,
+                    0.7249628639081404
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_NaiveBayes_seed(42).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_NaiveBayes_seed(256).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.7458686337505801,
+                "std": 0.03129645754198515,
+                "n": 3,
+                "mean ± std": "0.7459 ± 0.0313",
+                "values": [
+                    0.7148630207831329,
+                    0.7452948352425174,
+                    0.7774480452260901
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_KNN_seed(42).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_KNN_seed(256).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.7830106492866911,
+                "std": 0.03713438903306215,
+                "n": 3,
+                "mean ± std": "0.7830 ± 0.0371",
+                "values": [
+                    0.7449179123208692,
+                    0.7850079593880276,
+                    0.8191060761511766
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_RandomForest_seed(42).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_RandomForest_seed(256).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.7653387902617633,
+                "std": 0.04247330733839913,
+                "n": 3,
+                "mean ± std": "0.7653 ± 0.0425",
+                "values": [
+                    0.7288859504501989,
+                    0.7551508706799482,
+                    0.8119795496551427
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_MLPClassifier_seed(42).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_MLPClassifier_seed(256).png",
+                "results/Problem3_1/VAE/d5/Sky-Condition/lajolla3\\3.1.1_lajolla3_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

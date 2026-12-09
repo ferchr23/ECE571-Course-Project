@@ -1,0 +1,31 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P4_label-efficiency-auc,Sky Condition,"Supervised, labeled part only (RF)",baseline,AUC (p = 0.1 to 0.5),macro f1,,0.38795585415077777,0.0009098174370457873,3.0,0.388 ± 0.001,True
+P4_label-efficiency-auc,Sky Condition,"Supervised, labeled part only (RF)",baseline,Mean macro F1 over p (AUC / range),macro f1,,0.9698896353769445,0.002274543592614499,3.0,0.970 ± 0.002,True
+P4_label-efficiency-auc,Sky Condition,"Supervised, labeled part only (RF)",baseline,AUC gain over supervised-only,macro f1,,,,,n/a,False
+P4_label-efficiency-auc,Sky Condition,Self-training (RF),method,AUC (p = 0.1 to 0.5),macro f1,,0.3872207456473204,0.000889293987638654,3.0,0.387 ± 0.001,False
+P4_label-efficiency-auc,Sky Condition,Self-training (RF),method,Mean macro F1 over p (AUC / range),macro f1,,0.968051864118301,0.0022232349690966585,3.0,0.968 ± 0.002,False
+P4_label-efficiency-auc,Sky Condition,Self-training (RF),method,AUC gain over supervised-only,macro f1,,-0.0007351085034574082,0.00018920822698151644,3.0,-0.001 ± 0.000,True
+P4_label-efficiency-auc,Sky Condition,Label spreading,method,AUC (p = 0.1 to 0.5),macro f1,,0.34465365815463805,0.0014429226769773382,3.0,0.345 ± 0.001,False
+P4_label-efficiency-auc,Sky Condition,Label spreading,method,Mean macro F1 over p (AUC / range),macro f1,,0.8616341453865952,0.0036073066924433264,3.0,0.862 ± 0.004,False
+P4_label-efficiency-auc,Sky Condition,Label spreading,method,AUC gain over supervised-only,macro f1,,-0.04330219599613975,0.002315298388571764,3.0,-0.043 ± 0.002,False
+P4_label-efficiency-auc,Sky Condition,Label spreading pseudo-labels + classifier (RF),method,AUC (p = 0.1 to 0.5),macro f1,,0.375421425790392,0.0004222172679199444,3.0,0.375 ± 0.000,False
+P4_label-efficiency-auc,Sky Condition,Label spreading pseudo-labels + classifier (RF),method,Mean macro F1 over p (AUC / range),macro f1,,0.9385535644759799,0.0010555431697998746,3.0,0.939 ± 0.001,False
+P4_label-efficiency-auc,Sky Condition,Label spreading pseudo-labels + classifier (RF),method,AUC gain over supervised-only,macro f1,,-0.012534428360385819,0.0005442762107455019,3.0,-0.013 ± 0.001,False
+P4_label-efficiency-auc,Sky Condition,Co-training (RF),method,AUC (p = 0.1 to 0.5),macro f1,,0.37559025190893064,0.0006786905550849407,3.0,0.376 ± 0.001,False
+P4_label-efficiency-auc,Sky Condition,Co-training (RF),method,Mean macro F1 over p (AUC / range),macro f1,,0.9389756297723265,0.0016967263877123446,3.0,0.939 ± 0.002,False
+P4_label-efficiency-auc,Sky Condition,Co-training (RF),method,AUC gain over supervised-only,macro f1,,-0.012365602241847184,0.0009692307262699726,3.0,-0.012 ± 0.001,False
+P4_label-efficiency-auc,Output Power,"Supervised, labeled part only (RF)",baseline,AUC (p = 0.1 to 0.5),macro f1,,0.34208157247980414,0.00041196561365021395,3.0,0.342 ± 0.000,True
+P4_label-efficiency-auc,Output Power,"Supervised, labeled part only (RF)",baseline,Mean macro F1 over p (AUC / range),macro f1,,0.8552039311995104,0.0010299140341255252,3.0,0.855 ± 0.001,True
+P4_label-efficiency-auc,Output Power,"Supervised, labeled part only (RF)",baseline,AUC gain over supervised-only,macro f1,,,,,n/a,False
+P4_label-efficiency-auc,Output Power,Self-training (RF),method,AUC (p = 0.1 to 0.5),macro f1,,0.3399902291132438,0.0003180954207112361,3.0,0.340 ± 0.000,False
+P4_label-efficiency-auc,Output Power,Self-training (RF),method,Mean macro F1 over p (AUC / range),macro f1,,0.8499755727831095,0.0007952385517780746,3.0,0.850 ± 0.001,False
+P4_label-efficiency-auc,Output Power,Self-training (RF),method,AUC gain over supervised-only,macro f1,,-0.002091343366560361,0.00015773091326217145,3.0,-0.002 ± 0.000,True
+P4_label-efficiency-auc,Output Power,Label spreading,method,AUC (p = 0.1 to 0.5),macro f1,,0.3055273994973509,0.000665291519427156,3.0,0.306 ± 0.001,False
+P4_label-efficiency-auc,Output Power,Label spreading,method,Mean macro F1 over p (AUC / range),macro f1,,0.7638184987433773,0.0016632287985678864,3.0,0.764 ± 0.002,False
+P4_label-efficiency-auc,Output Power,Label spreading,method,AUC gain over supervised-only,macro f1,,-0.0365541729824533,0.0004151563109502431,3.0,-0.037 ± 0.000,False
+P4_label-efficiency-auc,Output Power,Label spreading pseudo-labels + classifier (RF),method,AUC (p = 0.1 to 0.5),macro f1,,0.33055047592178805,0.0002971432305613699,3.0,0.331 ± 0.000,False
+P4_label-efficiency-auc,Output Power,Label spreading pseudo-labels + classifier (RF),method,Mean macro F1 over p (AUC / range),macro f1,,0.82637618980447,0.0007428580764034449,3.0,0.826 ± 0.001,False
+P4_label-efficiency-auc,Output Power,Label spreading pseudo-labels + classifier (RF),method,AUC gain over supervised-only,macro f1,,-0.01153109655801617,0.0007081582687087185,3.0,-0.012 ± 0.001,False
+P4_label-efficiency-auc,Output Power,Co-training (RF),method,AUC (p = 0.1 to 0.5),macro f1,,0.3220328767642003,0.0004960054604946882,3.0,0.322 ± 0.000,False
+P4_label-efficiency-auc,Output Power,Co-training (RF),method,Mean macro F1 over p (AUC / range),macro f1,,0.8050821919105008,0.0012400136512367148,3.0,0.805 ± 0.001,False
+P4_label-efficiency-auc,Output Power,Co-training (RF),method,AUC gain over supervised-only,macro f1,,-0.02004869571560386,0.0001216040157711659,3.0,-0.020 ± 0.000,False

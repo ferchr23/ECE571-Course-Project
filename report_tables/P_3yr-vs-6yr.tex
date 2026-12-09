@@ -1,0 +1,33 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{3-year vs. 6-year datasets for the best model of each problem (balanced accuracy unless marked nRMSE)}
+\label{tab:P_3yr-vs-6yr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Problem / model & Davis 3-yr & Davis 6-yr & Huron 3-yr & Huron 6-yr & La Jolla 3-yr & La Jolla 6-yr & Santa Barbara 3-yr & Santa Barbara 6-yr \\
+\midrule
+\multicolumn{9}{l}{\textbf{Problem 1: Random Forest}} \\
+Sky Condition & 0.968 $\pm$ 0.001 & \textbf{0.985 $\pm$ 0.001} & 0.976 $\pm$ 0.001 & \textbf{0.985 $\pm$ 0.001} & 0.978 $\pm$ 0.005 & \textbf{0.981 $\pm$ 0.001} & 0.977 $\pm$ 0.001 & \textbf{0.986 $\pm$ 0.000} \\
+Output Power & 0.943 $\pm$ 0.000 & \textbf{0.946 $\pm$ 0.001} & 0.892 $\pm$ 0.002 & \textbf{0.914 $\pm$ 0.002} & 0.822 $\pm$ 0.002 & \textbf{0.834 $\pm$ 0.002} & \textbf{0.842 $\pm$ 0.005} & 0.841 $\pm$ 0.002 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Problem 2: MLP Regressor}} \\
+Same-city (nRMSE) & \textbf{0.072 $\pm$ 0.001} & 0.101 $\pm$ 0.002 & \textbf{0.064 $\pm$ 0.002} & 0.084 $\pm$ 0.002 & 0.135 $\pm$ 0.004 & \textbf{0.132 $\pm$ 0.001} & \textbf{0.194 $\pm$ 0.006} & 0.220 $\pm$ 0.004 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Problem 3: Autoencoder}} \\
+Sky Condition, d = 5, MLP & 0.841 $\pm$ 0.030 & \textbf{0.888 $\pm$ 0.032} & 0.802 $\pm$ 0.015 & \textbf{0.881 $\pm$ 0.049} & 0.786 $\pm$ 0.048 & \textbf{0.834 $\pm$ 0.086} & 0.754 $\pm$ 0.015 & \textbf{0.827 $\pm$ 0.045} \\
+Output Power, d = 5, MLP & 0.873 $\pm$ 0.007 & \textbf{0.888 $\pm$ 0.013} & 0.847 $\pm$ 0.012 & \textbf{0.855 $\pm$ 0.008} & \textbf{0.771 $\pm$ 0.002} & 0.767 $\pm$ 0.005 & 0.686 $\pm$ 0.011 & \textbf{0.728 $\pm$ 0.013} \\
+Same-city (nRMSE), d = 5, MLP & \textbf{0.094 $\pm$ 0.006} & 0.120 $\pm$ 0.010 & \textbf{0.087 $\pm$ 0.004} & 0.109 $\pm$ 0.011 & \textbf{0.146 $\pm$ 0.015} & 0.150 $\pm$ 0.017 & \textbf{0.200 $\pm$ 0.004} & 0.211 $\pm$ 0.004 \\
+\midrule
+\multicolumn{9}{l}{\textbf{Problem 4: Self-training}} \\
+Sky Condition, RF, p = 0.1 & 0.947 $\pm$ 0.007 & \textbf{0.966 $\pm$ 0.003} & 0.919 $\pm$ 0.026 & \textbf{0.964 $\pm$ 0.005} & 0.944 $\pm$ 0.020 & \textbf{0.974 $\pm$ 0.003} & 0.942 $\pm$ 0.006 & \textbf{0.979 $\pm$ 0.002} \\
+Sky Condition, RF, p = 0.3 & 0.963 $\pm$ 0.003 & \textbf{0.978 $\pm$ 0.003} & 0.958 $\pm$ 0.004 & \textbf{0.976 $\pm$ 0.001} & 0.970 $\pm$ 0.005 & \textbf{0.979 $\pm$ 0.002} & 0.974 $\pm$ 0.005 & \textbf{0.984 $\pm$ 0.003} \\
+Sky Condition, RF, p = 0.5 & 0.965 $\pm$ 0.006 & \textbf{0.980 $\pm$ 0.001} & 0.963 $\pm$ 0.005 & \textbf{0.982 $\pm$ 0.001} & 0.973 $\pm$ 0.007 & \textbf{0.980 $\pm$ 0.001} & 0.979 $\pm$ 0.003 & \textbf{0.985 $\pm$ 0.001} \\
+Output Power, RF, p = 0.1 & 0.921 $\pm$ 0.001 & \textbf{0.925 $\pm$ 0.002} & 0.850 $\pm$ 0.005 & \textbf{0.871 $\pm$ 0.006} & 0.798 $\pm$ 0.004 & \textbf{0.814 $\pm$ 0.004} & 0.786 $\pm$ 0.013 & \textbf{0.805 $\pm$ 0.026} \\
+Output Power, RF, p = 0.3 & 0.934 $\pm$ 0.002 & \textbf{0.938 $\pm$ 0.002} & 0.875 $\pm$ 0.003 & \textbf{0.901 $\pm$ 0.001} & 0.812 $\pm$ 0.004 & \textbf{0.831 $\pm$ 0.003} & 0.825 $\pm$ 0.003 & \textbf{0.832 $\pm$ 0.009} \\
+Output Power, RF, p = 0.5 & 0.937 $\pm$ 0.000 & \textbf{0.943 $\pm$ 0.002} & 0.883 $\pm$ 0.002 & \textbf{0.907 $\pm$ 0.002} & 0.825 $\pm$ 0.004 & \textbf{0.830 $\pm$ 0.003} & \textbf{0.832 $\pm$ 0.002} & 0.829 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

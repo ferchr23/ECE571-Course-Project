@@ -1,0 +1,22 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P4.1_balanced-accuracy,,"Fully supervised, all labels (Problem 1.1)",reference,p = 0.1,balanced accuracy,RF,0.9802165976613951,0.0006875644540757351,3,0.980 ± 0.001,False
+P4.1_balanced-accuracy,,"Fully supervised, all labels (Problem 1.1)",reference,p = 0.3,balanced accuracy,RF,0.9802165976613951,0.0006875644540757351,3,0.980 ± 0.001,False
+P4.1_balanced-accuracy,,"Fully supervised, all labels (Problem 1.1)",reference,p = 0.5,balanced accuracy,RF,0.9802165976613951,0.0006875644540757351,3,0.980 ± 0.001,False
+P4.1_balanced-accuracy,,"Supervised, labeled part only",baseline,p = 0.1,balanced accuracy,RF,0.9613752630319006,0.006129313045791871,3,0.961 ± 0.006,True
+P4.1_balanced-accuracy,,"Supervised, labeled part only",baseline,p = 0.3,balanced accuracy,RF,0.9738395200209385,0.0027471140594941073,3,0.974 ± 0.003,True
+P4.1_balanced-accuracy,,"Supervised, labeled part only",baseline,p = 0.5,balanced accuracy,RF,0.9782221624829788,0.0020720330354699764,3,0.978 ± 0.002,True
+P4.1_balanced-accuracy,,"Label spreading, labeled part only",baseline,p = 0.1,balanced accuracy,,0.8460084655209528,0.006265864962693563,3,0.846 ± 0.006,False
+P4.1_balanced-accuracy,,"Label spreading, labeled part only",baseline,p = 0.3,balanced accuracy,,0.8736771576562979,0.0034755737522488566,3,0.874 ± 0.003,False
+P4.1_balanced-accuracy,,"Label spreading, labeled part only",baseline,p = 0.5,balanced accuracy,,0.8809020000805327,0.0022046133063448555,3,0.881 ± 0.002,False
+P4.1_balanced-accuracy,,Self-training,method,p = 0.1,balanced accuracy,RF,0.9566633071719576,0.005055528817094403,3,0.957 ± 0.005,False
+P4.1_balanced-accuracy,,Self-training,method,p = 0.3,balanced accuracy,RF,0.9737307461462897,0.002363637683128207,3,0.974 ± 0.002,False
+P4.1_balanced-accuracy,,Self-training,method,p = 0.5,balanced accuracy,RF,0.9765858185648729,0.0023724277043991864,3,0.977 ± 0.002,False
+P4.1_balanced-accuracy,,Label spreading,method,p = 0.1,balanced accuracy,,0.8179524675958755,0.00688737009559679,3,0.818 ± 0.007,False
+P4.1_balanced-accuracy,,Label spreading,method,p = 0.3,balanced accuracy,,0.8625550446884466,0.0026917132893304403,3,0.863 ± 0.003,False
+P4.1_balanced-accuracy,,Label spreading,method,p = 0.5,balanced accuracy,,0.875148644270093,0.0030084722208238834,3,0.875 ± 0.003,False
+P4.1_balanced-accuracy,,Label spreading pseudo-labels + classifier,method,p = 0.1,balanced accuracy,RF,0.8897322210323199,0.0025673621857855333,3,0.890 ± 0.003,False
+P4.1_balanced-accuracy,,Label spreading pseudo-labels + classifier,method,p = 0.3,balanced accuracy,RF,0.943944995545158,0.003148964507869006,3,0.944 ± 0.003,False
+P4.1_balanced-accuracy,,Label spreading pseudo-labels + classifier,method,p = 0.5,balanced accuracy,RF,0.9599676475593929,0.0016286871316826116,3,0.960 ± 0.002,False
+P4.1_balanced-accuracy,,Co-training,method,p = 0.1,balanced accuracy,RF,0.9136361509064409,0.006014249898929783,3,0.914 ± 0.006,False
+P4.1_balanced-accuracy,,Co-training,method,p = 0.3,balanced accuracy,RF,0.955174013955484,0.0018056114509797147,3,0.955 ± 0.002,False
+P4.1_balanced-accuracy,,Co-training,method,p = 0.5,balanced accuracy,RF,0.9671021468649434,0.0007468848948788587,3,0.967 ± 0.001,False

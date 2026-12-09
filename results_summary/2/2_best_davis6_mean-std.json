@@ -1,0 +1,134 @@
+{
+    "seeds": [
+        42
+    ],
+    "std ddof": 1,
+    "problem": "2",
+    "part": "Best model per setting, prediction vs. truth",
+    "plot": "results/Problem2_Best\\2_best_davis6_prediction_seed(42).png",
+    "results": [
+        {
+            "setting": "Same-city",
+            "model": "MLP Regressor",
+            "test city": "davis6",
+            "rmse": {
+                "mean": 15.220155199780105,
+                "std": null,
+                "n": 1,
+                "mean ± std": "15.2202 (1 seed)",
+                "values": [
+                    15.220155199780105
+                ],
+                "seeds": [
+                    42
+                ]
+            },
+            "normalized rmse": {
+                "mean": 0.10112381137779507,
+                "std": null,
+                "n": 1,
+                "mean ± std": "0.1011 (1 seed)",
+                "values": [
+                    0.10112381137779507
+                ],
+                "seeds": [
+                    42
+                ]
+            },
+            "mean absolute error": {
+                "mean": 9.000516730061822,
+                "std": null,
+                "n": 1,
+                "mean ± std": "9.0005 (1 seed)",
+                "values": [
+                    9.000516730061822
+                ],
+                "seeds": [
+                    42
+                ]
+            }
+        },
+        {
+            "setting": "Cross-city",
+            "model": "MLP Regressor",
+            "test city": "davis6 to huron6",
+            "rmse": {
+                "mean": 6.373519442018622,
+                "std": null,
+                "n": 1,
+                "mean ± std": "6.3735 (1 seed)",
+                "values": [
+                    6.373519442018622
+                ],
+                "seeds": [
+                    42
+                ]
+            },
+            "normalized rmse": {
+                "mean": 0.12717821749833066,
+                "std": null,
+                "n": 1,
+                "mean ± std": "0.1272 (1 seed)",
+                "values": [
+                    0.12717821749833066
+                ],
+                "seeds": [
+                    42
+                ]
+            },
+            "mean absolute error": {
+                "mean": 5.042728935628442,
+                "std": null,
+                "n": 1,
+                "mean ± std": "5.0427 (1 seed)",
+                "values": [
+                    5.042728935628442
+                ],
+                "seeds": [
+                    42
+                ]
+            }
+        },
+        {
+            "setting": "Sequence",
+            "model": "GRU (K=12)",
+            "test city": "davis6",
+            "rmse": {
+                "mean": 17.333316084795126,
+                "std": null,
+                "n": 1,
+                "mean ± std": "17.3333 (1 seed)",
+                "values": [
+                    17.333316084795126
+                ],
+                "seeds": [
+                    42
+                ]
+            },
+            "normalized rmse": {
+                "mean": 0.11516380505343649,
+                "std": null,
+                "n": 1,
+                "mean ± std": "0.1152 (1 seed)",
+                "values": [
+                    0.11516380505343649
+                ],
+                "seeds": [
+                    42
+                ]
+            },
+            "mean absolute error": {
+                "mean": 9.850397028322641,
+                "std": null,
+                "n": 1,
+                "mean ± std": "9.8504 (1 seed)",
+                "values": [
+                    9.850397028322641
+                ],
+                "seeds": [
+                    42
+                ]
+            }
+        }
+    ]
+}

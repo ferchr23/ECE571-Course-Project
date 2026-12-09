@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 4: gain over supervised-only (Macro F1, method $-$ supervised classifier trained on the labeled part only; negative = the unlabeled data did not help)}
+\label{tab:P4_gain_macro-f1}
+\begin{tabular}{lccc}
+\toprule
+Method & p = 0.1 & p = 0.3 & p = 0.5 \\
+\midrule
+\multicolumn{4}{l}{\textbf{Sky Condition}} \\
+\textit{Supervised, labeled part only (RF), absolute} & \textit{0.960 $\pm$ 0.004} & \textit{0.972 $\pm$ 0.002} & \textit{0.976 $\pm$ 0.002} \\
+\midrule
+Self-training (RF) & \textbf{-0.004 $\pm$ 0.001} & \textbf{-0.001 $\pm$ 0.001} & \textbf{-0.002 $\pm$ 0.000} \\
+Label spreading & -0.137 $\pm$ 0.010 & -0.102 $\pm$ 0.005 & -0.092 $\pm$ 0.005 \\
+Label spreading pseudo-labels + classifier (RF) & -0.064 $\pm$ 0.004 & -0.024 $\pm$ 0.001 & -0.014 $\pm$ 0.002 \\
+Co-training (RF) & -0.061 $\pm$ 0.003 & -0.025 $\pm$ 0.002 & -0.012 $\pm$ 0.002 \\
+\midrule
+\multicolumn{4}{l}{\textbf{Output Power}} \\
+\textit{Supervised, labeled part only (RF), absolute} & \textit{0.846 $\pm$ 0.005} & \textit{0.857 $\pm$ 0.001} & \textit{0.860 $\pm$ 0.001} \\
+\midrule
+Self-training (RF) & \textbf{-0.014 $\pm$ 0.003} & \textbf{-0.003 $\pm$ 0.001} & \textbf{-0.002 $\pm$ 0.001} \\
+Label spreading & -0.120 $\pm$ 0.002 & -0.087 $\pm$ 0.002 & -0.072 $\pm$ 0.001 \\
+Label spreading pseudo-labels + classifier (RF) & -0.052 $\pm$ 0.004 & -0.025 $\pm$ 0.001 & -0.013 $\pm$ 0.001 \\
+Co-training (RF) & -0.065 $\pm$ 0.003 & -0.049 $\pm$ 0.001 & -0.037 $\pm$ 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

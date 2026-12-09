@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.1",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "huron3",
+    "d": 10,
+    "Reconstruction MSE": {
+        "mean": 0.03205677183965842,
+        "std": 0.006519150958700494,
+        "n": 3,
+        "mean ± std": "0.0321 ± 0.0065",
+        "values": [
+            0.03056962788105011,
+            0.026409676298499107,
+            0.03919101133942604
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.8819421757525241,
+                "std": 0.03747422110488026,
+                "n": 3,
+                "mean ± std": "0.8819 ± 0.0375",
+                "values": [
+                    0.9157425470165005,
+                    0.8416439469495681,
+                    0.8884400332915038
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.8697762146300834,
+                "std": 0.051330559869936385,
+                "n": 3,
+                "mean ± std": "0.8698 ± 0.0513",
+                "values": [
+                    0.9249860557697872,
+                    0.8234969411247849,
+                    0.8608456469956779
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.8779582317982237,
+                "std": 0.03541613952304847,
+                "n": 3,
+                "mean ± std": "0.8780 ± 0.0354",
+                "values": [
+                    0.9126489388302442,
+                    0.8418587034688572,
+                    0.87936705309557
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.9295692910681614,
+                "std": 0.013424218277717436,
+                "n": 3,
+                "mean ± std": "0.9296 ± 0.0134",
+                "values": [
+                    0.9434602697979474,
+                    0.9285811642752696,
+                    0.9166664391312674
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/huron3\\3.1.1_huron3_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

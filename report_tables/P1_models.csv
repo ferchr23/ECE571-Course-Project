@@ -1,0 +1,17 @@
+﻿table,section,row,row kind,column,metric,base model,mean,std,n,mean ± std,best in column
+P1_models,Sky Condition,Naive Bayes,method,Balanced accuracy,balanced accuracy,,0.9348289441165138,0.0,3,0.935 ± 0.000,False
+P1_models,Sky Condition,Naive Bayes,method,Macro F1,macro f1,,0.91276706530248,0.0,3,0.913 ± 0.000,False
+P1_models,Sky Condition,KNN,method,Balanced accuracy,balanced accuracy,,0.8882476720832387,0.0,3,0.888 ± 0.000,False
+P1_models,Sky Condition,KNN,method,Macro F1,macro f1,,0.8955079330128647,0.0,3,0.896 ± 0.000,False
+P1_models,Sky Condition,Random Forest,method,Balanced accuracy,balanced accuracy,,0.9802165976613951,0.0006875644540757351,3,0.980 ± 0.001,True
+P1_models,Sky Condition,Random Forest,method,Macro F1,macro f1,,0.9777300070598511,0.0006972281097456217,3,0.978 ± 0.001,False
+P1_models,Sky Condition,Multi Layer Perceptron,method,Balanced accuracy,balanced accuracy,,0.9795852715881725,0.00048006520661313974,3,0.980 ± 0.000,False
+P1_models,Sky Condition,Multi Layer Perceptron,method,Macro F1,macro f1,,0.9817698009544934,0.0003952980733608305,3,0.982 ± 0.000,True
+P1_models,Output Power,Naive Bayes,method,Balanced accuracy,balanced accuracy,,0.7721734987556678,0.0,3,0.772 ± 0.000,False
+P1_models,Output Power,Naive Bayes,method,Macro F1,macro f1,,0.7685842264018267,0.0,3,0.769 ± 0.000,False
+P1_models,Output Power,KNN,method,Balanced accuracy,balanced accuracy,,0.8066445915184849,0.0,3,0.807 ± 0.000,False
+P1_models,Output Power,KNN,method,Macro F1,macro f1,,0.8047514131307013,1.3597399555105182e-16,3,0.805 ± 0.000,False
+P1_models,Output Power,Random Forest,method,Balanced accuracy,balanced accuracy,,0.8645876668420985,0.001629456303387756,3,0.865 ± 0.002,True
+P1_models,Output Power,Random Forest,method,Macro F1,macro f1,,0.8639315024213031,0.0015739639085829724,3,0.864 ± 0.002,True
+P1_models,Output Power,Multi Layer Perceptron,method,Balanced accuracy,balanced accuracy,,0.8253910286896903,0.0009028979416410511,3,0.825 ± 0.001,False
+P1_models,Output Power,Multi Layer Perceptron,method,Macro F1,macro f1,,0.824026371976791,0.001123545167565908,3,0.824 ± 0.001,False

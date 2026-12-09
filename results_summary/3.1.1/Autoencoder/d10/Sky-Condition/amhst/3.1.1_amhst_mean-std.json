@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.1",
+    "part": "Dimension Reduciton Autoencoder",
+    "city": "amhst",
+    "d": 10,
+    "Reconstruction MSE": {
+        "mean": 0.0263371995339791,
+        "std": 0.0021292999602776043,
+        "n": 3,
+        "mean ± std": "0.0263 ± 0.0021",
+        "values": [
+            0.02879544533789158,
+            0.02514917403459549,
+            0.025066979229450226
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.7988785143945684,
+                "std": 0.04256816171124387,
+                "n": 3,
+                "mean ± std": "0.7989 ± 0.0426",
+                "values": [
+                    0.7757714259811191,
+                    0.7728608563279508,
+                    0.8480032608746351
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_NaiveBayes_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_NaiveBayes_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.9131283242303255,
+                "std": 0.00989867040999165,
+                "n": 3,
+                "mean ± std": "0.9131 ± 0.0099",
+                "values": [
+                    0.9229390184959748,
+                    0.9031439629800652,
+                    0.9133019912149366
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_KNN_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_KNN_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.9218625887951379,
+                "std": 0.0069810384224042055,
+                "n": 3,
+                "mean ± std": "0.9219 ± 0.0070",
+                "values": [
+                    0.9256465851477159,
+                    0.9138065070569689,
+                    0.9261346741807293
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_RandomForest_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_RandomForest_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.9490834753977805,
+                "std": 0.006369211137547766,
+                "n": 3,
+                "mean ± std": "0.9491 ± 0.0064",
+                "values": [
+                    0.9480441602766817,
+                    0.9559084258598495,
+                    0.9432978400568102
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_MLPClassifier_seed(42).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_MLPClassifier_seed(256).png",
+                "results/Problem3_1/Autoencoder/d10/Sky-Condition/amhst\\3.1.1_amhst_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

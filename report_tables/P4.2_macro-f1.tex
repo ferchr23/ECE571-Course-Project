@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 4.2: semi-supervised output-power classification, Macro F1 vs. labeled fraction p (best base model per method)}
+\label{tab:P4.2_macro-f1}
+\begin{tabular}{lccc}
+\toprule
+Method & p = 0.1 & p = 0.3 & p = 0.5 \\
+\midrule
+\textit{Fully supervised, all labels (Problem 1.2)} & \textit{0.864 $\pm$ 0.002} {\scriptsize(RF)} & \textit{0.864 $\pm$ 0.002} {\scriptsize(RF)} & \textit{0.864 $\pm$ 0.002} {\scriptsize(RF)} \\
+\midrule
+Supervised, labeled part only & \textbf{0.846 $\pm$ 0.005} {\scriptsize(RF)} & \textbf{0.857 $\pm$ 0.001} {\scriptsize(RF)} & \textbf{0.860 $\pm$ 0.001} {\scriptsize(RF)} \\
+Label spreading, labeled part only & 0.777 $\pm$ 0.001 & 0.792 $\pm$ 0.001 & 0.797 $\pm$ 0.001 \\
+\midrule
+Self-training & 0.832 $\pm$ 0.006 {\scriptsize(RF)} & 0.854 $\pm$ 0.001 {\scriptsize(RF)} & 0.859 $\pm$ 0.001 {\scriptsize(RF)} \\
+Label spreading & 0.726 $\pm$ 0.006 & 0.770 $\pm$ 0.001 & 0.789 $\pm$ 0.001 \\
+Label spreading pseudo-labels + classifier & 0.794 $\pm$ 0.001 {\scriptsize(RF)} & 0.832 $\pm$ 0.002 {\scriptsize(RF)} & 0.848 $\pm$ 0.001 {\scriptsize(RF)} \\
+Co-training & 0.781 $\pm$ 0.003 {\scriptsize(RF)} & 0.808 $\pm$ 0.001 {\scriptsize(RF)} & 0.824 $\pm$ 0.001 {\scriptsize(RF)} \\
+\bottomrule
+\end{tabular}
+\end{table}

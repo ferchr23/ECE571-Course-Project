@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Problem 3.1: classification after dimension reduction, mean over 9 cities. Balanced accuracy, best base model per method and d}
+\label{tab:P3.1_balanced-accuracy}
+\begin{tabular}{lccc}
+\toprule
+Features & d = 2 & d = 5 & d = 10 \\
+\midrule
+\multicolumn{4}{l}{\textbf{Sky Condition}} \\
+Raw features, no reduction (Problem 1.1) & \textbf{0.980 $\pm$ 0.001} {\scriptsize(RF)} & \textbf{0.980 $\pm$ 0.001} {\scriptsize(RF)} & \textbf{0.980 $\pm$ 0.001} {\scriptsize(RF)} \\
+\midrule
+PCA & 0.669 $\pm$ 0.012 {\scriptsize(MLP)} & 0.771 $\pm$ 0.002 {\scriptsize(MLP)} & 0.905 $\pm$ 0.002 {\scriptsize(MLP)} \\
+KPCA & 0.636 $\pm$ 0.005 {\scriptsize(KNN)} & 0.758 $\pm$ 0.004 {\scriptsize(KNN)} & 0.886 $\pm$ 0.006 {\scriptsize(MLP)} \\
+AE & 0.786 $\pm$ 0.009 {\scriptsize(MLP)} & 0.834 $\pm$ 0.022 {\scriptsize(MLP)} & 0.932 $\pm$ 0.006 {\scriptsize(MLP)} \\
+VAE & 0.751 $\pm$ 0.008 {\scriptsize(MLP)} & 0.825 $\pm$ 0.004 {\scriptsize(MLP)} & 0.864 $\pm$ 0.005 {\scriptsize(MLP)} \\
+\midrule
+\multicolumn{4}{l}{\textbf{Output Power}} \\
+Raw features, no reduction (Problem 1.2) & \textbf{0.865 $\pm$ 0.002} {\scriptsize(RF)} & \textbf{0.865 $\pm$ 0.002} {\scriptsize(RF)} & \textbf{0.865 $\pm$ 0.002} {\scriptsize(RF)} \\
+\midrule
+PCA & 0.712 $\pm$ 0.000 {\scriptsize(MLP)} & 0.789 $\pm$ 0.001 {\scriptsize(MLP)} & 0.812 $\pm$ 0.001 {\scriptsize(MLP)} \\
+KPCA & 0.707 $\pm$ 0.001 {\scriptsize(MLP)} & 0.769 $\pm$ 0.002 {\scriptsize(RF)} & 0.811 $\pm$ 0.003 {\scriptsize(MLP)} \\
+AE & 0.728 $\pm$ 0.003 {\scriptsize(MLP)} & 0.795 $\pm$ 0.004 {\scriptsize(MLP)} & 0.825 $\pm$ 0.003 {\scriptsize(MLP)} \\
+VAE & 0.724 $\pm$ 0.005 {\scriptsize(MLP)} & 0.770 $\pm$ 0.004 {\scriptsize(MLP)} & 0.794 $\pm$ 0.006 {\scriptsize(MLP)} \\
+\bottomrule
+\end{tabular}
+\end{table}

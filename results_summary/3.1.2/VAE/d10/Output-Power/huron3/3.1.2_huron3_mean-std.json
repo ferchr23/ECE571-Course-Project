@@ -1,0 +1,126 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "3.1.2",
+    "part": "Dimension Reduciton VAE",
+    "city": "huron3",
+    "d": 10,
+    "Reconstruction MSE": {
+        "mean": 0.1675085872411728,
+        "std": 0.02218190184012951,
+        "n": 3,
+        "mean ± std": "0.1675 ± 0.0222",
+        "values": [
+            0.17812305688858032,
+            0.18238888680934906,
+            0.142013818025589
+        ],
+        "seeds": [
+            42,
+            256,
+            789
+        ]
+    },
+    "results": [
+        {
+            "model": "Naive Bayes",
+            "balanced accuracy": {
+                "mean": 0.7268109938219056,
+                "std": 0.05273015216003155,
+                "n": 3,
+                "mean ± std": "0.7268 ± 0.0527",
+                "values": [
+                    0.748457376447278,
+                    0.6667024645652927,
+                    0.7652731404531461
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_NaiveBayes_seed(42).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_NaiveBayes_seed(256).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_NaiveBayes_seed(789).png"
+            ]
+        },
+        {
+            "model": "KNN",
+            "balanced accuracy": {
+                "mean": 0.7712231949724945,
+                "std": 0.018674892288869788,
+                "n": 3,
+                "mean ± std": "0.7712 ± 0.0187",
+                "values": [
+                    0.7739899526784871,
+                    0.7513192764176392,
+                    0.7883603558213572
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_KNN_seed(42).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_KNN_seed(256).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_KNN_seed(789).png"
+            ]
+        },
+        {
+            "model": "Random Forest",
+            "balanced accuracy": {
+                "mean": 0.8233303630864591,
+                "std": 0.023444526759646825,
+                "n": 3,
+                "mean ± std": "0.8233 ± 0.0234",
+                "values": [
+                    0.8454835494644612,
+                    0.7987788641478833,
+                    0.8257286756470329
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_RandomForest_seed(42).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_RandomForest_seed(256).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_RandomForest_seed(789).png"
+            ]
+        },
+        {
+            "model": "Multi Layer Perceptron",
+            "balanced accuracy": {
+                "mean": 0.8404217253235432,
+                "std": 0.003907704718458556,
+                "n": 3,
+                "mean ± std": "0.8404 ± 0.0039",
+                "values": [
+                    0.8439272255404378,
+                    0.841129413659495,
+                    0.8362085367706967
+                ],
+                "seeds": [
+                    42,
+                    256,
+                    789
+                ]
+            },
+            "confusion matrix": [
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_MLPClassifier_seed(42).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_MLPClassifier_seed(256).png",
+                "results/Problem3_1/VAE/d10/Output-Power/huron3\\3.1.2_huron3_MLPClassifier_seed(789).png"
+            ]
+        }
+    ]
+}

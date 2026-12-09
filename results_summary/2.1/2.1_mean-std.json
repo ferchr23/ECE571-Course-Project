@@ -1,0 +1,1065 @@
+{
+    "seeds": [
+        42,
+        256,
+        789
+    ],
+    "std ddof": 1,
+    "problem": "2.1",
+    "part": "Same-city Regression",
+    "results": [
+        {
+            "city": "amhst",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 21.36243026778119,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "21.3624 ± 0.0000",
+                        "values": [
+                            21.36243026778119,
+                            21.36243026778119,
+                            21.36243026778119
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.33471785925144554,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.3347 ± 0.0000",
+                        "values": [
+                            0.33471785925144554,
+                            0.33471785925144554,
+                            0.33471785925144554
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 15.022066681653689,
+                        "std": 2.175583928816829e-15,
+                        "n": 3,
+                        "mean ± std": "15.0221 ± 0.0000",
+                        "values": [
+                            15.022066681653687,
+                            15.022066681653687,
+                            15.022066681653687
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_amhst_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_amhst_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_amhst_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 23.617776287027713,
+                        "std": 0.6248341743891671,
+                        "n": 3,
+                        "mean ± std": "23.6178 ± 0.6248",
+                        "values": [
+                            22.964822809054038,
+                            24.210066047114257,
+                            23.678440004914847
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.37005581387414654,
+                        "std": 0.009790232413496334,
+                        "n": 3,
+                        "mean ± std": "0.3701 ± 0.0098",
+                        "values": [
+                            0.35982499333554147,
+                            0.3793361231866933,
+                            0.3710063251002049
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 16.518598943513467,
+                        "std": 0.5405576743511408,
+                        "n": 3,
+                        "mean ± std": "16.5186 ± 0.5406",
+                        "values": [
+                            16.054411836219067,
+                            17.112079196371024,
+                            16.38930579795031
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_amhst_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_amhst_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_amhst_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "davis3",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 13.228984207666798,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "13.2290 ± 0.0000",
+                        "values": [
+                            13.228984207666798,
+                            13.228984207666798,
+                            13.228984207666798
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.07853823347371547,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.0785 ± 0.0000",
+                        "values": [
+                            0.07853823347371547,
+                            0.07853823347371547,
+                            0.07853823347371547
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 7.560168377687087,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "7.5602 ± 0.0000",
+                        "values": [
+                            7.560168377687087,
+                            7.560168377687087,
+                            7.560168377687087
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_davis3_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_davis3_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_davis3_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 12.184855446472346,
+                        "std": 0.14044806378962638,
+                        "n": 3,
+                        "mean ± std": "12.1849 ± 0.1404",
+                        "values": [
+                            12.293959108847437,
+                            12.026390421875535,
+                            12.234216808694068
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.07233941827097405,
+                        "std": 0.0008338163120981184,
+                        "n": 3,
+                        "mean ± std": "0.0723 ± 0.0008",
+                        "values": [
+                            0.07298714819293482,
+                            0.07139863832114315,
+                            0.07263246829884418
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 7.064775582234934,
+                        "std": 0.08663428640990012,
+                        "n": 3,
+                        "mean ± std": "7.0648 ± 0.0866",
+                        "values": [
+                            6.974090410333269,
+                            7.073544280237851,
+                            7.146692056133682
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_davis3_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_davis3_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_davis3_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "davis6",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 16.931831887265197,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "16.9318 ± 0.0000",
+                        "values": [
+                            16.931831887265197,
+                            16.931831887265197,
+                            16.931831887265197
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.11249631502266673,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.1125 ± 0.0000",
+                        "values": [
+                            0.11249631502266673,
+                            0.11249631502266673,
+                            0.11249631502266673
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 10.031438458788681,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "10.0314 ± 0.0000",
+                        "values": [
+                            10.031438458788681,
+                            10.031438458788681,
+                            10.031438458788681
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_davis6_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_davis6_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_davis6_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 15.257056753709838,
+                        "std": 0.24669830459392753,
+                        "n": 3,
+                        "mean ± std": "15.2571 ± 0.2467",
+                        "values": [
+                            15.220155199780105,
+                            15.520127153717697,
+                            15.030887907631708
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.10136898796963374,
+                        "std": 0.001639081368982269,
+                        "n": 3,
+                        "mean ± std": "0.1014 ± 0.0016",
+                        "values": [
+                            0.10112381137779507,
+                            0.10311684672404778,
+                            0.09986630580705838
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 8.89750655332089,
+                        "std": 0.1846893254720792,
+                        "n": 3,
+                        "mean ± std": "8.8975 ± 0.1847",
+                        "values": [
+                            9.000516730061822,
+                            9.007716722607773,
+                            8.684286207293074
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_davis6_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_davis6_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_davis6_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "huron3",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 3.5022186298892586,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "3.5022 ± 0.0000",
+                        "values": [
+                            3.5022186298892586,
+                            3.5022186298892586,
+                            3.5022186298892586
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.0692194166462788,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.0692 ± 0.0000",
+                        "values": [
+                            0.0692194166462788,
+                            0.0692194166462788,
+                            0.0692194166462788
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 2.0107597092296214,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "2.0108 ± 0.0000",
+                        "values": [
+                            2.0107597092296214,
+                            2.0107597092296214,
+                            2.0107597092296214
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_huron3_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_huron3_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_huron3_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 3.224444438771584,
+                        "std": 0.08295874405114466,
+                        "n": 3,
+                        "mean ± std": "3.2244 ± 0.0830",
+                        "values": [
+                            3.1294412063112156,
+                            3.2613186102898797,
+                            3.2825734997136564
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.06372936319716978,
+                        "std": 0.001639633750994511,
+                        "n": 3,
+                        "mean ± std": "0.0637 ± 0.0016",
+                        "values": [
+                            0.06185167678596321,
+                            0.06445816082848498,
+                            0.06487825197706112
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 1.9353624910073535,
+                        "std": 0.11006192651347614,
+                        "n": 3,
+                        "mean ± std": "1.9354 ± 0.1101",
+                        "values": [
+                            1.8137182010591777,
+                            1.9643157215017963,
+                            2.0280535504610864
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_huron3_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_huron3_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_huron3_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "huron6",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 4.531579880595647,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "4.5316 ± 0.0000",
+                        "values": [
+                            4.531579880595647,
+                            4.531579880595647,
+                            4.531579880595647
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.0945651783778237,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.0946 ± 0.0000",
+                        "values": [
+                            0.0945651783778237,
+                            0.0945651783778237,
+                            0.0945651783778237
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 2.7414113307756853,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "2.7414 ± 0.0000",
+                        "values": [
+                            2.7414113307756853,
+                            2.7414113307756853,
+                            2.7414113307756853
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_huron6_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_huron6_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_huron6_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 4.039640083319064,
+                        "std": 0.09882119055944148,
+                        "n": 3,
+                        "mean ± std": "4.0396 ± 0.0988",
+                        "values": [
+                            3.9904930162571413,
+                            3.975028124459202,
+                            4.153399109240849
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.08429936029530195,
+                        "std": 0.002062204299383141,
+                        "n": 3,
+                        "mean ± std": "0.0843 ± 0.0021",
+                        "values": [
+                            0.08327375746231236,
+                            0.08295103552206187,
+                            0.08667328790153164
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 2.4338075551385074,
+                        "std": 0.07183646218370879,
+                        "n": 3,
+                        "mean ± std": "2.4338 ± 0.0718",
+                        "values": [
+                            2.4155894946262446,
+                            2.372834105398209,
+                            2.5129990653910697
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_huron6_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_huron6_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_huron6_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "lajolla3",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 6.312622985399556,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "6.3126 ± 0.0000",
+                        "values": [
+                            6.312622985399556,
+                            6.312622985399556,
+                            6.312622985399556
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.13669293437510333,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.1367 ± 0.0000",
+                        "values": [
+                            0.13669293437510333,
+                            0.13669293437510333,
+                            0.13669293437510333
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 4.508133397625307,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "4.5081 ± 0.0000",
+                        "values": [
+                            4.508133397625307,
+                            4.508133397625307,
+                            4.508133397625307
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_lajolla3_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_lajolla3_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_lajolla3_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 6.240596756467582,
+                        "std": 0.16582864032844777,
+                        "n": 3,
+                        "mean ± std": "6.2406 ± 0.1658",
+                        "values": [
+                            6.2533125088809784,
+                            6.068776285745981,
+                            6.399701474775783
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.1351332853025298,
+                        "std": 0.003590837517519563,
+                        "n": 3,
+                        "mean ± std": "0.1351 ± 0.0036",
+                        "values": [
+                            0.13540863098913183,
+                            0.13141270126274648,
+                            0.1385785236557111
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 4.421767849243078,
+                        "std": 0.175569513503715,
+                        "n": 3,
+                        "mean ± std": "4.4218 ± 0.1756",
+                        "values": [
+                            4.4527470762899535,
+                            4.232770686343208,
+                            4.579785785096071
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_lajolla3_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_lajolla3_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_lajolla3_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "lajolla6",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 6.295801195563173,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "6.2958 ± 0.0000",
+                        "values": [
+                            6.295801195563173,
+                            6.295801195563173,
+                            6.295801195563173
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.13645862072904527,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.1365 ± 0.0000",
+                        "values": [
+                            0.13645862072904527,
+                            0.13645862072904527,
+                            0.13645862072904527
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 4.559703933883092,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "4.5597 ± 0.0000",
+                        "values": [
+                            4.559703933883092,
+                            4.559703933883092,
+                            4.559703933883092
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_lajolla6_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_lajolla6_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_lajolla6_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 6.098004336672392,
+                        "std": 0.04777908172472346,
+                        "n": 3,
+                        "mean ± std": "6.0980 ± 0.0478",
+                        "values": [
+                            6.055520098344782,
+                            6.088764366492618,
+                            6.149728545179776
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.13217146398594562,
+                        "std": 0.0010355898144386862,
+                        "n": 3,
+                        "mean ± std": "0.1322 ± 0.0010",
+                        "values": [
+                            0.13125063748827995,
+                            0.13197119184469724,
+                            0.13329256262485964
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 4.389716664039867,
+                        "std": 0.019719996851337858,
+                        "n": 3,
+                        "mean ± std": "4.3897 ± 0.0197",
+                        "values": [
+                            4.394848049305786,
+                            4.367938216795547,
+                            4.406363726018266
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_lajolla6_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_lajolla6_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_lajolla6_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "sntbarb3",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 8.979856949644207,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "8.9799 ± 0.0000",
+                        "values": [
+                            8.979856949644207,
+                            8.979856949644207,
+                            8.979856949644207
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.1823539967758214,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "0.1824 ± 0.0000",
+                        "values": [
+                            0.1823539967758214,
+                            0.1823539967758214,
+                            0.1823539967758214
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 6.647326448478604,
+                        "std": 1.0877919644084146e-15,
+                        "n": 3,
+                        "mean ± std": "6.6473 ± 0.0000",
+                        "values": [
+                            6.647326448478603,
+                            6.647326448478603,
+                            6.647326448478603
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_sntbarb3_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_sntbarb3_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_sntbarb3_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 9.532155083592167,
+                        "std": 0.27734727700699613,
+                        "n": 3,
+                        "mean ± std": "9.5322 ± 0.2773",
+                        "values": [
+                            9.435407833967044,
+                            9.844917606300758,
+                            9.316139810508703
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.19356951754658705,
+                        "std": 0.005632092442087349,
+                        "n": 3,
+                        "mean ± std": "0.1936 ± 0.0056",
+                        "values": [
+                            0.19160487069918838,
+                            0.199920787547593,
+                            0.18918289439297978
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 6.560295316994108,
+                        "std": 0.2510396922286584,
+                        "n": 3,
+                        "mean ± std": "6.5603 ± 0.2510",
+                        "values": [
+                            6.343760978418641,
+                            6.835462418089866,
+                            6.5016625544738185
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_sntbarb3_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_sntbarb3_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_sntbarb3_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        },
+        {
+            "city": "sntbarb6",
+            "results": [
+                {
+                    "model": "Linear Regression",
+                    "rmse": {
+                        "mean": 10.615851750893363,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "10.6159 ± 0.0000",
+                        "values": [
+                            10.615851750893363,
+                            10.615851750893363,
+                            10.615851750893363
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.21951119085243506,
+                        "std": 3.3993498887762956e-17,
+                        "n": 3,
+                        "mean ± std": "0.2195 ± 0.0000",
+                        "values": [
+                            0.21951119085243503,
+                            0.21951119085243503,
+                            0.21951119085243503
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 8.332003878141984,
+                        "std": 0.0,
+                        "n": 3,
+                        "mean ± std": "8.3320 ± 0.0000",
+                        "values": [
+                            8.332003878141984,
+                            8.332003878141984,
+                            8.332003878141984
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_sntbarb6_LinearRegression_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_sntbarb6_LinearRegression_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_sntbarb6_LinearRegression_prediction_seed(789).png"
+                    ]
+                },
+                {
+                    "model": "Multi Layer Perceptron Regressor",
+                    "rmse": {
+                        "mean": 10.657421707479362,
+                        "std": 0.21618205166927693,
+                        "n": 3,
+                        "mean ± std": "10.6574 ± 0.2162",
+                        "values": [
+                            10.461600638654083,
+                            10.621260390942473,
+                            10.889404092841527
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "normalized rmse": {
+                        "mean": 0.22037076113355814,
+                        "std": 0.004470143396534547,
+                        "n": 3,
+                        "mean ± std": "0.2204 ± 0.0045",
+                        "values": [
+                            0.21632163563515278,
+                            0.21962302898336714,
+                            0.22516761878215447
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "mean absolute error": {
+                        "mean": 7.312106633529585,
+                        "std": 0.1826589655620224,
+                        "n": 3,
+                        "mean ± std": "7.3121 ± 0.1827",
+                        "values": [
+                            7.1184477923123515,
+                            7.336572474804487,
+                            7.481299633471917
+                        ],
+                        "seeds": [
+                            42,
+                            256,
+                            789
+                        ]
+                    },
+                    "prediction plot": [
+                        "results/Problem2_1\\2.1_sntbarb6_MLPRegressor_prediction_seed(42).png",
+                        "results/Problem2_1\\2.1_sntbarb6_MLPRegressor_prediction_seed(256).png",
+                        "results/Problem2_1\\2.1_sntbarb6_MLPRegressor_prediction_seed(789).png"
+                    ]
+                }
+            ]
+        }
+    ]
+}
